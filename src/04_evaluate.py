@@ -1,10 +1,10 @@
 """
 04_evaluate.py
 --------------------
-Her iki modelin test kümesi sonuçlarını yükler, karşılaştırır ve
-karışıklık matrisi ile karşılaştırmalı grafikler üretir.
+Loads the test-set results of both models, compares them and
+draws the confusion matrix and comparison plots.
 
-Önceki adımlar:
+Previous steps:
   02_train_yolov11s.py    → yolo_results.json, best.pt
   03_train_efficientnet_b4.py → best_efficientnet_b4.pth
 """
@@ -37,21 +37,21 @@ from utils.metrics import (
 )
 from utils.visualization import plot_confusion_matrix, plot_model_comparison
 
-# ── Dizin Ayarları ────────────────────────────────────────────────────────────
+# ── Paths ────────────────────────────────────────────────────────────
 
 WORK_DIR   = Path(os.environ.get("WORK_DIR", "/kaggle/working"))
 EFFNET_DIR = WORK_DIR / "effnet_data"
-FIG_DIR    = WORK_DIR / "figürler"
+FIG_DIR    = WORK_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 DEVICE      = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 NUM_CLASSES = 10
 IMG_SIZE    = 380
 
-# ── 1. YOLO Sonuçlarını Yükle ────────────────────────────────────────────────
+# ── 1. Load YOLO results ────────────────────────────────────────────────
 
 print("=" * 55)
-print("  ADIM 1: YOLOv11 Sonuçları Yükleniyor")
+print("  STEP 1: Loading the YOLOv11 results")
 print("=" * 55)
 
 yolo_json = WORK_DIR / "yolo_results.json"
@@ -59,13 +59,13 @@ with open(yolo_json) as f:
     yolo_summary = json.load(f)
 print(json.dumps(yolo_summary, indent=2, ensure_ascii=False))
 
-# ── 2. EfficientNet Test Değerlendirmesi ─────────────────────────────────────
+# ── 2. EfficientNet test evaluation ─────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  ADIM 2: EfficientNet-B4 Test Kümesi Değerlendirmesi")
+print("  STEP 2: EfficientNet-B4 test-set evaluation")
 print("=" * 55)
 
-# Model yeniden tanımlanmalı (bağımsız script olduğu için)
+# The model is redefined here because this script runs on its own
 class EfficientNetB4Ship(nn.Module):
     def __init__(self, num_classes=10, dropout=0.3):
         super().__init__()
@@ -103,13 +103,13 @@ test_transform = T.Compose([
 test_ds     = ImageFolder(str(EFFNET_DIR / "test"), transform=test_transform)
 test_loader = DataLoader(test_ds, batch_size=32, shuffle=False,
                          num_workers=2, pin_memory=True)
-print(f"Test kümesi: {len(test_ds)} görüntü")
+print(f"Test set: {len(test_ds)} images")
 
 all_preds, all_labels = [], []
 import time
 infer_time = 0.0
 with torch.no_grad():
-    for imgs, labels in tqdm(test_loader, desc="Test çıkarımı"):
+    for imgs, labels in tqdm(test_loader, desc="Test inference"):
         imgs = imgs.to(DEVICE)
         if DEVICE.type == "cuda":
             torch.cuda.synchronize()
@@ -126,7 +126,7 @@ all_preds  = np.array(all_preds)
 all_labels = np.array(all_labels)
 
 effnet_ms_per_image = infer_time / len(test_ds) * 1000
-print(f"\nEfficientNet çıkarım süresi: {effnet_ms_per_image:.2f} ms/görüntü")
+print(f"\nEfficientNet inference time: {effnet_ms_per_image:.2f} ms/images")
 
 effnet_metrics = compute_effnet_metrics(all_labels, all_preds)
 
@@ -135,21 +135,21 @@ for k, v in effnet_metrics.items():
     print(f"  {k:<12}: {v:.4f}")
 print(f"{'─'*40}")
 
-print("\nSınıf Bazlı Rapor:")
+print("\nPer-class report:")
 print(get_per_class_report(all_labels, all_preds))
 
-# ── 3. Karışıklık Matrisi ─────────────────────────────────────────────────────
+# ── 3. Confusion matrix ─────────────────────────────────────────────────────
 
 plot_confusion_matrix(
     all_labels, all_preds,
     out_path=FIG_DIR / "efficientnet_b4_confusion_matrix.png",
-    title="EfficientNet-B4 Karışıklık Matrisi (Test)"
+    title="EfficientNet-B4 confusion matrix (test)"
 )
 
-# ── 4. Karşılaştırmalı Tablo ──────────────────────────────────────────────────
+# ── 4. Comparison table ──────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  ADIM 3: Model Karşılaştırması")
+print("  STEP 3: Model comparison")
 print("=" * 55)
 
 yolo_for_table = {
@@ -167,16 +167,16 @@ effnet_for_table = {
 
 print_metrics_table(yolo_for_table, effnet_for_table)
 
-# ── 5. Karşılaştırma Grafiği ──────────────────────────────────────────────────
+# ── 5. Comparison plot ──────────────────────────────────────────────────
 
 plot_model_comparison(
     yolo_for_table, effnet_for_table,
     out_path=FIG_DIR / "model_karsilastirma.png"
 )
 
-# ── 6. Tüm Sonuçları Kaydet ───────────────────────────────────────────────────
+# ── 6. Save all results ───────────────────────────────────────────────────
 
-# Sınıf bazlı P/R — makaledeki Tablo "Sınıf Bazlı Performans" için
+# Per-class P/R for the per-class table of the paper
 from sklearn.metrics import precision_score, recall_score
 from utils.metrics import CLASS_NAMES
 prec_pc = precision_score(all_labels, all_preds, average=None, zero_division=0)
@@ -194,10 +194,10 @@ final_results = {
                           "model": "EfficientNet-B4"}
 }
 
-save_results(final_results, WORK_DIR / "sonuclar_tumu.json")
+save_results(final_results, WORK_DIR / "all_results.json")
 
 print("\n" + "=" * 55)
-print("  DEĞERLENDİRME TAMAMLANDI")
+print("  EVALUATION DONE")
 print("=" * 55)
-print(f"  Figürler:     {FIG_DIR}")
-print(f"  Sonuçlar:     {WORK_DIR / 'sonuclar_tumu.json'}")
+print(f"  Figures:      {FIG_DIR}")
+print(f"  Results:      {WORK_DIR / 'all_results.json'}")

@@ -1,10 +1,10 @@
 """
 dataset.py
 ----------
-Veri seti yardımcı fonksiyonları:
-  - Görüntü / etiket çiftlerini toplama
-  - Stratifiye bölme
-  - YOLO ve EfficientNet için klasör yapıları oluşturma
+Dataset helpers:
+  - collect image / label pairs
+  - stratified split
+  - build the folder layouts for YOLO and EfficientNet
 """
 
 import random
@@ -31,10 +31,10 @@ NUM_CLASSES = len(CLASS_NAMES)
 
 def _find_label(img_p: Path) -> Path:
     """
-    Görüntüye ait .txt etiketini bulur. İki yaygın düzeni destekler:
-      1. Etiket görüntüyle aynı klasörde  (image.jpg + image.txt)
-      2. YOLOv5/Roboflow düzeni: .../images/x.jpg → .../labels/x.txt
-    Bulunamazsa None döner.
+    Finds the .txt label of an image. Supports the two common layouts:
+      1. label next to the image  (image.jpg + image.txt)
+      2. YOLOv5/Roboflow layout: .../images/x.jpg → .../labels/x.txt
+    Returns None if no label is found.
     """
     lbl_p = img_p.with_suffix(".txt")
     if lbl_p.exists():
@@ -53,8 +53,8 @@ def collect_image_label_pairs(
     extensions: Tuple[str, ...] = (".jpg", ".jpeg", ".png")
 ) -> Tuple[List[Path], List[Path]]:
     """
-    Kök dizin altındaki tüm görüntü / etiket çiftlerini döner.
-    Etiket dosyası (.txt) bulunmayan görüntüler atlanır.
+    Returns every image / label pair under the root directory.
+    Images without a .txt label are skipped.
     """
     image_paths, label_paths = [], []
     for ext in extensions:
@@ -65,14 +65,14 @@ def collect_image_label_pairs(
                 label_paths.append(lbl_p)
     if not image_paths:
         raise FileNotFoundError(
-            f"'{data_root}' altında görüntü/etiket çifti bulunamadı! "
-            "Veri seti yolunu ve klasör yapısını kontrol edin."
+            f"'{data_root}' no image/label pairs found under it. "
+            "Check the dataset path and folder layout."
         )
     return image_paths, label_paths
 
 
 def get_class_counts(label_paths: List[Path]) -> Dict[int, int]:
-    """Her sınıfın örnek sayısını döner."""
+    """Returns the number of images per class."""
     counts = {i: 0 for i in range(NUM_CLASSES)}
     for lbl_p in label_paths:
         with open(lbl_p) as f:
@@ -85,7 +85,7 @@ def get_class_counts(label_paths: List[Path]) -> Dict[int, int]:
     return counts
 
 
-# ── Veri Bölme ────────────────────────────────────────────────────────────────
+# ── Splitting ────────────────────────────────────────────────────────────────
 
 def stratified_split(
     image_paths: List[Path],
@@ -95,12 +95,12 @@ def stratified_split(
     seed:        int   = 42
 ) -> Dict[str, List[Tuple[Path, Path]]]:
     """
-    Stratifiye (sınıf dağılımı korunarak) eğitim / doğrulama / test bölmesi.
-    Dönen değer: {'train': [...], 'val': [...], 'test': [...]}
+    Stratified train / validation / test split (class proportions preserved).
+    Returns: {'train': [...], 'val': [...], 'test': [...]}
     """
     random.seed(seed)
 
-    # Sınıf bazlı gruplama (her görüntü için birincil sınıf kullanılır)
+    # Group by class (the first annotation line gives the image class)
     class_buckets: Dict[int, List[Tuple[Path, Path]]] = {i: [] for i in range(NUM_CLASSES)}
     unclassified: List[Tuple[Path, Path]] = []
 
@@ -125,27 +125,27 @@ def stratified_split(
         splits["val"].extend(bucket[n_train:n_train + n_val])
         splits["test"].extend(bucket[n_train + n_val:])
 
-    # Sınıfsız görüntüleri eğitime ekle
+    # Images without a class go to the training set
     splits["train"].extend(unclassified)
 
     for key in splits:
         random.shuffle(splits[key])
 
-    print(f"Bölme tamamlandı → "
+    print(f"Split done → "
           f"Train: {len(splits['train'])} | "
           f"Val: {len(splits['val'])} | "
           f"Test: {len(splits['test'])}")
     return splits
 
 
-# ── YOLO Klasör Yapısı ────────────────────────────────────────────────────────
+# ── YOLO folder layout ────────────────────────────────────────────────────────
 
 def build_yolo_splits(
     splits: Dict[str, List[Tuple[Path, Path]]],
     out_dir: Path
 ) -> Path:
     """
-    YOLOv11 eğitimi için klasör yapısı oluşturur:
+    Builds the folder layout for YOLOv11 training:
     out_dir/
       train/images/  train/labels/
       val/images/    val/labels/
@@ -160,7 +160,7 @@ def build_yolo_splits(
         for img_p, lbl_p in pairs:
             shutil.copy(img_p, img_dir / img_p.name)
             shutil.copy(lbl_p, lbl_dir / lbl_p.name)
-        print(f"  [YOLO] {split_name}: {len(pairs)} görüntü kopyalandı")
+        print(f"  [YOLO] {split_name}: {len(pairs)} images copied")
 
     yaml_content = (
         f"path: {out_dir}\n"
@@ -176,18 +176,18 @@ def build_yolo_splits(
     return yaml_path
 
 
-# ── EfficientNet Klasör Yapısı ────────────────────────────────────────────────
+# ── EfficientNet folder layout ────────────────────────────────────────────────
 
 def build_effnet_splits(
     splits: Dict[str, List[Tuple[Path, Path]]],
     out_dir: Path
 ) -> None:
     """
-    EfficientNet için ImageFolder uyumlu klasör yapısı:
+    ImageFolder-compatible layout for EfficientNet:
     out_dir/
-      train/<sınıf_adı>/
-      val/<sınıf_adı>/
-      test/<sınıf_adı>/
+      train/<class_name>/
+      val/<class_name>/
+      test/<class_name>/
     """
     for split_name, pairs in splits.items():
         for img_p, lbl_p in pairs:
@@ -200,15 +200,15 @@ def build_effnet_splits(
             cls_dir  = out_dir / split_name / cls_name
             cls_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy(img_p, cls_dir / img_p.name)
-        print(f"  [EfficientNet] {split_name}: tamamlandı")
+        print(f"  [EfficientNet] {split_name}: done")
 
 
-# ── PyTorch Dataset Sınıfı ────────────────────────────────────────────────────
+# ── PyTorch Dataset ────────────────────────────────────────────────────
 
 class ShipDataset(Dataset):
     """
-    Basit gemi görüntüsü dataset sınıfı.
-    ImageFolder yerine doğrudan (img_path, label) çiftleri alır.
+    Minimal ship-image dataset.
+    Takes (img_path, label) pairs directly instead of an ImageFolder.
     """
 
     def __init__(

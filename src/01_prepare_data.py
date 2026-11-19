@@ -1,12 +1,12 @@
 """
 01_prepare_data.py
 --------------------
-Ships Image Dataset'i yükler, keşif analizi yapar ve
-YOLOv11 ile EfficientNet-B4 için ayrı klasör yapıları oluşturur.
+Loads the Ships Image Dataset, runs an exploratory analysis and
+builds separate folder layouts for YOLOv11 and EfficientNet-B4.
 
-Kaggle'da çalıştırmak için:
+To run on Kaggle:
   Dataset: vinayakshanawad/ships-dataset
-  Accelerator: GPU T4 (veya None — bu script GPU gerektirmez)
+  Accelerator: GPU T4 (or None: this script needs no GPU)
 """
 
 import os
@@ -26,45 +26,45 @@ from utils.dataset import (
 )
 from utils.visualization import plot_class_distribution
 
-# ── Dizin Ayarları ────────────────────────────────────────────────────────────
+# ── Paths ────────────────────────────────────────────────────────────
 
-# Kaggle varsayılanları; yerelde DATA_ROOT / WORK_DIR ortam değişkenleriyle (bkz. QUICKSTART.md)
+# Kaggle defaults; locally set DATA_ROOT / WORK_DIR as environment variables
 DATA_ROOT  = Path(os.environ.get("DATA_ROOT", "/kaggle/input/ships-dataset"))
 WORK_DIR   = Path(os.environ.get("WORK_DIR", "/kaggle/working"))
 
 YOLO_DIR   = WORK_DIR / "yolo_data"
 EFFNET_DIR = WORK_DIR / "effnet_data"
-FIG_DIR    = WORK_DIR / "figürler"
+FIG_DIR    = WORK_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── 1. Veri Toplama ───────────────────────────────────────────────────────────
 
 print("=" * 55)
-print("  ADIM 1: Görüntü / Etiket Çiftleri Toplanıyor")
+print("  STEP 1: Collecting image / label pairs")
 print("=" * 55)
 
 image_paths, label_paths = collect_image_label_pairs(DATA_ROOT)
-print(f"Toplam çift: {len(image_paths)}")
+print(f"Total pairs: {len(image_paths)}")
 
-# ── 2. Sınıf Dağılımı Analizi ────────────────────────────────────────────────
+# ── 2. Class distribution ────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  ADIM 2: Sınıf Dağılımı Analizi")
+print("  STEP 2: Class distribution")
 print("=" * 55)
 
 class_counts = get_class_counts(label_paths)
 for i, name in enumerate(CLASS_NAMES):
-    print(f"  {i:2d}. {name:<22}: {class_counts[i]:5d} örnek")
+    print(f"  {i:2d}. {name:<22}: {class_counts[i]:5d} images")
 
 plot_class_distribution(
     class_counts,
     out_path=FIG_DIR / "sinif_dagilimi.png"
 )
 
-# ── 3. Stratifiye Bölme ───────────────────────────────────────────────────────
+# ── 3. Stratified split ───────────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  ADIM 3: Stratifiye Train / Val / Test Bölmesi")
+print("  STEP 3: Stratified train / val / test split")
 print("=" * 55)
 
 splits = stratified_split(
@@ -72,29 +72,29 @@ splits = stratified_split(
     train_ratio=0.80, val_ratio=0.10, seed=42
 )
 
-# ── 4. YOLO Klasör Yapısı ─────────────────────────────────────────────────────
+# ── 4. YOLO folder layout ─────────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  ADIM 4: YOLOv11 Klasör Yapısı Oluşturuluyor")
+print("  STEP 4: Building the YOLOv11 folder layout")
 print("=" * 55)
 
 yaml_path = build_yolo_splits(splits, YOLO_DIR)
 print(f"YOLO YAML: {yaml_path}")
 
-# ── 5. EfficientNet Klasör Yapısı ─────────────────────────────────────────────
+# ── 5. EfficientNet folder layout ─────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  ADIM 5: EfficientNet-B4 Klasör Yapısı Oluşturuluyor")
+print("  STEP 5: Building the EfficientNet-B4 folder layout")
 print("=" * 55)
 
 build_effnet_splits(splits, EFFNET_DIR)
 
-# ── Özet ──────────────────────────────────────────────────────────────────────
+# ── Summary ──────────────────────────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  VERİ HAZIRLAMA TAMAMLANDI")
+print("  DATA PREPARATION DONE")
 print("=" * 55)
 print(f"  YOLO veri:      {YOLO_DIR}")
 print(f"  EfficientNet:   {EFFNET_DIR}")
-print(f"  Figürler:       {FIG_DIR}")
-print("\nSonraki adım → 02_train_yolov11s.py")
+print(f"  Figures:        {FIG_DIR}")
+print("\nNext step → 02_train_yolov11s.py")

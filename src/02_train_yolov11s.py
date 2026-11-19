@@ -1,12 +1,12 @@
 """
 02_train_yolov11s.py
 --------------------
-YOLOv11s modelini Ships Dataset üzerinde eğitir ve test kümesinde değerlendirir.
+Trains YOLOv11s on the Ships Image Dataset and evaluates it on the test set.
 
 Gereksinimler:
   pip install ultralytics
 
-Önceki adım: 01_prepare_data.py (YOLO klasör yapısını oluşturur)
+Previous step: 01_prepare_data.py (builds the YOLO folder layout)
 """
 
 import json
@@ -24,30 +24,30 @@ except ImportError:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "ultralytics"])
     from ultralytics import YOLO
 
-# ── Dizin Ayarları ────────────────────────────────────────────────────────────
+# ── Paths ────────────────────────────────────────────────────────────
 
 WORK_DIR  = Path(os.environ.get("WORK_DIR", "/kaggle/working"))
 YOLO_DIR  = WORK_DIR / "yolo_data"
 YAML_PATH = YOLO_DIR / "ships.yaml"
 OUT_DIR   = WORK_DIR / "yolo_runs"
-FIG_DIR   = WORK_DIR / "figürler"
+FIG_DIR   = WORK_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 DEVICE = 0 if torch.cuda.is_available() else "cpu"
 print(f"Cihaz: {DEVICE}")
 
-# ── 1. Model Yükleme ──────────────────────────────────────────────────────────
+# ── 1. Load model ──────────────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  YOLOv11s – COCO Ön Eğitimli Ağırlıklar Yükleniyor")
+print("  YOLOv11s – loading COCO-pretrained weights")
 print("=" * 55)
 
 model = YOLO("yolo11s.pt")   # otomatik indirir
 
-# ── 2. Eğitim ─────────────────────────────────────────────────────────────────
+# ── 2. Training ─────────────────────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  YOLOv11s – Eğitim Başlıyor")
+print("  YOLOv11s – training")
 print("=" * 55)
 
 results = model.train(
@@ -59,15 +59,15 @@ results = model.train(
     project  = str(OUT_DIR),
     name     = "yolo11s_ships",
     exist_ok = True,
-    # Veri artırma
-    fliplr   = 0.5,    # yatay çevirme
-    flipud   = 0.1,    # dikey çevirme
+    # Augmentation
+    fliplr   = 0.5,    # horizontal flip
+    flipud   = 0.1,    # vertical flip
     mosaic   = 1.0,    # mozaik
     hsv_h    = 0.015,  # renk tonu
     hsv_s    = 0.7,
     hsv_v    = 0.4,
-    # Not: Gaussian blur, albumentations kuruluysa Ultralytics tarafından
-    # otomatik uygulanır (p=0.01); 'blur' train() için geçerli argüman değildir.
+    # Note: Ultralytics applies Gaussian blur automatically (p=0.01) when
+    # albumentations is installed; 'blur' is not a valid train() argument.
     # Optimizasyon
     optimizer     = "SGD",
     lr0           = 0.01,
@@ -82,10 +82,10 @@ results = model.train(
 BEST_PT = OUT_DIR / "yolo11s_ships" / "weights" / "best.pt"
 print(f"\nEn iyi model: {BEST_PT}")
 
-# ── 3. Test Değerlendirmesi ───────────────────────────────────────────────────
+# ── 3. Test evaluation ───────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  YOLOv11s – Test Kümesi Değerlendirmesi")
+print("  YOLOv11s – test-set evaluation")
 print("=" * 55)
 
 best_model  = YOLO(str(BEST_PT))
@@ -104,10 +104,10 @@ prec     = float(val_metrics.box.mp)
 rec      = float(val_metrics.box.mr)
 f1       = 2 * prec * rec / (prec + rec + 1e-8)
 
-# Çıkarım süresi (ms/görüntü) — makaledeki hesaplama tablosu için
+# Inference time (ms/image) for the computational-cost table of the paper
 inference_ms = float(val_metrics.speed.get("inference", 0.0))
 
-# Sınıf bazlı P/R — makaledeki Tablo "Sınıf Bazlı Performans" için
+# Per-class P/R for the per-class table of the paper
 per_class = {}
 for i, ci in enumerate(val_metrics.box.ap_class_index):
     cls_name = val_metrics.names[int(ci)]
@@ -115,7 +115,7 @@ for i, ci in enumerate(val_metrics.box.ap_class_index):
         "precision": round(float(val_metrics.box.p[i]), 4),
         "recall":    round(float(val_metrics.box.r[i]), 4),
     }
-print("\nSınıf bazlı sonuçlar:")
+print("\nPer-class results:")
 for name, m in per_class.items():
     print(f"  {name:<18} P={m['precision']:.4f}  R={m['recall']:.4f}")
 
@@ -127,7 +127,7 @@ print(f"  Recall       : {rec:.4f}")
 print(f"  F1 Skoru     : {f1:.4f}")
 print(f"{'─'*40}")
 
-# ── 4. Sonuç Kaydetme ─────────────────────────────────────────────────────────
+# ── 4. Save results ─────────────────────────────────────────────────────────
 
 yolo_summary = {
     "model": "YOLOv11s",
@@ -144,5 +144,5 @@ yolo_summary = {
 json_path = WORK_DIR / "yolo_results.json"
 with open(json_path, "w") as f:
     json.dump(yolo_summary, f, indent=2)
-print(f"\nYOLO sonuçları kaydedildi: {json_path}")
-print("\nSonraki adım → 03_train_efficientnet_b4.py")
+print(f"\nYOLO results saved: {json_path}")
+print("\nNext step → 03_train_efficientnet_b4.py")

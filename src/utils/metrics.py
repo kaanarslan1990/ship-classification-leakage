@@ -1,7 +1,7 @@
 """
 metrics.py
 ----------
-Değerlendirme metriklerini hesaplayan yardımcı fonksiyonlar.
+Helpers that compute evaluation metrics.
 """
 
 import json
@@ -27,8 +27,8 @@ def compute_effnet_metrics(
     average:    str = "macro"
 ) -> Dict[str, float]:
     """
-    EfficientNet çıktıları için temel metrikleri hesaplar.
-    Döner: {accuracy, precision, recall, f1}
+    Computes the basic metrics for EfficientNet outputs.
+    Returns: {accuracy, precision, recall, f1}
     """
     return {
         "accuracy":  round(float(accuracy_score(all_labels, all_preds)), 4),
@@ -45,7 +45,7 @@ def print_metrics_table(
     yolo_results:   Optional[Dict] = None,
     effnet_results: Optional[Dict] = None
 ) -> None:
-    """İki modelin metriklerini yan yana biçimlendirilmiş yazdırır."""
+    """Prints the metrics of two models side by side."""
     header = f"{'Metrik':<20} {'YOLOv11s':>12} {'EfficientNet-B4':>16}"
     print("\n" + "=" * 50)
     print(header)
@@ -66,18 +66,18 @@ def save_results(
     results: Dict,
     out_path: Path
 ) -> None:
-    """Sonuçları JSON dosyasına kaydeder."""
+    """Saves results to a JSON file."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
-    print(f"Sonuçlar kaydedildi: {out_path}")
+    print(f"Results saved: {out_path}")
 
 
 def get_per_class_report(
     all_labels: np.ndarray,
     all_preds:  np.ndarray
 ) -> str:
-    """Sınıf bazlı sınıflandırma raporu döner."""
+    """Returns the per-class classification report."""
     return classification_report(
         all_labels, all_preds,
         target_names=CLASS_NAMES,

@@ -1,12 +1,12 @@
 """
 03_train_efficientnet_b4.py
 --------------------------
-EfficientNet-B4 modelini Ships Dataset üzerinde transfer öğrenme ile eğitir.
+Fine-tunes EfficientNet-B4 on the Ships Image Dataset (transfer learning).
 
 Gereksinimler:
   pip install timm torch torchvision
 
-Önceki adım: 01_prepare_data.py (EfficientNet klasör yapısını oluşturur)
+Previous step: 01_prepare_data.py (builds the EfficientNet folder layout)
 """
 
 import json
@@ -34,11 +34,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 from utils.metrics import compute_effnet_metrics, get_per_class_report
 from utils.visualization import plot_learning_curves
 
-# ── Dizin Ayarları ────────────────────────────────────────────────────────────
+# ── Paths ────────────────────────────────────────────────────────────
 
 WORK_DIR   = Path(os.environ.get("WORK_DIR", "/kaggle/working"))
 EFFNET_DIR = WORK_DIR / "effnet_data"
-FIG_DIR    = WORK_DIR / "figürler"
+FIG_DIR    = WORK_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 DEVICE      = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -52,7 +52,7 @@ DROPOUT     = 0.3
 
 print(f"Cihaz: {DEVICE}")
 
-# ── 1. Transform ve DataLoader ────────────────────────────────────────────────
+# ── 1. Transforms and DataLoader ────────────────────────────────────────────────
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD  = [0.229, 0.224, 0.225]
@@ -83,15 +83,15 @@ val_loader   = DataLoader(val_ds, batch_size=BATCH_SIZE, shuffle=False,
 
 print(f"Train: {len(train_ds)} | Val: {len(val_ds)}")
 
-# ── 2. Model Tanımı ───────────────────────────────────────────────────────────
+# ── 2. Model ───────────────────────────────────────────────────────────
 
 class EfficientNetB4Ship(nn.Module):
     """
-    EfficientNet-B4 transfer öğrenme modeli.
+    EfficientNet-B4 transfer-learning model.
 
-    - Omurga: ImageNet ön eğitimli EfficientNet-B4
-    - İnce ayar: Son 4 blok açık, geri kalan dondurulmuş
-    - Baş: FC(1792→512) → BN → ReLU → Dropout → FC(512→10)
+    - Backbone: ImageNet-pretrained EfficientNet-B4
+    - Fine-tuning: last 4 blocks trainable, the rest frozen
+    - Head: FC(1792→512) → BN → ReLU → Dropout → FC(512→10)
     """
 
     def __init__(self, num_classes: int = 10, dropout: float = 0.3):
@@ -99,11 +99,11 @@ class EfficientNetB4Ship(nn.Module):
         self.backbone = timm.create_model(
             "efficientnet_b4",
             pretrained=True,
-            num_classes=0,   # sınıflandırıcı başı kaldır
+            num_classes=0,   # drop the classifier head
             global_pool=""   # havuzlama manuel
         )
 
-        # Son %25 parametreyi aç, geri kalanı dondur
+        # unfreeze the last 25 % of the parameters, freeze the rest
         all_params = list(self.backbone.named_parameters())
         freeze_until = int(len(all_params) * 0.75)
         for i, (_, param) in enumerate(all_params):
@@ -130,9 +130,9 @@ model = EfficientNetB4Ship(num_classes=NUM_CLASSES, dropout=DROPOUT).to(DEVICE)
 
 trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 total     = sum(p.numel() for p in model.parameters())
-print(f"Eğitilebilir: {trainable:,} / Toplam: {total:,} parametre")
+print(f"Trainable: {trainable:,} / total: {total:,} parameters")
 
-# ── 3. Kayıp Fonksiyonu ve Optimizasyon ───────────────────────────────────────
+# ── 3. Loss and optimiser ───────────────────────────────────────
 
 criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
 optimizer = optim.AdamW(
@@ -141,10 +141,10 @@ optimizer = optim.AdamW(
 )
 scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS, eta_min=1e-6)
 
-# ── 4. Eğitim Döngüsü ────────────────────────────────────────────────────────
+# ── 4. Training loop ────────────────────────────────────────────────────────
 
 print("\n" + "=" * 55)
-print("  EfficientNet-B4 – Eğitim Başlıyor")
+print("  EfficientNet-B4 – training")
 print("=" * 55)
 
 best_val_acc = 0.0
@@ -153,7 +153,7 @@ history      = {"train_loss": [], "val_loss": [], "train_acc": [], "val_acc": []
 
 for epoch in range(1, EPOCHS + 1):
 
-    # ─── Eğitim ───
+    # ─── Train ───
     model.train()
     run_loss, correct, n_total = 0.0, 0, 0
     for imgs, labels in tqdm(train_loader, desc=f"Epoch {epoch}/{EPOCHS} [Train]",
@@ -173,7 +173,7 @@ for epoch in range(1, EPOCHS + 1):
     train_loss = run_loss / n_total
     train_acc  = correct  / n_total
 
-    # ─── Doğrulama ───
+    # ─── Validate ───
     model.eval()
     v_loss, v_correct, v_total = 0.0, 0, 0
     with torch.no_grad():
@@ -205,13 +205,13 @@ for epoch in range(1, EPOCHS + 1):
           f"Train: loss={train_loss:.4f} acc={train_acc:.4f} | "
           f"Val: loss={val_loss:.4f} acc={val_acc:.4f}{flag}")
 
-print(f"\nEğitim tamamlandı. En iyi Val Acc: {best_val_acc:.4f}")
+print(f"\nTraining finished. Best val acc: {best_val_acc:.4f}")
 
-# ── 5. Öğrenme Eğrileri ───────────────────────────────────────────────────────
+# ── 5. Learning curves ───────────────────────────────────────────────────────
 
 plot_learning_curves(history, out_path=FIG_DIR / "efficientnet_b4_learning_curves.png")
 
-# ── 6. Sonuç Kaydetme ─────────────────────────────────────────────────────────
+# ── 6. Save results ─────────────────────────────────────────────────────────
 
 effnet_train_summary = {
     "best_val_acc": round(best_val_acc, 4),
@@ -222,5 +222,5 @@ effnet_train_summary = {
 json_path = WORK_DIR / "effnet_train_summary.json"
 with open(json_path, "w") as f:
     json.dump(effnet_train_summary, f, indent=2)
-print(f"Eğitim özeti kaydedildi: {json_path}")
-print("\nSonraki adım → 04_evaluate.py")
+print(f"Training summary saved: {json_path}")
+print("\nNext step → 04_evaluate.py")
