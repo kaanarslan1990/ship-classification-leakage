@@ -83,23 +83,107 @@
     return [cv, ctx];
   }
 
+  // The browser's own canvas scaling differs from the libraries the models were trained with, so the
+  // two resizes are reimplemented: OpenCV INTER_LINEAR for YOLO (as in Ultralytics) and Pillow's
+  // antialiased BILINEAR for EfficientNet-B4 (as in torchvision on PIL images).
+  function rgbaOf(src, sx = 0, sy = 0, sw = src.width, sh = src.height) {
+    const [, ctx] = canvasOf(sw, sh);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
+    return { data: ctx.getImageData(0, 0, sw, sh).data, w: sw, h: sh };
+  }
+
+  function resizeCv2Linear(img, dw, dh) {
+    const { data, w, h } = img, out = new Uint8ClampedArray(dw * dh * 4);
+    const fx = w / dw, fy = h / dh;
+    for (let y = 0; y < dh; y++) {
+      let sy = (y + 0.5) * fy - 0.5, y0 = Math.floor(sy), wy = sy - y0;
+      if (y0 < 0) { y0 = 0; wy = 0; }
+      if (y0 >= h - 1) { y0 = h - 1; wy = 0; }
+      const y1 = Math.min(y0 + 1, h - 1);
+      for (let x = 0; x < dw; x++) {
+        let sx = (x + 0.5) * fx - 0.5, x0 = Math.floor(sx), wx = sx - x0;
+        if (x0 < 0) { x0 = 0; wx = 0; }
+        if (x0 >= w - 1) { x0 = w - 1; wx = 0; }
+        const x1 = Math.min(x0 + 1, w - 1);
+        for (let c = 0; c < 3; c++) {
+          const a = data[(y0 * w + x0) * 4 + c], b = data[(y0 * w + x1) * 4 + c];
+          const d = data[(y1 * w + x0) * 4 + c], e = data[(y1 * w + x1) * 4 + c];
+          out[(y * dw + x) * 4 + c] = Math.round((a * (1 - wx) + b * wx) * (1 - wy) + (d * (1 - wx) + e * wx) * wy);
+        }
+      }
+    }
+    return { data: out, w: dw, h: dh };
+  }
+
+  function pilCoeffs(inSize, outSize) {
+    const scale = inSize / outSize, fs = Math.max(scale, 1), support = fs, ss = 1 / fs;
+    const bounds = [], weights = [];
+    for (let i = 0; i < outSize; i++) {
+      const center = (i + 0.5) * scale;
+      const xmin = Math.max(Math.trunc(center - support + 0.5), 0);
+      const xmax = Math.min(Math.trunc(center + support + 0.5), inSize) - xmin;
+      const k = [];
+      let sum = 0;
+      for (let x = 0; x < xmax; x++) {
+        const t = Math.abs((x + xmin - center + 0.5) * ss);
+        const v = t < 1 ? 1 - t : 0;
+        k.push(v); sum += v;
+      }
+      bounds.push(xmin); weights.push(k.map((v) => (sum ? v / sum : 0)));
+    }
+    return { bounds, weights };
+  }
+
+  function resizePilBilinear(img, dw, dh) {
+    const { data, w, h } = img;
+    const H = pilCoeffs(w, dw), V = pilCoeffs(h, dh);
+    const tmp = new Uint8ClampedArray(dw * h * 4);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < dw; x++) {
+        const x0 = H.bounds[x], k = H.weights[x];
+        for (let c = 0; c < 3; c++) {
+          let s = 0;
+          for (let i = 0; i < k.length; i++) s += data[(y * w + x0 + i) * 4 + c] * k[i];
+          tmp[(y * dw + x) * 4 + c] = Math.round(s);
+        }
+      }
+    const out = new Uint8ClampedArray(dw * dh * 4);
+    for (let y = 0; y < dh; y++) {
+      const y0 = V.bounds[y], k = V.weights[y];
+      for (let x = 0; x < dw; x++)
+        for (let c = 0; c < 3; c++) {
+          let s = 0;
+          for (let i = 0; i < k.length; i++) s += tmp[((y0 + i) * dw + x) * 4 + c] * k[i];
+          out[(y * dw + x) * 4 + c] = Math.round(s);
+        }
+    }
+    return { data: out, w: dw, h: dh };
+  }
+
   function letterbox(src) {
     const w = src.width, h = src.height;
     const r = Math.min(YOLO_SIZE / w, YOLO_SIZE / h);
     const nw = Math.round(w * r), nh = Math.round(h * r);
-    const px = Math.floor((YOLO_SIZE - nw) / 2), py = Math.floor((YOLO_SIZE - nh) / 2);
-    const [, ctx] = canvasOf(YOLO_SIZE, YOLO_SIZE);
-    ctx.fillStyle = "rgb(114,114,114)";
-    ctx.fillRect(0, 0, YOLO_SIZE, YOLO_SIZE);
-    ctx.drawImage(src, px, py, nw, nh);
-    return { tensor: toCHW(ctx.getImageData(0, 0, YOLO_SIZE, YOLO_SIZE), YOLO_SIZE, false), r, px, py };
+    const px = Math.round((YOLO_SIZE - nw) / 2 - 0.1), py = Math.round((YOLO_SIZE - nh) / 2 - 0.1);
+    const rgba = rgbaOf(src);
+    const small = (nw === w && nh === h) ? rgba : resizeCv2Linear(rgba, nw, nh);
+    const n = YOLO_SIZE * YOLO_SIZE, t = new Float32Array(3 * n).fill(114 / 255);
+    for (let y = 0; y < nh; y++)
+      for (let x = 0; x < nw; x++) {
+        const i = (y + py) * YOLO_SIZE + (x + px), j = (y * nw + x) * 4;
+        for (let c = 0; c < 3; c++) t[c * n + i] = small.data[j + c] / 255;
+      }
+    return { tensor: t, r, px, py };
   }
 
   function effInput(src, crop) {
-    const [, ctx] = canvasOf(EFF_SIZE, EFF_SIZE);
-    if (crop) ctx.drawImage(src, crop[0], crop[1], crop[2] - crop[0], crop[3] - crop[1], 0, 0, EFF_SIZE, EFF_SIZE);
-    else ctx.drawImage(src, 0, 0, EFF_SIZE, EFF_SIZE);
-    return toCHW(ctx.getImageData(0, 0, EFF_SIZE, EFF_SIZE), EFF_SIZE, true);
+    const rgba = crop
+      ? rgbaOf(src, Math.round(crop[0]), Math.round(crop[1]),
+               Math.max(1, Math.round(crop[2]) - Math.round(crop[0])), Math.max(1, Math.round(crop[3]) - Math.round(crop[1])))
+      : rgbaOf(src);
+    const small = resizePilBilinear(rgba, EFF_SIZE, EFF_SIZE);
+    return toCHW({ data: small.data }, EFF_SIZE, true);
   }
 
   // ---------- models ----------

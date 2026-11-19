@@ -10,6 +10,7 @@ import os
 import urllib.request
 from pathlib import Path
 
+import cv2
 import gradio as gr
 import numpy as np
 import onnxruntime as ort
@@ -39,13 +40,17 @@ YOLO, EFFNET = _session("yolo"), _session("effnet")
 
 
 def letterbox(img):
-    w, h = img.size
+    """Ultralytics-style letterbox (OpenCV linear resize, grey padding)."""
+    a = np.asarray(img)
+    h, w = a.shape[:2]
     r = min(YOLO_SIZE / w, YOLO_SIZE / h)
     nw, nh = round(w * r), round(h * r)
-    px, py = (YOLO_SIZE - nw) // 2, (YOLO_SIZE - nh) // 2
-    canvas = Image.new("RGB", (YOLO_SIZE, YOLO_SIZE), (114, 114, 114))
-    canvas.paste(img.resize((nw, nh), Image.BILINEAR), (px, py))
-    return (np.asarray(canvas, np.float32) / 255.0).transpose(2, 0, 1)[None], r, px, py
+    if (nw, nh) != (w, h):
+        a = cv2.resize(a, (nw, nh), interpolation=cv2.INTER_LINEAR)
+    px, py = round((YOLO_SIZE - nw) / 2 - 0.1), round((YOLO_SIZE - nh) / 2 - 0.1)
+    canvas = np.full((YOLO_SIZE, YOLO_SIZE, 3), 114, np.uint8)
+    canvas[py:py + nh, px:px + nw] = a
+    return (canvas.astype(np.float32) / 255.0).transpose(2, 0, 1)[None], r, px, py
 
 
 def iou(a, b):

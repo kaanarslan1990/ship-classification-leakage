@@ -139,7 +139,9 @@ Every split is rebuilt deterministically from the dataset and checked against th
   Run locally with `python -m http.server -d docs 8000`.
 - **Hugging Face Space:** `space/` — Gradio app on ONNX Runtime; see `space/README.md`.
 
-The demo models were trained on the group-aware split. They saw single-ship photographs only; on wide
+The demo models were trained on the group-aware split; their ONNX export was checked against PyTorch on the 796
+group-aware test images (EfficientNet-B4: identical predictions, 96.5 %; YOLOv11s: 96.9 % in PyTorch; see
+[`docs/models/README.md`](docs/models/README.md)). They saw single-ship photographs only; on wide
 surveillance frames the detector tends to draw a frame-filling box, and ships of other types are forced into one
 of the ten classes.
 

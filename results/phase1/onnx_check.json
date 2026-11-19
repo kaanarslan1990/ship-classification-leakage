@@ -1,0 +1,39 @@
+{
+ "n": 796,
+ "eff_torch": 768,
+ "eff_onnx": 768,
+ "eff_agree": 796,
+ "yolo_torch": 771,
+ "yolo_onnx": 767,
+ "yolo_agree": 787,
+ "eff_maxabs_prob": 0.015535682439804077,
+ "eff_torch_pct": 96.48,
+ "eff_onnx_pct": 96.48,
+ "eff_agree_pct": 100.0,
+ "yolo_torch_pct": 96.86,
+ "yolo_onnx_pct": 96.36,
+ "yolo_agree_pct": 98.87,
+ "sizes_mb": {
+  "efficientnet_b4_group_fp16w.onnx": 35.4,
+  "yolov11s_group_fp16w.onnx": 18.2
+ },
+ "yolo_names": {
+  "0": "Aircraft Carrier",
+  "1": "Bulkers",
+  "2": "Car Carrier",
+  "3": "Container Ship",
+  "4": "Cruise",
+  "5": "DDG",
+  "6": "Recreational",
+  "7": "Sailboat",
+  "8": "Submarine",
+  "9": "Tug"
+ },
+ "yolo_input": "images",
+ "yolo_output_shape": [
+  1,
+  14,
+  8400
+ ],
+ "note": "ONNX (float16 weights) vs PyTorch on the 796 group-aware test images; produced by notebooks/onnx_export.ipynb"
+}
