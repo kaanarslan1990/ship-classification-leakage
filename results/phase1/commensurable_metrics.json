@@ -1,0 +1,22 @@
+{
+  "_meta": {"notebook": "khanlion/gemi-faz1-dogrulama", "kernel_session": 351922310, "date": "2026-09-22",
+            "split": "original random split (seed 42), 856 test images",
+            "image_level_protocol": "detectors: label of the highest-confidence box at conf 0.25 (no box = wrong); EfficientNet-B4: argmax",
+            "note": "Copied from the Kaggle output file commensurable_metrics.json on 2026-10-08."},
+  "gpu": "Tesla T4",
+  "protocol": "pure forward pass, FP32, 20 warm-up + 200 timed iterations, torch.cuda.synchronize; pre/post-processing excluded; YOLO at 640, EfficientNet at 380",
+  "results": {
+    "YOLOv11s": {"image_level_acc": 0.9977, "image_level_macro_f1": 0.9981, "no_detection_rate": 0.0, "params_M": 9.43,
+                 "checkpoint_mb_as_saved(fp16)": 19.2, "fp32_state_dict_mb": 37.7, "GFLOPs@640": 21.6858112,
+                 "batch1_ms_per_image_fp32": 10.4, "batch16_ms_per_image_fp32": 8.98},
+    "YOLOv8s": {"image_level_acc": 0.9977, "image_level_macro_f1": 0.9955, "no_detection_rate": 0.0, "params_M": 11.14,
+                "checkpoint_mb_as_saved(fp16)": 22.5, "fp32_state_dict_mb": 44.6, "GFLOPs@640": 28.6614016,
+                "batch1_ms_per_image_fp32": 10.12, "batch16_ms_per_image_fp32": 9.82},
+    "YOLOv5su": {"image_level_acc": 0.9965, "image_level_macro_f1": 0.9947, "no_detection_rate": 0.0, "params_M": 9.13,
+                 "checkpoint_mb_as_saved(fp16)": 18.5, "fp32_state_dict_mb": 36.5, "GFLOPs@640": 24.0599552,
+                 "batch1_ms_per_image_fp32": 9.18, "batch16_ms_per_image_fp32": 7.71},
+    "EfficientNet-B4": {"image_level_acc": 0.9965, "image_level_macro_f1": 0.992, "params_M": 18.47,
+                        "checkpoint_mb_as_saved(fp32)": 74.7, "fp32_state_dict_mb": 73.9, "fp16_state_dict_mb": 36.9,
+                        "GFLOPs@380": 4.492078704, "batch1_ms_per_image_fp32": 14.82, "batch16_ms_per_image_fp32": 10.56}
+  }
+}

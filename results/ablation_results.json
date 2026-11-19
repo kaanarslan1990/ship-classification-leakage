@@ -1,0 +1,21 @@
+{
+  "_meta": {"notebook": "khanlion/gemi-ablasyon-v2", "version": 3, "gpu": "T4 x2", "date": "2026-09-02", "runtime_s": 24956,
+            "note": "Kaggle Output sekmesindeki ablation_results.json'dan elle aktarildi; YOLO icin val() mAP50 ve mAP50-95 ayni degeri dondurdu, makalede yalnizca mAP@0.5 kullanildi."},
+  "yolo": {
+    "baseline_25ep":   {"test_map50": 0.9877, "precision": 0.9927, "recall": 0.9901, "epochs": 25, "minutes": 42.3},
+    "cosine_lr":       {"test_map50": 0.9894, "precision": 0.9812, "recall": 0.9867, "epochs": 25, "minutes": 41.5},
+    "imgsz_416":       {"test_map50": 0.9934, "precision": 0.9934, "recall": 0.9911, "epochs": 25, "minutes": 21.5},
+    "no_mosaic":       {"test_map50": 0.9921, "precision": 0.9854, "recall": 0.9790, "epochs": 25, "minutes": 41.1},
+    "no_flip":         {"test_map50": 0.9891, "precision": 0.9872, "recall": 0.9730, "epochs": 25, "minutes": 42.3},
+    "no_weight_decay": {"test_map50": 0.9937, "precision": 0.9925, "recall": 0.9836, "epochs": 25, "minutes": 42.5}
+  },
+  "effnet": {
+    "baseline_12ep":      {"test_acc": 0.9965, "test_f1_macro": 0.9947, "best_val_acc": 0.9964, "epochs": 12, "minutes": 25.5},
+    "constant_lr":        {"test_acc": 0.9977, "test_f1_macro": 0.9955, "best_val_acc": 0.9964, "epochs": 12, "minutes": 25.5},
+    "img_300":            {"test_acc": 0.9977, "test_f1_macro": 0.9954, "best_val_acc": 0.9964, "epochs": 12, "minutes": 17.7},
+    "no_jitter_rot":      {"test_acc": 0.9953, "test_f1_macro": 0.9901, "best_val_acc": 0.9976, "epochs": 12, "minutes": 25.4},
+    "no_flip":            {"test_acc": 0.9965, "test_f1_macro": 0.9920, "best_val_acc": 0.9964, "epochs": 12, "minutes": 25.5},
+    "no_label_smoothing": {"test_acc": 0.9977, "test_f1_macro": 0.9955, "best_val_acc": 0.9964, "epochs": 12, "minutes": 25.5},
+    "no_weight_decay":    {"test_acc": 0.9965, "test_f1_macro": 0.9947, "best_val_acc": 0.9964, "epochs": 12, "minutes": 25.6}
+  }
+}

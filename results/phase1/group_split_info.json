@@ -1,0 +1,14 @@
+{
+  "_meta": {"notebook": "khanlion/gemi-faz1-grup-split-egitim", "kernel_session": 351928841, "date": "2026-09-22",
+            "note": "Summary of split_lists_group_seed42.json (the full per-image lists, 583 KB, stay in the Kaggle output)."},
+  "protocol": "group-aware stratified 80/10/10, seed 42; group = union(file stem before .rf.<hash>, identical dHash); all members of a group go to the same partition; group class = majority class",
+  "n_groups": 2908,
+  "group_size_hist": {"1": 745, "2": 260, "3": 1587, "4": 30, "5": 1, "6": 178, "9": 76, "10": 1, "12": 14, "14": 1, "15": 5, "18": 4, "21": 2, "30": 1, "33": 1},
+  "sizes": {"train": 6831, "val": 849, "test": 796},
+  "leak_check": {"groups_spanning_partitions": 0, "test_exact_twin_in_train": 0, "test_hamming_le8": 0, "test_to_train_median_min_hamming": 87},
+  "per_class": {
+    "train": {"Aircraft Carrier": 723, "Bulkers": 232, "Car Carrier": 1630, "Container Ship": 783, "Cruise": 719, "DDG": 795, "Recreational": 218, "Sailboat": 317, "Submarine": 696, "Tug": 718},
+    "val": {"Aircraft Carrier": 100, "Bulkers": 29, "Car Carrier": 192, "Container Ship": 100, "Cruise": 83, "DDG": 97, "Recreational": 32, "Sailboat": 30, "Submarine": 87, "Tug": 99},
+    "test": {"Aircraft Carrier": 87, "Bulkers": 32, "Car Carrier": 219, "Container Ship": 79, "Cruise": 87, "DDG": 97, "Recreational": 13, "Sailboat": 11, "Submarine": 73, "Tug": 98}
+  }
+}

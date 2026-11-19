@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+data/
+runs/
+.DS_Store
+.venv*/
+space/models/
+space/examples/

@@ -1,0 +1,19 @@
+{
+  "_meta": {"notebook": "khanlion/gemi-yolov5-yolov8-baseline", "kernel_session": 350395699, "date": "2026-09-16",
+            "split": "original random split (seed 42), 856 test images, same recipe as the YOLOv11s run",
+            "note": "Copied from the Kaggle output file baseline_results.json on 2026-10-08."},
+  "YOLOv5su": {"weights_init": "yolov5su.pt", "mAP@0.5": 0.9938, "mAP@0.5:0.95": 0.9925, "precision": 0.9957, "recall": 0.9924, "f1": 0.994,
+               "inference_ms_per_image": 5.62, "params_million": 9.13, "model_size_mb": 18.5, "epochs_run": 96, "best_epoch": 90, "train_minutes": 126.5,
+               "per_class": {"Aircraft Carrier": {"precision": 0.9986, "recall": 1.0}, "Bulkers": {"precision": 0.9934, "recall": 0.9333},
+                             "Car Carrier": {"precision": 0.9965, "recall": 1.0}, "Container Ship": {"precision": 0.9987, "recall": 1.0},
+                             "Cruise": {"precision": 0.9986, "recall": 1.0}, "DDG": {"precision": 0.999, "recall": 1.0},
+                             "Recreational": {"precision": 0.9979, "recall": 1.0}, "Sailboat": {"precision": 0.9968, "recall": 1.0},
+                             "Submarine": {"precision": 0.9986, "recall": 1.0}, "Tug": {"precision": 0.9785, "recall": 0.9905}}},
+  "YOLOv8s": {"weights_init": "yolov8s.pt", "mAP@0.5": 0.9939, "mAP@0.5:0.95": 0.9939, "precision": 0.9963, "recall": 0.9912, "f1": 0.9937,
+              "inference_ms_per_image": 6.57, "params_million": 11.14, "model_size_mb": 22.5, "epochs_run": 85, "best_epoch": 72, "train_minutes": 116.2,
+              "per_class": {"Aircraft Carrier": {"precision": 0.9989, "recall": 1.0}, "Bulkers": {"precision": 0.9956, "recall": 0.9333},
+                            "Car Carrier": {"precision": 0.9995, "recall": 1.0}, "Container Ship": {"precision": 0.9991, "recall": 1.0},
+                            "Cruise": {"precision": 0.9987, "recall": 1.0}, "DDG": {"precision": 0.9988, "recall": 1.0},
+                            "Recreational": {"precision": 0.9982, "recall": 1.0}, "Sailboat": {"precision": 0.9962, "recall": 1.0},
+                            "Submarine": {"precision": 0.9986, "recall": 1.0}, "Tug": {"precision": 0.9791, "recall": 0.9783}}}
+}

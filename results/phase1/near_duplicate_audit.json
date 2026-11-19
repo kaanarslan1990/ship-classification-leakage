@@ -1,0 +1,29 @@
+{
+  "_meta": {"notebook": "khanlion/gemi-faz1-dogrulama", "kernel_session": 351922310, "date": "2026-09-22",
+            "method": "256-bit dHash (16x16 grey, horizontal gradient sign), min Hamming distance of each test image to the training set, original random split (seed 42)",
+            "note": "Copied from the Kaggle output file near_duplicate_audit.json on 2026-10-08."},
+  "test_vs_train_hamming<=0": 307,
+  "test_vs_train_hamming<=2": 354,
+  "test_vs_train_hamming<=4": 396,
+  "test_vs_train_hamming<=6": 429,
+  "test_vs_train_hamming<=8": 446,
+  "test_vs_train_hamming<=10": 459,
+  "test_vs_train_hamming<=12": 463,
+  "test_n": 856,
+  "train_n": 6777,
+  "train_internal_exact_dupe_groups": 1162,
+  "closest_pairs": [
+    ["USS-Zumwalt-DDG1000_jpg.rf.1a0e96a3f85564d658df413e9006cb6d.jpg", "USS-Zumwalt-DDG1000_jpg.rf.80b89bf48f79f4a34a71cf742d844259.jpg", 0],
+    ["GRANDE-COLONIA-2_jpg.rf.aba162069b2937bece6198bf75350fec.jpg", "GRANDE-COLONIA-2_jpg.rf.9331864396cbeb8fe2a7f10889fc0914.jpg", 0],
+    ["USS-Seawolf-SSN21_jpg.rf.2f2921bdf4bcf32597759a351e51fbc8.jpg", "USS-Seawolf-SSN21_jpg.rf.715a772864ecfd7a6a32b9bfd74c2f0d.jpg", 0],
+    ["USS-Carney-DDG64-3_jpg.rf.cf6d9fe5be1a3fceda46f460116c8e03.jpg", "USS-Carney-DDG64-3_jpg.rf.ff1ee4f9a5bab4957917ecb0ba072bef.jpg", 0],
+    ["H-Mercury-3_jpg.rf.bf67ef9a3a7adeb218af280bd071ec9f.jpg", "H-Mercury-3_jpg.rf.4b07884f3f5981a92cc6fc8b86bb1675.jpg", 0],
+    ["FS-Clemenceau-R98-8_jpg.rf.53b1436bfa48f5352daba889372f5ed1.jpg", "FS-Clemenceau-R98-8_jpg.rf.c776d074c1bc84833b4a3aad2cb9fcd3.jpg", 0],
+    ["CMA-CGM-MONTMARTRE-5_jpg.rf.8ca49cd97ceb66483bdbf1b9d7d9d322.jpg", "CMA-CGM-MONTMARTRE-5_jpg.rf.cbe075f8a701b639de819c8c0d014b5e.jpg", 0],
+    ["MARTORELL-3_jpg.rf.2d991e2c89aab6b3d16d4616d46e751d.jpg", "MARTORELL-3_jpg.rf.58babed5a9ab48ab2ba47582299b03df.jpg", 0],
+    ["TRANS-FUTURE-7-2_jpg.rf.c890993ff5902d5becfd2182bc6458b6.jpg", "TRANS-FUTURE-7-2_jpg.rf.eb5a74e37d9a17a749fe1abdf6cac882.jpg", 0],
+    ["YM-Tiptop-5_jpg.rf.7b78c4c7f10f62cddd447ec6e6a88d80.jpg", "YM-Tiptop-5_jpg.rf.c2ec7b645c0e1945abd08a38be7b1ee3.jpg", 0],
+    ["USS-New-Mexico-SSN779-5_jpg.rf.d9f7679effd2f2f26d297f159f4c7ec5.jpg", "USS-New-Mexico-SSN779-5_jpg.rf.7c5c339eab9b6c9da9b342a88361b198.jpg", 0],
+    ["Chang-Wang-Men_jpg.rf.34645d0f444e5ba41c68421ee2e1657c.jpg", "Chang-Wang-Men_jpg.rf.488d8d9559f37f29132637a6a030797e.jpg", 0]
+  ]
+}

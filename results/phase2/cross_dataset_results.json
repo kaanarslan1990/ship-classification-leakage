@@ -1,0 +1,23 @@
+{
+  "_meta": {"notebook": "khanlion/gemi-faz2-cross-dataset", "kernel_session": 352152288, "date": "2026-09-23",
+            "models": "group-split checkpoints (best_efficientnet_b4_group.pth, yolov11s_group best.pt), zero-shot, no fine-tuning",
+            "metrics": "acc / macro_f1 over images whose external class has a counterpart (shared_classes); oot_rate = share of those images predicted as a Ships-Image class with no counterpart; none_rate = YOLO produced no (matching) box",
+            "mappings": {
+              "GoDL Ships": "Bulkers, Container Ship, Car Carrier -> Cargo; DDG, Submarine -> Military; Aircraft Carrier -> Carrier; Cruise -> Cruise; Tankers excluded",
+              "GoDL Ships (alt map)": "as above but Car Carrier -> Carrier and Aircraft Carrier -> Military (hypothesis that GoDL 'Carrier' means car carrier)",
+              "Boat Types": "Cruise -> Cruise; Sailboat -> Sailboat; Bulkers, Container Ship, Car Carrier -> Cargo (freight boat); Ferry excluded",
+              "SeaShips": "object-level, 2,500 random label files; Bulkers -> Bulk (bulk/ore/general cargo); Container Ship -> Container; Cruise -> Passenger; fishing boat excluded. EfficientNet sees the GT crop (+8% margin); YOLO is scored on the box with best IoU >= 0.5 to the GT box"},
+            "note": "Copied from the Kaggle output file phase2_group_results.json on 2026-10-08; full confusion tables stay in that file."},
+  "GoDL Ships": {"n_total": 6252, "shared_classes": ["Cargo", "Military", "Carrier", "Cruise"],
+    "effnet": {"n_eval": 5035, "acc": 0.4431, "macro_f1": 0.4732, "recall_per_class": {"Cargo": 0.6075, "Military": 0.3608, "Carrier": 0.0175, "Cruise": 0.6082}, "oot_rate": 0.2792, "none_rate": 0.0},
+    "yolo": {"n_eval": 5035, "acc": 0.4405, "macro_f1": 0.4269, "recall_per_class": {"Cargo": 0.6283, "Military": 0.3548, "Carrier": 0.0535, "Cruise": 0.5084}, "oot_rate": 0.1595, "none_rate": 0.0185}},
+  "GoDL Ships (alt map)": {"n_total": 6252, "shared_classes": ["Cargo", "Military", "Carrier", "Cruise"],
+    "effnet": {"n_eval": 5035, "acc": 0.6781, "macro_f1": 0.7986, "recall_per_class": {"Cargo": 0.5995, "Military": 0.7301, "Carrier": 0.857, "Cruise": 0.6082}, "oot_rate": 0.2792, "none_rate": 0.0},
+    "yolo": {"n_eval": 5035, "acc": 0.6308, "macro_f1": 0.6704, "recall_per_class": {"Cargo": 0.6151, "Military": 0.8303, "Carrier": 0.524, "Cruise": 0.5084}, "oot_rate": 0.1595, "none_rate": 0.0185}},
+  "Boat Types": {"n_total": 837, "shared_classes": ["Cruise", "Sailboat", "Cargo"],
+    "effnet": {"n_eval": 756, "acc": 0.7765, "macro_f1": 0.635, "recall_per_class": {"Cruise": 0.7531, "Sailboat": 0.8238, "Cargo": 0.1724}, "oot_rate": 0.1508, "none_rate": 0.0},
+    "yolo": {"n_eval": 756, "acc": 0.5873, "macro_f1": 0.5592, "recall_per_class": {"Cruise": 0.7573, "Sailboat": 0.5164, "Cargo": 0.3793}, "oot_rate": 0.25, "none_rate": 0.0079}},
+  "SeaShips": {"n_total": 3270, "shared_classes": ["Bulk", "Container", "Passenger"],
+    "effnet": {"n_eval": 2490, "acc": 0.3663, "macro_f1": 0.4087, "recall_per_class": {"Bulk": 0.348, "Container": 0.6295, "Passenger": 0.0897}, "oot_rate": 0.5353, "none_rate": 0.0},
+    "yolo": {"n_eval": 2490, "acc": 0.0048, "macro_f1": 0.0076, "recall_per_class": {"Bulk": 0.0049, "Container": 0.0066, "Passenger": 0.0}, "oot_rate": 0.0016, "none_rate": 0.992}}
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or the leak-free splits, please cite the paper."
+title: "Data Leakage in Ship Classification: A Comparison of YOLO and EfficientNet-B4"
+type: software
+license: MIT
+repository-code: "https://github.com/kaanarslan1990/ship-classification-leakage"
+url: "https://kaanarslan1990.github.io/ship-classification-leakage/"
+authors:
+  - family-names: Arslan
+    given-names: "Oğuz Kaan"
+    orcid: "https://orcid.org/0009-0005-9168-2856"
+    affiliation: "Bilecik Şeyh Edebali University"
+  - family-names: Yayla
+    given-names: "Rıdvan"
+    orcid: "https://orcid.org/0000-0002-1105-9169"
+    affiliation: "Bilecik Şeyh Edebali University"
+preferred-citation:
+  type: article
+  title: "Data Leakage in Ship Classification: A Comparison of YOLO and EfficientNet-B4"
+  authors:
+    - family-names: Arslan
+      given-names: "Oğuz Kaan"
+    - family-names: Yayla
+      given-names: "Rıdvan"
+  year: 2026
+  notes: "Manuscript under review"

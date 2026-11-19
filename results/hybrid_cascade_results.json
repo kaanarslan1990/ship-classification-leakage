@@ -1,0 +1,5659 @@
+{
+  "_meta": {
+    "notebook": "khanlion/gemi-hybrid-cascade (Version 2; Version 1 failed on a Kaggle input-mount error)",
+    "script_version": 362099555,
+    "date": "2026-10-25",
+    "source": "notebooks/build_hybrid_cascade.py -> notebooks/hybrid_cascade.ipynb; copied from the Kaggle output hybrid_cascade_results.json (per-image E0 predictions stay in e0_predictions.npz there)",
+    "checkpoints": "gemi-faz1-grup-split-egitim seed 0 (YOLO) / 42 (EfficientNet); seeds 1-2 and vessel-split weights were not kept",
+    "image_level_acc": "YOLO: class of the highest-confidence box at conf 0.25, no box = wrong; EfficientNet: argmax softmax, 380 px resize",
+    "runtime_min": 56.2,
+    "split_check": "group split rebuilt with the gemi-faz1-grup-split-egitim code: 2908 groups, 6831/849/796; val 849/849 and test 796/796 file names identical to split_lists_group_seed42.json",
+    "reproduction": "test YOLOv11s 0.9686 and EfficientNet-B4 0.9648 = paper Table 4 / results/phase1 exactly",
+    "seaships_sample_note": "same code and seed as gemi-faz2-cross-dataset, but this run found 3230 objects / 2483 shared (paper run 3270 / 2490) and GT-crop EfficientNet 0.3677 (paper 0.3663); the 2,500-file sample is therefore not byte-identical to the paper's; the Kaggle SeaShips copy is 640x640"
+  },
+  "E0_group_split_seed0": {
+    "val": {
+      "YOLOv11s": {
+        "acc": 0.967,
+        "n_correct": 821,
+        "n": 849,
+        "wilson95": [
+          0.9527,
+          0.9771
+        ],
+        "macro_f1": 0.9565,
+        "recall_per_class": {
+          "Aircraft Carrier": 0.97,
+          "Bulkers": 1.0,
+          "Car Carrier": 0.9896,
+          "Container Ship": 0.97,
+          "Cruise": 0.9639,
+          "DDG": 1.0,
+          "Recreational": 0.9062,
+          "Sailboat": 1.0,
+          "Submarine": 1.0,
+          "Tug": 0.8586
+        }
+      },
+      "EfficientNet-B4": {
+        "acc": 0.9906,
+        "n_correct": 841,
+        "n": 849,
+        "wilson95": [
+          0.9815,
+          0.9952
+        ],
+        "macro_f1": 0.9901,
+        "recall_per_class": {
+          "Aircraft Carrier": 1.0,
+          "Bulkers": 1.0,
+          "Car Carrier": 1.0,
+          "Container Ship": 0.97,
+          "Cruise": 1.0,
+          "DDG": 1.0,
+          "Recreational": 1.0,
+          "Sailboat": 1.0,
+          "Submarine": 1.0,
+          "Tug": 0.9495
+        }
+      },
+      "yolo_no_box": 0,
+      "agreement": {
+        "both_correct": 819,
+        "only_yolo_correct": 2,
+        "only_effnet_correct": 22,
+        "both_wrong": 6
+      },
+      "oracle_acc": 0.9929,
+      "oracle_wilson95": [
+        0.9847,
+        0.9968
+      ],
+      "mcnemar_yolo_vs_effnet": {
+        "only_first_correct": 2,
+        "only_second_correct": 22,
+        "p_exact_binomial": 0.0,
+        "chi2_cc": 15.042,
+        "p_chi2_cc": 0.0001
+      }
+    },
+    "test": {
+      "YOLOv11s": {
+        "acc": 0.9686,
+        "n_correct": 771,
+        "n": 796,
+        "wilson95": [
+          0.954,
+          0.9786
+        ],
+        "macro_f1": 0.9288,
+        "recall_per_class": {
+          "Aircraft Carrier": 1.0,
+          "Bulkers": 0.9688,
+          "Car Carrier": 0.9863,
+          "Container Ship": 0.9241,
+          "Cruise": 1.0,
+          "DDG": 0.9794,
+          "Recreational": 0.5385,
+          "Sailboat": 1.0,
+          "Submarine": 1.0,
+          "Tug": 0.9286
+        }
+      },
+      "EfficientNet-B4": {
+        "acc": 0.9648,
+        "n_correct": 768,
+        "n": 796,
+        "wilson95": [
+          0.9496,
+          0.9756
+        ],
+        "macro_f1": 0.9177,
+        "recall_per_class": {
+          "Aircraft Carrier": 1.0,
+          "Bulkers": 0.8438,
+          "Car Carrier": 0.9954,
+          "Container Ship": 0.9241,
+          "Cruise": 1.0,
+          "DDG": 0.9897,
+          "Recreational": 0.5385,
+          "Sailboat": 1.0,
+          "Submarine": 1.0,
+          "Tug": 0.9082
+        }
+      },
+      "yolo_no_box": 0,
+      "agreement": {
+        "both_correct": 764,
+        "only_yolo_correct": 7,
+        "only_effnet_correct": 4,
+        "both_wrong": 21
+      },
+      "oracle_acc": 0.9736,
+      "oracle_wilson95": [
+        0.96,
+        0.9827
+      ],
+      "mcnemar_yolo_vs_effnet": {
+        "only_first_correct": 7,
+        "only_second_correct": 4,
+        "p_exact_binomial": 0.5488,
+        "chi2_cc": 0.364,
+        "p_chi2_cc": 0.5465
+      }
+    },
+    "fusion": {
+      "rule": "argmax(w * YOLO per-class max box conf (conf>=0.001, L1-normalised; uniform if no box) + (1-w) * EfficientNet softmax)",
+      "w_grid": "0..1 step 0.05",
+      "w_selected_on_val": 0.2,
+      "val_acc_at_w": 0.9929,
+      "test": {
+        "acc": 0.9661,
+        "n_correct": 769,
+        "n": 796,
+        "wilson95": [
+          0.9511,
+          0.9766
+        ],
+        "macro_f1": 0.9151,
+        "recall_per_class": {
+          "Aircraft Carrier": 1.0,
+          "Bulkers": 0.8438,
+          "Car Carrier": 0.9954,
+          "Container Ship": 0.9241,
+          "Cruise": 1.0,
+          "DDG": 1.0,
+          "Recreational": 0.5385,
+          "Sailboat": 1.0,
+          "Submarine": 1.0,
+          "Tug": 0.9082
+        }
+      },
+      "mcnemar_vs_yolo": {
+        "only_first_correct": 4,
+        "only_second_correct": 6,
+        "p_exact_binomial": 0.7539,
+        "chi2_cc": 0.1,
+        "p_chi2_cc": 0.7518
+      },
+      "mcnemar_vs_effnet": {
+        "only_first_correct": 1,
+        "only_second_correct": 0,
+        "p_exact_binomial": 1.0,
+        "chi2_cc": 0.0,
+        "p_chi2_cc": 1.0
+      },
+      "test_acc_over_w_grid_for_reference_only": {
+        "0.0": 0.9648,
+        "0.05": 0.9648,
+        "0.1": 0.9661,
+        "0.15": 0.9661,
+        "0.2": 0.9661,
+        "0.25": 0.9661,
+        "0.3": 0.9686,
+        "0.35": 0.9686,
+        "0.4": 0.9673,
+        "0.45": 0.9661,
+        "0.5": 0.9661,
+        "0.55": 0.9661,
+        "0.6": 0.9661,
+        "0.65": 0.9661,
+        "0.7": 0.9661,
+        "0.75": 0.9673,
+        "0.8": 0.9686,
+        "0.85": 0.9686,
+        "0.9": 0.9686,
+        "0.95": 0.9686,
+        "1.0": 0.9686
+      }
+    },
+    "gating": {
+      "rule": "YOLO top-box class if its conf >= tau, else EfficientNet argmax (no box -> EfficientNet)",
+      "tau_grid": "0..1 step 0.01",
+      "tau_selected_on_val": 0.95,
+      "val_acc_at_tau": 0.9918,
+      "test": {
+        "acc": 0.9636,
+        "n_correct": 767,
+        "n": 796,
+        "wilson95": [
+          0.9482,
+          0.9745
+        ],
+        "macro_f1": 0.9166,
+        "recall_per_class": {
+          "Aircraft Carrier": 1.0,
+          "Bulkers": 0.8438,
+          "Car Carrier": 0.9954,
+          "Container Ship": 0.9241,
+          "Cruise": 1.0,
+          "DDG": 0.9794,
+          "Recreational": 0.5385,
+          "Sailboat": 1.0,
+          "Submarine": 1.0,
+          "Tug": 0.9082
+        }
+      },
+      "test_share_routed_to_yolo": 0.892,
+      "mcnemar_vs_yolo": {
+        "only_first_correct": 3,
+        "only_second_correct": 7,
+        "p_exact_binomial": 0.3438,
+        "chi2_cc": 0.9,
+        "p_chi2_cc": 0.3428
+      },
+      "mcnemar_vs_effnet": {
+        "only_first_correct": 0,
+        "only_second_correct": 1,
+        "p_exact_binomial": 1.0,
+        "chi2_cc": 0.0,
+        "p_chi2_cc": 1.0
+      }
+    },
+    "note": "val also selected the checkpoints (best val mAP / best val acc), so val accuracy is optimistic and leaves few disagreements to tune on"
+  },
+  "E2a_seaships_cascade": {
+    "sample": {
+      "n_label_files": 2500,
+      "n_images": 2500,
+      "n_objects": 3230,
+      "n_shared_objects": 2483,
+      "per_class": {
+        "Bulk": 1997,
+        "Fishing": 747,
+        "Container": 318,
+        "Passenger": 168
+      },
+      "size_bins_shared": {
+        "large": 1787,
+        "medium": 676,
+        "small": 20
+      },
+      "mapping": "Bulkers->Bulk (bulk cargo carrier, ore carrier, general cargo ship); Container Ship->Container; Cruise->Passenger; fishing boat excluded"
+    },
+    "gt_crop_effnet": {
+      "acc": 0.3677,
+      "wilson95": [
+        0.349,
+        0.3869
+      ],
+      "acc_by_size": {
+        "small": 0.05,
+        "medium": 0.2559,
+        "large": 0.4135
+      }
+    },
+    "configs": {
+      "plain_conf0.25": {
+        "min_conf": 0.25,
+        "n_pred_boxes": 3146,
+        "n": 2483,
+        "object_recall": 0.0081,
+        "effnet_acc_on_pred_crop": 0.65,
+        "end_to_end_acc": 0.0052,
+        "object_recall_wilson95": [
+          0.0052,
+          0.0124
+        ],
+        "end_to_end_wilson95": [
+          0.0031,
+          0.0089
+        ],
+        "object_recall_any_match_not_one_to_one": 0.0081,
+        "gt_crop_acc_on_same_matched_objects": 0.65,
+        "by_size": {
+          "small": {
+            "n": 20,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "medium": {
+            "n": 676,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "large": {
+            "n": 1787,
+            "object_recall": 0.0112,
+            "effnet_acc_on_pred_crop": 0.65,
+            "end_to_end_acc": 0.0073
+          }
+        },
+        "by_class": {
+          "Bulk": {
+            "n": 1997,
+            "object_recall": 0.0095,
+            "effnet_acc_on_pred_crop": 0.6316,
+            "end_to_end_acc": 0.006
+          },
+          "Container": {
+            "n": 318,
+            "object_recall": 0.0031,
+            "effnet_acc_on_pred_crop": 1.0,
+            "end_to_end_acc": 0.0031
+          },
+          "Passenger": {
+            "n": 168,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          }
+        }
+      },
+      "plain_conf0.05": {
+        "min_conf": 0.05,
+        "n_pred_boxes": 3850,
+        "n": 2483,
+        "object_recall": 0.0097,
+        "effnet_acc_on_pred_crop": 0.6667,
+        "end_to_end_acc": 0.0064,
+        "object_recall_wilson95": [
+          0.0065,
+          0.0143
+        ],
+        "end_to_end_wilson95": [
+          0.004,
+          0.0104
+        ],
+        "object_recall_any_match_not_one_to_one": 0.0097,
+        "gt_crop_acc_on_same_matched_objects": 0.6667,
+        "by_size": {
+          "small": {
+            "n": 20,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "medium": {
+            "n": 676,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "large": {
+            "n": 1787,
+            "object_recall": 0.0134,
+            "effnet_acc_on_pred_crop": 0.6667,
+            "end_to_end_acc": 0.009
+          }
+        },
+        "by_class": {
+          "Bulk": {
+            "n": 1997,
+            "object_recall": 0.0115,
+            "effnet_acc_on_pred_crop": 0.6522,
+            "end_to_end_acc": 0.0075
+          },
+          "Container": {
+            "n": 318,
+            "object_recall": 0.0031,
+            "effnet_acc_on_pred_crop": 1.0,
+            "end_to_end_acc": 0.0031
+          },
+          "Passenger": {
+            "n": 168,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          }
+        }
+      },
+      "sahi512_overlap0.2_conf0.25": {
+        "min_conf": 0.25,
+        "n_pred_boxes": 6820,
+        "n": 2483,
+        "object_recall": 0.0379,
+        "effnet_acc_on_pred_crop": 0.6809,
+        "end_to_end_acc": 0.0258,
+        "object_recall_wilson95": [
+          0.031,
+          0.0461
+        ],
+        "end_to_end_wilson95": [
+          0.0202,
+          0.0328
+        ],
+        "object_recall_any_match_not_one_to_one": 0.0379,
+        "gt_crop_acc_on_same_matched_objects": 0.7447,
+        "by_size": {
+          "small": {
+            "n": 20,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "medium": {
+            "n": 676,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "large": {
+            "n": 1787,
+            "object_recall": 0.0526,
+            "effnet_acc_on_pred_crop": 0.6809,
+            "end_to_end_acc": 0.0358
+          }
+        },
+        "by_class": {
+          "Bulk": {
+            "n": 1997,
+            "object_recall": 0.0376,
+            "effnet_acc_on_pred_crop": 0.6533,
+            "end_to_end_acc": 0.0245
+          },
+          "Container": {
+            "n": 318,
+            "object_recall": 0.0566,
+            "effnet_acc_on_pred_crop": 0.8333,
+            "end_to_end_acc": 0.0472
+          },
+          "Passenger": {
+            "n": 168,
+            "object_recall": 0.006,
+            "effnet_acc_on_pred_crop": 0.0,
+            "end_to_end_acc": 0.0
+          }
+        }
+      },
+      "sahi512_overlap0.2_conf0.05": {
+        "min_conf": 0.05,
+        "n_pred_boxes": 9066,
+        "n": 2483,
+        "object_recall": 0.0576,
+        "effnet_acc_on_pred_crop": 0.6294,
+        "end_to_end_acc": 0.0362,
+        "object_recall_wilson95": [
+          0.0491,
+          0.0675
+        ],
+        "end_to_end_wilson95": [
+          0.0296,
+          0.0443
+        ],
+        "object_recall_any_match_not_one_to_one": 0.058,
+        "gt_crop_acc_on_same_matched_objects": 0.6783,
+        "by_size": {
+          "small": {
+            "n": 20,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "medium": {
+            "n": 676,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "large": {
+            "n": 1787,
+            "object_recall": 0.08,
+            "effnet_acc_on_pred_crop": 0.6294,
+            "end_to_end_acc": 0.0504
+          }
+        },
+        "by_class": {
+          "Bulk": {
+            "n": 1997,
+            "object_recall": 0.0611,
+            "effnet_acc_on_pred_crop": 0.5984,
+            "end_to_end_acc": 0.0366
+          },
+          "Container": {
+            "n": 318,
+            "object_recall": 0.0629,
+            "effnet_acc_on_pred_crop": 0.85,
+            "end_to_end_acc": 0.0535
+          },
+          "Passenger": {
+            "n": 168,
+            "object_recall": 0.006,
+            "effnet_acc_on_pred_crop": 0.0,
+            "end_to_end_acc": 0.0
+          }
+        }
+      },
+      "sahi320_overlap0.2_conf0.25": {
+        "min_conf": 0.25,
+        "n_pred_boxes": 16186,
+        "n": 2483,
+        "object_recall": 0.052,
+        "effnet_acc_on_pred_crop": 0.5039,
+        "end_to_end_acc": 0.0262,
+        "object_recall_wilson95": [
+          0.0439,
+          0.0614
+        ],
+        "end_to_end_wilson95": [
+          0.0206,
+          0.0332
+        ],
+        "object_recall_any_match_not_one_to_one": 0.0524,
+        "gt_crop_acc_on_same_matched_objects": 0.6124,
+        "by_size": {
+          "small": {
+            "n": 20,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "medium": {
+            "n": 676,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "large": {
+            "n": 1787,
+            "object_recall": 0.0722,
+            "effnet_acc_on_pred_crop": 0.5039,
+            "end_to_end_acc": 0.0364
+          }
+        },
+        "by_class": {
+          "Bulk": {
+            "n": 1997,
+            "object_recall": 0.0481,
+            "effnet_acc_on_pred_crop": 0.4792,
+            "end_to_end_acc": 0.023
+          },
+          "Container": {
+            "n": 318,
+            "object_recall": 0.0755,
+            "effnet_acc_on_pred_crop": 0.6667,
+            "end_to_end_acc": 0.0503
+          },
+          "Passenger": {
+            "n": 168,
+            "object_recall": 0.0536,
+            "effnet_acc_on_pred_crop": 0.3333,
+            "end_to_end_acc": 0.0179
+          }
+        }
+      },
+      "sahi320_overlap0.2_conf0.05": {
+        "min_conf": 0.05,
+        "n_pred_boxes": 19876,
+        "n": 2483,
+        "object_recall": 0.0725,
+        "effnet_acc_on_pred_crop": 0.4722,
+        "end_to_end_acc": 0.0342,
+        "object_recall_wilson95": [
+          0.0629,
+          0.0834
+        ],
+        "end_to_end_wilson95": [
+          0.0278,
+          0.0421
+        ],
+        "object_recall_any_match_not_one_to_one": 0.0733,
+        "gt_crop_acc_on_same_matched_objects": 0.5667,
+        "by_size": {
+          "small": {
+            "n": 20,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "medium": {
+            "n": 676,
+            "object_recall": 0.0,
+            "effnet_acc_on_pred_crop": null,
+            "end_to_end_acc": 0.0
+          },
+          "large": {
+            "n": 1787,
+            "object_recall": 0.1007,
+            "effnet_acc_on_pred_crop": 0.4722,
+            "end_to_end_acc": 0.0476
+          }
+        },
+        "by_class": {
+          "Bulk": {
+            "n": 1997,
+            "object_recall": 0.0671,
+            "effnet_acc_on_pred_crop": 0.4104,
+            "end_to_end_acc": 0.0275
+          },
+          "Container": {
+            "n": 318,
+            "object_recall": 0.1101,
+            "effnet_acc_on_pred_crop": 0.7714,
+            "end_to_end_acc": 0.0849
+          },
+          "Passenger": {
+            "n": 168,
+            "object_recall": 0.0655,
+            "effnet_acc_on_pred_crop": 0.2727,
+            "end_to_end_acc": 0.0179
+          }
+        }
+      }
+    },
+    "protocol": "YOLOv11s group-split best.pt, 640 px; class ignored (class-agnostic NMS IoU 0.5); GT matched one-to-one greedily at IoU >= 0.5; matched predicted box cropped with 8% margin -> EfficientNet-B4; end-to-end: missed object = wrong; COCO bins on GT box area in px",
+    "box_diagnostic": {
+      "notebook": "khanlion/gemi-seaships-box-diag (notebooks/seaships_box_diag.ipynb), plain YOLOv11s 640 px, conf 0.05, same seed-0 sample",
+      "n_label_files_total": 6979,
+      "label_files_by_split": {
+        "train": 5584,
+        "test": 1395
+      },
+      "n_shared_objects": 2483,
+      "n_images_with_shared_objects": 2143,
+      "images_with_any_box_conf0.05": 1.0,
+      "recall_at_iou": {
+        "0.1": 0.3544,
+        "0.2": 0.1293,
+        "0.3": 0.062,
+        "0.4": 0.0246,
+        "0.5": 0.0109
+      },
+      "best_iou_pct10_25_50_75_90": [
+        0.0114,
+        0.0254,
+        0.0676,
+        0.1343,
+        0.2336
+      ],
+      "gt_covered_by_a_box_ioa_ge_0.5": 0.9899,
+      "gt_covered_ioa_ge_0.9": 0.9041,
+      "gt_area_frac_pct10_25_50_75_90": [
+        0.0095,
+        0.0203,
+        0.0516,
+        0.1002,
+        0.1609
+      ],
+      "top_box_area_frac_pct10_25_50_75_90": [
+        0.3882,
+        0.506,
+        0.8129,
+        0.9778,
+        0.9916
+      ],
+      "top_box_conf_pct10_25_50_75_90": [
+        0.3768,
+        0.5564,
+        0.7859,
+        0.8834,
+        0.9399
+      ],
+      "top_box_class_counts": {
+        "Car Carrier": 1493,
+        "Bulkers": 320,
+        "Container Ship": 156,
+        "Submarine": 126,
+        "DDG": 31,
+        "Aircraft Carrier": 17
+      },
+      "reading": "wrong scale, not wrong place: the detector fires on every image and its boxes cover 99% of GT ships (IoA>=0.5), but the top box spans a median 81% of the frame vs a median GT area of 5%, so IoU stays low (median best IoU 0.07); it learned the Ships Image prior of one ship filling the frame",
+      "note_any_match_recall_0.5": "0.0109 here (any box, no agnostic NMS) vs 0.0097 in configs.plain_conf0.05 (one-to-one after class-agnostic NMS)"
+    }
+  },
+  "E2a_box_diagnosis": {
+    "notebook": "khanlion/gemi-seaships-box-diag -> notebooks/seaships_box_diag.ipynb",
+    "protocol": "zero-shot YOLOv11s group-split seed-0 best.pt, 640 px, conf 0.05, class-aware boxes; per shared-class GT object: best IoU and best IoA (intersection / GT area) over all boxes; area fractions of the image; top box = highest-confidence box of the image",
+    "finding": "boxes are in the right place but far too large: 99% of GT objects lie >=50% inside a predicted box (90% >=90% inside), yet median best IoU is 0.068 because the top box covers a median 81% of the frame vs a median GT area of 5%; the detector learned frame-filling boxes from the single-ship ship-dataset and does not localise individual vessels",
+    "n_label_files_total": 6979,
+    "n_shared_objects": 2483,
+    "n_images": 2143,
+    "images_with_any_box_conf0.05": 1.0,
+    "recall_at_iou": {
+      "0.1": 0.3544,
+      "0.2": 0.1293,
+      "0.3": 0.062,
+      "0.4": 0.0246,
+      "0.5": 0.0109
+    },
+    "best_iou_pct10_25_50_75_90": [
+      0.0114,
+      0.0254,
+      0.0676,
+      0.1343,
+      0.2336
+    ],
+    "gt_covered_by_a_box_ioa_ge_0.5": 0.9899,
+    "gt_covered_ioa_ge_0.9": 0.9041,
+    "gt_area_frac_pct": [
+      0.0095,
+      0.0203,
+      0.0516,
+      0.1002,
+      0.1609
+    ],
+    "top_box_area_frac_pct": [
+      0.3882,
+      0.506,
+      0.8129,
+      0.9778,
+      0.9916
+    ],
+    "top_box_conf_pct": [
+      0.3768,
+      0.5564,
+      0.7859,
+      0.8834,
+      0.9399
+    ],
+    "top_box_class_counts": {
+      "2": 1493,
+      "1": 320,
+      "3": 156,
+      "5": 31,
+      "0": 17,
+      "8": 126
+    }
+  },
+  "E2b": {
+    "notebook": "khanlion/gemi-seaships-finetune -> notebooks/seaships_finetune.ipynb",
+    "note": "zero_shot_rerun reproduces E2a plain_conf0.25/0.05 exactly; near-duplicate subset = test images with min dHash Hamming > 10 (of 256) to train+val",
+    "_meta": {
+      "checkpoints": "gemi-faz1-grup-split-egitim seed 0 (YOLO start point) / 42 (EfficientNet, zero-shot)",
+      "gpu": "Tesla T4",
+      "runtime_min": 76.4
+    },
+    "split": {
+      "rule": "test = the 2,500-label E2a sample; duplicate groups (exact 16x16 dHash or Roboflow stem, union-find over all 6,979 files) touching a test file are dropped; remaining groups shuffled (random.Random(0)) and split 90/10 train/val by image count",
+      "n_files_total": 6979,
+      "n_groups": 6977,
+      "test": 2500,
+      "train": 4030,
+      "val": 447,
+      "dropped_group_mates_of_test": 2,
+      "source_dirs": {
+        "train": {
+          "train": 3223,
+          "test": 807
+        },
+        "val": {
+          "train": 354,
+          "test": 93
+        },
+        "test": {
+          "train": 2006,
+          "test": 494
+        }
+      },
+      "test_min_dhash_hamming_to_trainval": {
+        "pct10_25_50_75_90": [
+          8.0,
+          11.0,
+          15.0,
+          20.0,
+          28.0
+        ],
+        "share_le_2": 0.0024,
+        "share_le_5": 0.038,
+        "share_le_10": 0.244,
+        "share_le_20": 0.7716,
+        "bits": 256
+      }
+    },
+    "training": {
+      "args": {
+        "epochs": 50,
+        "patience": 10,
+        "imgsz": 640,
+        "batch": 16,
+        "device": 0,
+        "seed": 0,
+        "deterministic": true,
+        "workers": 4,
+        "single_cls": true
+      },
+      "start_checkpoint": "yolov11s_group seed-0 best.pt (10 classes; detection head class branch re-initialised for nc=1)",
+      "epochs_run": 50,
+      "best_epoch_by_val_mAP50": 36,
+      "val_at_best": {
+        "mAP50": 0.9879,
+        "mAP50_95": 0.766,
+        "precision": 0.9783,
+        "recall": 0.9446
+      },
+      "train_minutes": 44.0
+    },
+    "cascade": {
+      "protocol": "640 px; class-aware predict then class-agnostic NMS IoU 0.5; GT matched one-to-one greedily at IoU >= 0.5; matched predicted box cropped with 8% margin -> EfficientNet-B4 (zero-shot) -> Bulkers->Bulk, Container Ship->Container, Cruise->Passenger, other classes wrong; end-to-end over the 2,483 shared-class objects, missed object = wrong; macro-F1 over Bulk/Container/Passenger; AP@0.5 class-agnostic over all labelled objects incl. fishing boat; COCO bins on GT px area",
+      "gt_crop_effnet": {
+        "acc": 0.3677,
+        "wilson95": [
+          0.349,
+          0.3869
+        ],
+        "macro_f1": 0.3923,
+        "acc_by_size": {
+          "small": 0.05,
+          "medium": 0.2559,
+          "large": 0.4135
+        }
+      },
+      "detectors": {
+        "finetuned_ship1": {
+          "weights": "e2b/weights/best.pt",
+          "ap50_all_objects": 0.9845,
+          "n_gt_all_objects": 3230,
+          "configs": {
+            "conf0.25": {
+              "min_conf": 0.25,
+              "n_pred_boxes": 3320,
+              "box_precision_iou0.5_any_object": 0.9506,
+              "n": 2483,
+              "object_recall": 0.9803,
+              "effnet_acc_on_pred_crop": 0.3784,
+              "effnet_acc_on_gt_crop_same_objects": 0.3735,
+              "end_to_end_acc": 0.3709,
+              "end_to_end_wilson95": [
+                0.3521,
+                0.3901
+              ],
+              "object_recall_wilson95": [
+                0.974,
+                0.985
+              ],
+              "end_to_end_macro_f1": 0.4082,
+              "object_recall_all_classes_incl_fishing": 0.9765,
+              "best_iou_pct10_25_50_75_90_shared": [
+                0.777,
+                0.8608,
+                0.9146,
+                0.9486,
+                0.9671
+              ],
+              "by_size": {
+                "small": {
+                  "n": 20,
+                  "object_recall": 0.8,
+                  "effnet_acc_on_pred_crop": 0.0,
+                  "effnet_acc_on_gt_crop_same_objects": 0.0625,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    -0.0,
+                    0.1611
+                  ]
+                },
+                "medium": {
+                  "n": 676,
+                  "object_recall": 0.9808,
+                  "effnet_acc_on_pred_crop": 0.2579,
+                  "effnet_acc_on_gt_crop_same_objects": 0.2579,
+                  "end_to_end_acc": 0.253,
+                  "end_to_end_wilson95": [
+                    0.2216,
+                    0.2871
+                  ]
+                },
+                "large": {
+                  "n": 1787,
+                  "object_recall": 0.9821,
+                  "effnet_acc_on_pred_crop": 0.4274,
+                  "effnet_acc_on_gt_crop_same_objects": 0.4199,
+                  "end_to_end_acc": 0.4197,
+                  "end_to_end_wilson95": [
+                    0.397,
+                    0.4427
+                  ]
+                }
+              },
+              "by_class": {
+                "Bulk": {
+                  "n": 1997,
+                  "object_recall": 0.978,
+                  "effnet_acc_on_pred_crop": 0.3661,
+                  "effnet_acc_on_gt_crop_same_objects": 0.3625,
+                  "end_to_end_acc": 0.358,
+                  "end_to_end_wilson95": [
+                    0.3373,
+                    0.3793
+                  ]
+                },
+                "Container": {
+                  "n": 318,
+                  "object_recall": 0.9937,
+                  "effnet_acc_on_pred_crop": 0.6108,
+                  "effnet_acc_on_gt_crop_same_objects": 0.6044,
+                  "end_to_end_acc": 0.6069,
+                  "end_to_end_wilson95": [
+                    0.5523,
+                    0.659
+                  ]
+                },
+                "Passenger": {
+                  "n": 168,
+                  "object_recall": 0.9821,
+                  "effnet_acc_on_pred_crop": 0.0788,
+                  "effnet_acc_on_gt_crop_same_objects": 0.0606,
+                  "end_to_end_acc": 0.0774,
+                  "end_to_end_wilson95": [
+                    0.0458,
+                    0.1279
+                  ]
+                }
+              },
+              "no_near_duplicate_in_trainval_hamming_gt10": {
+                "n": 1956,
+                "object_recall": 0.978,
+                "effnet_acc_on_pred_crop": 0.3994,
+                "effnet_acc_on_gt_crop_same_objects": 0.39,
+                "end_to_end_acc": 0.3906,
+                "end_to_end_wilson95": [
+                  0.3692,
+                  0.4124
+                ]
+              }
+            },
+            "conf0.05": {
+              "min_conf": 0.05,
+              "n_pred_boxes": 3579,
+              "box_precision_iou0.5_any_object": 0.893,
+              "n": 2483,
+              "object_recall": 0.9891,
+              "effnet_acc_on_pred_crop": 0.3758,
+              "effnet_acc_on_gt_crop_same_objects": 0.3705,
+              "end_to_end_acc": 0.3717,
+              "end_to_end_wilson95": [
+                0.3529,
+                0.3909
+              ],
+              "object_recall_wilson95": [
+                0.9842,
+                0.9925
+              ],
+              "end_to_end_macro_f1": 0.4083,
+              "object_recall_all_classes_incl_fishing": 0.9867,
+              "best_iou_pct10_25_50_75_90_shared": [
+                0.7784,
+                0.8608,
+                0.9146,
+                0.9486,
+                0.9671
+              ],
+              "by_size": {
+                "small": {
+                  "n": 20,
+                  "object_recall": 0.9,
+                  "effnet_acc_on_pred_crop": 0.0,
+                  "effnet_acc_on_gt_crop_same_objects": 0.0556,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    -0.0,
+                    0.1611
+                  ]
+                },
+                "medium": {
+                  "n": 676,
+                  "object_recall": 0.9896,
+                  "effnet_acc_on_pred_crop": 0.2571,
+                  "effnet_acc_on_gt_crop_same_objects": 0.2571,
+                  "end_to_end_acc": 0.2544,
+                  "end_to_end_wilson95": [
+                    0.2231,
+                    0.2886
+                  ]
+                },
+                "large": {
+                  "n": 1787,
+                  "object_recall": 0.9899,
+                  "effnet_acc_on_pred_crop": 0.4245,
+                  "effnet_acc_on_gt_crop_same_objects": 0.4166,
+                  "end_to_end_acc": 0.4203,
+                  "end_to_end_wilson95": [
+                    0.3976,
+                    0.4433
+                  ]
+                }
+              },
+              "by_class": {
+                "Bulk": {
+                  "n": 1997,
+                  "object_recall": 0.9885,
+                  "effnet_acc_on_pred_crop": 0.3632,
+                  "effnet_acc_on_gt_crop_same_objects": 0.3592,
+                  "end_to_end_acc": 0.359,
+                  "end_to_end_wilson95": [
+                    0.3383,
+                    0.3803
+                  ]
+                },
+                "Container": {
+                  "n": 318,
+                  "object_recall": 0.9937,
+                  "effnet_acc_on_pred_crop": 0.6108,
+                  "effnet_acc_on_gt_crop_same_objects": 0.6044,
+                  "end_to_end_acc": 0.6069,
+                  "end_to_end_wilson95": [
+                    0.5523,
+                    0.659
+                  ]
+                },
+                "Passenger": {
+                  "n": 168,
+                  "object_recall": 0.9881,
+                  "effnet_acc_on_pred_crop": 0.0783,
+                  "effnet_acc_on_gt_crop_same_objects": 0.0602,
+                  "end_to_end_acc": 0.0774,
+                  "end_to_end_wilson95": [
+                    0.0458,
+                    0.1279
+                  ]
+                }
+              },
+              "no_near_duplicate_in_trainval_hamming_gt10": {
+                "n": 1956,
+                "object_recall": 0.9882,
+                "effnet_acc_on_pred_crop": 0.3963,
+                "effnet_acc_on_gt_crop_same_objects": 0.3864,
+                "end_to_end_acc": 0.3916,
+                "end_to_end_wilson95": [
+                  0.3702,
+                  0.4134
+                ]
+              }
+            },
+            "conf0.5": {
+              "min_conf": 0.5,
+              "n_pred_boxes": 3182,
+              "box_precision_iou0.5_any_object": 0.9771,
+              "n": 2483,
+              "object_recall": 0.9678,
+              "effnet_acc_on_pred_crop": 0.3812,
+              "effnet_acc_on_gt_crop_same_objects": 0.3766,
+              "end_to_end_acc": 0.3689,
+              "end_to_end_wilson95": [
+                0.3501,
+                0.3881
+              ],
+              "object_recall_wilson95": [
+                0.9601,
+                0.974
+              ],
+              "end_to_end_macro_f1": 0.4076,
+              "object_recall_all_classes_incl_fishing": 0.9622,
+              "best_iou_pct10_25_50_75_90_shared": [
+                0.7687,
+                0.8605,
+                0.9144,
+                0.9486,
+                0.9671
+              ],
+              "by_size": {
+                "small": {
+                  "n": 20,
+                  "object_recall": 0.6,
+                  "effnet_acc_on_pred_crop": 0.0,
+                  "effnet_acc_on_gt_crop_same_objects": 0.0,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    -0.0,
+                    0.1611
+                  ]
+                },
+                "medium": {
+                  "n": 676,
+                  "object_recall": 0.9689,
+                  "effnet_acc_on_pred_crop": 0.2595,
+                  "effnet_acc_on_gt_crop_same_objects": 0.2595,
+                  "end_to_end_acc": 0.2515,
+                  "end_to_end_wilson95": [
+                    0.2202,
+                    0.2855
+                  ]
+                },
+                "large": {
+                  "n": 1787,
+                  "object_recall": 0.9715,
+                  "effnet_acc_on_pred_crop": 0.4297,
+                  "effnet_acc_on_gt_crop_same_objects": 0.4234,
+                  "end_to_end_acc": 0.4175,
+                  "end_to_end_wilson95": [
+                    0.3948,
+                    0.4405
+                  ]
+                }
+              },
+              "by_class": {
+                "Bulk": {
+                  "n": 1997,
+                  "object_recall": 0.9654,
+                  "effnet_acc_on_pred_crop": 0.3683,
+                  "effnet_acc_on_gt_crop_same_objects": 0.3651,
+                  "end_to_end_acc": 0.3555,
+                  "end_to_end_wilson95": [
+                    0.3348,
+                    0.3768
+                  ]
+                },
+                "Container": {
+                  "n": 318,
+                  "object_recall": 0.9937,
+                  "effnet_acc_on_pred_crop": 0.6108,
+                  "effnet_acc_on_gt_crop_same_objects": 0.6044,
+                  "end_to_end_acc": 0.6069,
+                  "end_to_end_wilson95": [
+                    0.5523,
+                    0.659
+                  ]
+                },
+                "Passenger": {
+                  "n": 168,
+                  "object_recall": 0.9464,
+                  "effnet_acc_on_pred_crop": 0.0818,
+                  "effnet_acc_on_gt_crop_same_objects": 0.0629,
+                  "end_to_end_acc": 0.0774,
+                  "end_to_end_wilson95": [
+                    0.0458,
+                    0.1279
+                  ]
+                }
+              },
+              "no_near_duplicate_in_trainval_hamming_gt10": {
+                "n": 1956,
+                "object_recall": 0.9657,
+                "effnet_acc_on_pred_crop": 0.4018,
+                "effnet_acc_on_gt_crop_same_objects": 0.3933,
+                "end_to_end_acc": 0.388,
+                "end_to_end_wilson95": [
+                  0.3667,
+                  0.4098
+                ]
+              }
+            }
+          },
+          "ultralytics_val_test": {
+            "mAP50": 0.9907,
+            "mAP50_95": 0.7904,
+            "precision": 0.9724,
+            "recall": 0.9659
+          }
+        },
+        "zero_shot_rerun": {
+          "weights": "yolov11s_group/weights/best.pt",
+          "ap50_all_objects": 0.0001,
+          "n_gt_all_objects": 3230,
+          "configs": {
+            "conf0.25": {
+              "min_conf": 0.25,
+              "n_pred_boxes": 3146,
+              "box_precision_iou0.5_any_object": 0.0064,
+              "n": 2483,
+              "object_recall": 0.0081,
+              "effnet_acc_on_pred_crop": 0.65,
+              "effnet_acc_on_gt_crop_same_objects": 0.65,
+              "end_to_end_acc": 0.0052,
+              "end_to_end_wilson95": [
+                0.0031,
+                0.0089
+              ],
+              "object_recall_wilson95": [
+                0.0052,
+                0.0124
+              ],
+              "end_to_end_macro_f1": 0.006,
+              "object_recall_all_classes_incl_fishing": 0.0062,
+              "best_iou_pct10_25_50_75_90_shared": [
+                0.0073,
+                0.0194,
+                0.0572,
+                0.1163,
+                0.2096
+              ],
+              "by_size": {
+                "small": {
+                  "n": 20,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    -0.0,
+                    0.1611
+                  ]
+                },
+                "medium": {
+                  "n": 676,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    0.0,
+                    0.0057
+                  ]
+                },
+                "large": {
+                  "n": 1787,
+                  "object_recall": 0.0112,
+                  "effnet_acc_on_pred_crop": 0.65,
+                  "effnet_acc_on_gt_crop_same_objects": 0.65,
+                  "end_to_end_acc": 0.0073,
+                  "end_to_end_wilson95": [
+                    0.0043,
+                    0.0124
+                  ]
+                }
+              },
+              "by_class": {
+                "Bulk": {
+                  "n": 1997,
+                  "object_recall": 0.0095,
+                  "effnet_acc_on_pred_crop": 0.6316,
+                  "effnet_acc_on_gt_crop_same_objects": 0.6316,
+                  "end_to_end_acc": 0.006,
+                  "end_to_end_wilson95": [
+                    0.0034,
+                    0.0105
+                  ]
+                },
+                "Container": {
+                  "n": 318,
+                  "object_recall": 0.0031,
+                  "effnet_acc_on_pred_crop": 1.0,
+                  "effnet_acc_on_gt_crop_same_objects": 1.0,
+                  "end_to_end_acc": 0.0031,
+                  "end_to_end_wilson95": [
+                    0.0006,
+                    0.0176
+                  ]
+                },
+                "Passenger": {
+                  "n": 168,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    0.0,
+                    0.0224
+                  ]
+                }
+              },
+              "no_near_duplicate_in_trainval_hamming_gt10": {
+                "n": 1956,
+                "object_recall": 0.0102,
+                "effnet_acc_on_pred_crop": 0.65,
+                "effnet_acc_on_gt_crop_same_objects": 0.65,
+                "end_to_end_acc": 0.0066,
+                "end_to_end_wilson95": [
+                  0.0039,
+                  0.0113
+                ]
+              }
+            },
+            "conf0.05": {
+              "min_conf": 0.05,
+              "n_pred_boxes": 3850,
+              "box_precision_iou0.5_any_object": 0.0062,
+              "n": 2483,
+              "object_recall": 0.0097,
+              "effnet_acc_on_pred_crop": 0.6667,
+              "effnet_acc_on_gt_crop_same_objects": 0.6667,
+              "end_to_end_acc": 0.0064,
+              "end_to_end_wilson95": [
+                0.004,
+                0.0104
+              ],
+              "object_recall_wilson95": [
+                0.0065,
+                0.0143
+              ],
+              "end_to_end_macro_f1": 0.007,
+              "object_recall_all_classes_incl_fishing": 0.0074,
+              "best_iou_pct10_25_50_75_90_shared": [
+                0.0109,
+                0.0241,
+                0.0645,
+                0.1265,
+                0.22
+              ],
+              "by_size": {
+                "small": {
+                  "n": 20,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    -0.0,
+                    0.1611
+                  ]
+                },
+                "medium": {
+                  "n": 676,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    0.0,
+                    0.0057
+                  ]
+                },
+                "large": {
+                  "n": 1787,
+                  "object_recall": 0.0134,
+                  "effnet_acc_on_pred_crop": 0.6667,
+                  "effnet_acc_on_gt_crop_same_objects": 0.6667,
+                  "end_to_end_acc": 0.009,
+                  "end_to_end_wilson95": [
+                    0.0055,
+                    0.0145
+                  ]
+                }
+              },
+              "by_class": {
+                "Bulk": {
+                  "n": 1997,
+                  "object_recall": 0.0115,
+                  "effnet_acc_on_pred_crop": 0.6522,
+                  "effnet_acc_on_gt_crop_same_objects": 0.6522,
+                  "end_to_end_acc": 0.0075,
+                  "end_to_end_wilson95": [
+                    0.0046,
+                    0.0124
+                  ]
+                },
+                "Container": {
+                  "n": 318,
+                  "object_recall": 0.0031,
+                  "effnet_acc_on_pred_crop": 1.0,
+                  "effnet_acc_on_gt_crop_same_objects": 1.0,
+                  "end_to_end_acc": 0.0031,
+                  "end_to_end_wilson95": [
+                    0.0006,
+                    0.0176
+                  ]
+                },
+                "Passenger": {
+                  "n": 168,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    0.0,
+                    0.0224
+                  ]
+                }
+              },
+              "no_near_duplicate_in_trainval_hamming_gt10": {
+                "n": 1956,
+                "object_recall": 0.0123,
+                "effnet_acc_on_pred_crop": 0.6667,
+                "effnet_acc_on_gt_crop_same_objects": 0.6667,
+                "end_to_end_acc": 0.0082,
+                "end_to_end_wilson95": [
+                  0.005,
+                  0.0132
+                ]
+              }
+            },
+            "conf0.5": {
+              "min_conf": 0.5,
+              "n_pred_boxes": 2367,
+              "box_precision_iou0.5_any_object": 0.0046,
+              "n": 2483,
+              "object_recall": 0.0044,
+              "effnet_acc_on_pred_crop": 0.6364,
+              "effnet_acc_on_gt_crop_same_objects": 0.7273,
+              "end_to_end_acc": 0.0028,
+              "end_to_end_wilson95": [
+                0.0014,
+                0.0058
+              ],
+              "object_recall_wilson95": [
+                0.0025,
+                0.0079
+              ],
+              "end_to_end_macro_f1": 0.0041,
+              "object_recall_all_classes_incl_fishing": 0.0034,
+              "best_iou_pct10_25_50_75_90_shared": [
+                0.0,
+                0.003,
+                0.0269,
+                0.0881,
+                0.1725
+              ],
+              "by_size": {
+                "small": {
+                  "n": 20,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    -0.0,
+                    0.1611
+                  ]
+                },
+                "medium": {
+                  "n": 676,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    0.0,
+                    0.0057
+                  ]
+                },
+                "large": {
+                  "n": 1787,
+                  "object_recall": 0.0062,
+                  "effnet_acc_on_pred_crop": 0.6364,
+                  "effnet_acc_on_gt_crop_same_objects": 0.7273,
+                  "end_to_end_acc": 0.0039,
+                  "end_to_end_wilson95": [
+                    0.0019,
+                    0.0081
+                  ]
+                }
+              },
+              "by_class": {
+                "Bulk": {
+                  "n": 1997,
+                  "object_recall": 0.005,
+                  "effnet_acc_on_pred_crop": 0.6,
+                  "effnet_acc_on_gt_crop_same_objects": 0.7,
+                  "end_to_end_acc": 0.003,
+                  "end_to_end_wilson95": [
+                    0.0014,
+                    0.0065
+                  ]
+                },
+                "Container": {
+                  "n": 318,
+                  "object_recall": 0.0031,
+                  "effnet_acc_on_pred_crop": 1.0,
+                  "effnet_acc_on_gt_crop_same_objects": 1.0,
+                  "end_to_end_acc": 0.0031,
+                  "end_to_end_wilson95": [
+                    0.0006,
+                    0.0176
+                  ]
+                },
+                "Passenger": {
+                  "n": 168,
+                  "object_recall": 0.0,
+                  "effnet_acc_on_pred_crop": null,
+                  "effnet_acc_on_gt_crop_same_objects": null,
+                  "end_to_end_acc": 0.0,
+                  "end_to_end_wilson95": [
+                    0.0,
+                    0.0224
+                  ]
+                }
+              },
+              "no_near_duplicate_in_trainval_hamming_gt10": {
+                "n": 1956,
+                "object_recall": 0.0056,
+                "effnet_acc_on_pred_crop": 0.6364,
+                "effnet_acc_on_gt_crop_same_objects": 0.7273,
+                "end_to_end_acc": 0.0036,
+                "end_to_end_wilson95": [
+                  0.0017,
+                  0.0074
+                ]
+              }
+            }
+          }
+        }
+      },
+      "latency_ms": {
+        "setup": "FP32, batch 1 (one image; its crops in one EfficientNet batch), conf 0.25, 300 timed images after 20 warm-up, CUDA-synchronised",
+        "device": "Tesla T4",
+        "decode": {
+          "mean": 3.25,
+          "median": 3.1,
+          "p90": 4.07
+        },
+        "detector_incl_pre_post": {
+          "mean": 13.16,
+          "median": 13.08,
+          "p90": 14.1
+        },
+        "crop_and_classifier": {
+          "mean": 24.39,
+          "median": 21.29,
+          "p90": 36.82
+        },
+        "end_to_end": {
+          "mean": 40.8,
+          "median": 37.86,
+          "p90": 52.96
+        },
+        "end_to_end_excl_decode": {
+          "mean": 37.55,
+          "median": 34.32,
+          "p90": 49.75
+        },
+        "crops_per_image_mean": 1.55
+      }
+    }
+  },
+  "baseline_B": {
+    "protocol": "YOLOv11s 6-class, 640 px, <=50 epochs, patience 10, batch 16, seed 0; test: class-aware predict, conf 0.25, class-agnostic NMS IoU 0.5, GT matched one-to-one at IoU >= 0.5, prediction = class of the matched box, missed object = wrong; per-object metrics over all 3,230 test objects (6 types); mAP class-aware COCO 101-point, conf 0.001, max 100 det/image (also conf >= 0.05 for parity with the cascade)",
+    "runs": {
+      "coco_100": {
+        "training": {
+          "start": "yolo11s.pt",
+          "train_fraction": 1.0,
+          "train_images": 4030,
+          "train_minutes": 45.8,
+          "epochs_run": 50,
+          "best_epoch": 50,
+          "val_at_best": {
+            "mAP50": 0.9829,
+            "mAP50-95": 0.8105,
+            "precision": 0.9574,
+            "recall": 0.9508
+          }
+        },
+        "weights": "yolov11s_seaships6_coco_100.pt",
+        "conf0.25": {
+          "n_pred_boxes": 3330,
+          "n": 3230,
+          "acc": 0.9734,
+          "wilson95": [
+            0.9672,
+            0.9784
+          ],
+          "macro_f1": 0.9825,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9654,
+              "wilson95": [
+                0.9502,
+                0.9761
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9803,
+              "wilson95": [
+                0.9666,
+                0.9885
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9694,
+              "wilson95": [
+                0.9516,
+                0.9808
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9906,
+              "wilson95": [
+                0.9726,
+                0.9968
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9732,
+              "wilson95": [
+                0.959,
+                0.9826
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.9643,
+              "wilson95": [
+                0.9243,
+                0.9835
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9805,
+            "bulk cargo carrier": 0.9796,
+            "general cargo ship": 0.9809,
+            "container ship": 0.9937,
+            "fishing boat": 0.9844,
+            "passenger ship": 0.9759
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.9044,
+              "wilson95": [
+                0.8433,
+                0.9433
+              ],
+              "macro_f1": 0.9309
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9753,
+              "wilson95": [
+                0.9638,
+                0.9832
+              ],
+              "macro_f1": 0.9794
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.977,
+              "wilson95": [
+                0.9696,
+                0.9826
+              ],
+              "macro_f1": 0.9886
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9715,
+            "wilson95": [
+              0.9643,
+              0.9773
+            ],
+            "macro_f1": 0.983
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              754,
+              1,
+              0,
+              0,
+              0,
+              0,
+              26
+            ],
+            [
+              2,
+              647,
+              4,
+              0,
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              9,
+              539,
+              1,
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              1,
+              0,
+              315,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              727,
+              2,
+              16
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              3,
+              162,
+              1
+            ]
+          ],
+          "object_recall": 0.9817,
+          "object_recall_wilson95": [
+            0.9765,
+            0.9858
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9667,
+            "bulk cargo carrier": 0.9894,
+            "general cargo ship": 0.9874,
+            "container ship": 0.9937,
+            "fishing boat": 0.9786,
+            "passenger ship": 0.994
+          },
+          "object_recall_by_size": {
+            "small": 0.9265,
+            "medium": 0.9871,
+            "large": 0.9827
+          },
+          "acc_given_detected": 0.9915
+        },
+        "conf0.05": {
+          "n_pred_boxes": 3513,
+          "n": 3230,
+          "acc": 0.978,
+          "wilson95": [
+            0.9724,
+            0.9825
+          ],
+          "macro_f1": 0.9845,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9757,
+              "wilson95": [
+                0.9623,
+                0.9844
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9848,
+              "wilson95": [
+                0.9723,
+                0.9917
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9694,
+              "wilson95": [
+                0.9516,
+                0.9808
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9906,
+              "wilson95": [
+                0.9726,
+                0.9968
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9772,
+              "wilson95": [
+                0.9639,
+                0.9857
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.9702,
+              "wilson95": [
+                0.9322,
+                0.9872
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9858,
+            "bulk cargo carrier": 0.9819,
+            "general cargo ship": 0.9809,
+            "container ship": 0.9937,
+            "fishing boat": 0.9858,
+            "passenger ship": 0.979
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.9338,
+              "wilson95": [
+                0.879,
+                0.9648
+              ],
+              "macro_f1": 0.9698
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9773,
+              "wilson95": [
+                0.9661,
+                0.9848
+              ],
+              "macro_f1": 0.9798
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9813,
+              "wilson95": [
+                0.9745,
+                0.9863
+              ],
+              "macro_f1": 0.99
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9775,
+            "wilson95": [
+              0.9709,
+              0.9826
+            ],
+            "macro_f1": 0.9856
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              762,
+              1,
+              0,
+              0,
+              0,
+              0,
+              18
+            ],
+            [
+              2,
+              650,
+              4,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              9,
+              539,
+              1,
+              1,
+              0,
+              6
+            ],
+            [
+              0,
+              1,
+              0,
+              315,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              730,
+              2,
+              13
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              3,
+              163,
+              0
+            ]
+          ],
+          "object_recall": 0.9867,
+          "object_recall_wilson95": [
+            0.9821,
+            0.9901
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.977,
+            "bulk cargo carrier": 0.9939,
+            "general cargo ship": 0.9892,
+            "container ship": 0.9937,
+            "fishing boat": 0.9826,
+            "passenger ship": 1.0
+          },
+          "object_recall_by_size": {
+            "small": 0.9559,
+            "medium": 0.9901,
+            "large": 0.987
+          },
+          "acc_given_detected": 0.9912
+        },
+        "map_conf0.001_maxdet100": {
+          "mAP50": 0.9831,
+          "mAP50_95": 0.7964,
+          "AP50_per_class": {
+            "ore carrier": 0.9807,
+            "bulk cargo carrier": 0.9838,
+            "general cargo ship": 0.97,
+            "container ship": 0.9973,
+            "fishing boat": 0.9824,
+            "passenger ship": 0.9845
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7898,
+            "bulk cargo carrier": 0.8333,
+            "general cargo ship": 0.7895,
+            "container ship": 0.8425,
+            "fishing boat": 0.7592,
+            "passenger ship": 0.7639
+          }
+        },
+        "map_conf0.05": {
+          "mAP50": 0.9784,
+          "mAP50_95": 0.7936,
+          "AP50_per_class": {
+            "ore carrier": 0.9807,
+            "bulk cargo carrier": 0.9838,
+            "general cargo ship": 0.9631,
+            "container ship": 0.99,
+            "fishing boat": 0.9773,
+            "passenger ship": 0.9755
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7863,
+            "bulk cargo carrier": 0.8321,
+            "general cargo ship": 0.7872,
+            "container ship": 0.8418,
+            "fishing boat": 0.7564,
+            "passenger ship": 0.7581
+          }
+        },
+        "ultralytics_val_test": {
+          "mAP50": 0.99,
+          "mAP50_95": 0.807
+        }
+      },
+      "group_100": {
+        "training": {
+          "start": "yolov11s_group seed-0 best.pt",
+          "train_fraction": 1.0,
+          "train_images": 4030,
+          "train_minutes": 45.1,
+          "epochs_run": 50,
+          "best_epoch": 50,
+          "val_at_best": {
+            "mAP50": 0.9806,
+            "mAP50-95": 0.8043,
+            "precision": 0.9687,
+            "recall": 0.9408
+          }
+        },
+        "weights": "yolov11s_seaships6_group_100.pt",
+        "conf0.25": {
+          "n_pred_boxes": 3309,
+          "n": 3230,
+          "acc": 0.9718,
+          "wilson95": [
+            0.9655,
+            0.977
+          ],
+          "macro_f1": 0.9803,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.968,
+              "wilson95": [
+                0.9532,
+                0.9782
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9742,
+              "wilson95": [
+                0.9591,
+                0.9839
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9676,
+              "wilson95": [
+                0.9494,
+                0.9794
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9937,
+              "wilson95": [
+                0.9774,
+                0.9983
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9719,
+              "wilson95": [
+                0.9574,
+                0.9815
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.9524,
+              "wilson95": [
+                0.9089,
+                0.9757
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9818,
+            "bulk cargo carrier": 0.9787,
+            "general cargo ship": 0.9773,
+            "container ship": 0.9937,
+            "fishing boat": 0.9804,
+            "passenger ship": 0.9697
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8971,
+              "wilson95": [
+                0.8346,
+                0.9377
+              ],
+              "macro_f1": 0.9308
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9713,
+              "wilson95": [
+                0.9591,
+                0.98
+              ],
+              "macro_f1": 0.9746
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.977,
+              "wilson95": [
+                0.9696,
+                0.9826
+              ],
+              "macro_f1": 0.987
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9692,
+            "wilson95": [
+              0.9617,
+              0.9752
+            ],
+            "macro_f1": 0.9809
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              756,
+              3,
+              0,
+              0,
+              1,
+              0,
+              21
+            ],
+            [
+              3,
+              643,
+              5,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              6,
+              538,
+              1,
+              3,
+              0,
+              8
+            ],
+            [
+              0,
+              1,
+              1,
+              316,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              726,
+              2,
+              17
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              4,
+              160,
+              3
+            ]
+          ],
+          "object_recall": 0.982,
+          "object_recall_wilson95": [
+            0.9769,
+            0.9861
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9731,
+            "bulk cargo carrier": 0.9864,
+            "general cargo ship": 0.9856,
+            "container ship": 1.0,
+            "fishing boat": 0.9772,
+            "passenger ship": 0.9821
+          },
+          "object_recall_by_size": {
+            "small": 0.9118,
+            "medium": 0.9862,
+            "large": 0.9846
+          },
+          "acc_given_detected": 0.9896
+        },
+        "conf0.05": {
+          "n_pred_boxes": 3484,
+          "n": 3230,
+          "acc": 0.9783,
+          "wilson95": [
+            0.9727,
+            0.9828
+          ],
+          "macro_f1": 0.9822,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9757,
+              "wilson95": [
+                0.9623,
+                0.9844
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9788,
+              "wilson95": [
+                0.9647,
+                0.9873
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9694,
+              "wilson95": [
+                0.9516,
+                0.9808
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9937,
+              "wilson95": [
+                0.9774,
+                0.9983
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9866,
+              "wilson95": [
+                0.9755,
+                0.9927
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.9524,
+              "wilson95": [
+                0.9089,
+                0.9757
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9858,
+            "bulk cargo carrier": 0.9803,
+            "general cargo ship": 0.9782,
+            "container ship": 0.9922,
+            "fishing boat": 0.9873,
+            "passenger ship": 0.9697
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.9338,
+              "wilson95": [
+                0.879,
+                0.9648
+              ],
+              "macro_f1": 0.9354
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9773,
+              "wilson95": [
+                0.9661,
+                0.9848
+              ],
+              "macro_f1": 0.9758
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9818,
+              "wilson95": [
+                0.9751,
+                0.9867
+              ],
+              "macro_f1": 0.9884
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9771,
+            "wilson95": [
+              0.9705,
+              0.9822
+            ],
+            "macro_f1": 0.9833
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              762,
+              4,
+              0,
+              0,
+              2,
+              0,
+              13
+            ],
+            [
+              3,
+              646,
+              5,
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              6,
+              539,
+              2,
+              3,
+              0,
+              6
+            ],
+            [
+              0,
+              1,
+              1,
+              316,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              737,
+              2,
+              6
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              4,
+              160,
+              3
+            ]
+          ],
+          "object_recall": 0.9895,
+          "object_recall_wilson95": [
+            0.9853,
+            0.9925
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9834,
+            "bulk cargo carrier": 0.9909,
+            "general cargo ship": 0.9892,
+            "container ship": 1.0,
+            "fishing boat": 0.992,
+            "passenger ship": 0.9821
+          },
+          "object_recall_by_size": {
+            "small": 0.9485,
+            "medium": 0.9931,
+            "large": 0.9904
+          },
+          "acc_given_detected": 0.9887
+        },
+        "map_conf0.001_maxdet100": {
+          "mAP50": 0.9805,
+          "mAP50_95": 0.7922,
+          "AP50_per_class": {
+            "ore carrier": 0.9808,
+            "bulk cargo carrier": 0.9757,
+            "general cargo ship": 0.973,
+            "container ship": 0.99,
+            "fishing boat": 0.9833,
+            "passenger ship": 0.9804
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7936,
+            "bulk cargo carrier": 0.8204,
+            "general cargo ship": 0.7993,
+            "container ship": 0.822,
+            "fishing boat": 0.7562,
+            "passenger ship": 0.7619
+          }
+        },
+        "map_conf0.05": {
+          "mAP50": 0.9756,
+          "mAP50_95": 0.7873,
+          "AP50_per_class": {
+            "ore carrier": 0.9734,
+            "bulk cargo carrier": 0.9757,
+            "general cargo ship": 0.9645,
+            "container ship": 0.99,
+            "fishing boat": 0.9833,
+            "passenger ship": 0.9665
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7915,
+            "bulk cargo carrier": 0.8169,
+            "general cargo ship": 0.7916,
+            "container ship": 0.8212,
+            "fishing boat": 0.7552,
+            "passenger ship": 0.7474
+          }
+        },
+        "ultralytics_val_test": {
+          "mAP50": 0.989,
+          "mAP50_95": 0.8043
+        }
+      },
+      "coco_25": {
+        "training": {
+          "start": "yolo11s.pt",
+          "train_fraction": 0.25,
+          "train_images": 1008,
+          "train_minutes": 13.8,
+          "epochs_run": 50,
+          "best_epoch": 50,
+          "val_at_best": {
+            "mAP50": 0.942,
+            "mAP50-95": 0.7128,
+            "precision": 0.9476,
+            "recall": 0.8813
+          }
+        },
+        "weights": "yolov11s_seaships6_coco_25.pt",
+        "conf0.25": {
+          "n_pred_boxes": 3295,
+          "n": 3230,
+          "acc": 0.9316,
+          "wilson95": [
+            0.9223,
+            0.9398
+          ],
+          "macro_f1": 0.9468,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9347,
+              "wilson95": [
+                0.9152,
+                0.95
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9227,
+              "wilson95": [
+                0.8998,
+                0.9407
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9173,
+              "wilson95": [
+                0.8914,
+                0.9374
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9906,
+              "wilson95": [
+                0.9726,
+                0.9968
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9411,
+              "wilson95": [
+                0.9218,
+                0.9558
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.8452,
+              "wilson95": [
+                0.7829,
+                0.8921
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9474,
+            "bulk cargo carrier": 0.942,
+            "general cargo ship": 0.9436,
+            "container ship": 0.9859,
+            "fishing boat": 0.9487,
+            "passenger ship": 0.9132
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8309,
+              "wilson95": [
+                0.759,
+                0.8846
+              ],
+              "macro_f1": 0.4625
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9288,
+              "wilson95": [
+                0.9113,
+                0.9431
+              ],
+              "macro_f1": 0.9357
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9395,
+              "wilson95": [
+                0.9284,
+                0.949
+              ],
+              "macro_f1": 0.9613
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.932,
+            "wilson95": [
+              0.9215,
+              0.9412
+            ],
+            "macro_f1": 0.9509
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              730,
+              5,
+              0,
+              0,
+              2,
+              0,
+              44
+            ],
+            [
+              13,
+              609,
+              15,
+              3,
+              6,
+              0,
+              14
+            ],
+            [
+              14,
+              15,
+              510,
+              3,
+              4,
+              0,
+              10
+            ],
+            [
+              0,
+              1,
+              0,
+              315,
+              0,
+              0,
+              2
+            ],
+            [
+              2,
+              3,
+              0,
+              0,
+              703,
+              1,
+              38
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              20,
+              142,
+              5
+            ]
+          ],
+          "object_recall": 0.965,
+          "object_recall_wilson95": [
+            0.9581,
+            0.9708
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9437,
+            "bulk cargo carrier": 0.9788,
+            "general cargo ship": 0.982,
+            "container ship": 0.9937,
+            "fishing boat": 0.9491,
+            "passenger ship": 0.9702
+          },
+          "object_recall_by_size": {
+            "small": 0.875,
+            "medium": 0.9693,
+            "large": 0.9688
+          },
+          "acc_given_detected": 0.9654
+        },
+        "conf0.05": {
+          "n_pred_boxes": 3539,
+          "n": 3230,
+          "acc": 0.9399,
+          "wilson95": [
+            0.9312,
+            0.9476
+          ],
+          "macro_f1": 0.9491,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9513,
+              "wilson95": [
+                0.9339,
+                0.9643
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9258,
+              "wilson95": [
+                0.9032,
+                0.9434
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9227,
+              "wilson95": [
+                0.8974,
+                0.9421
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9906,
+              "wilson95": [
+                0.9726,
+                0.9968
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9531,
+              "wilson95": [
+                0.9355,
+                0.9661
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.8452,
+              "wilson95": [
+                0.7829,
+                0.8921
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9544,
+            "bulk cargo carrier": 0.9429,
+            "general cargo ship": 0.9465,
+            "container ship": 0.9859,
+            "fishing boat": 0.9544,
+            "passenger ship": 0.9103
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8676,
+              "wilson95": [
+                0.8005,
+                0.9146
+              ],
+              "macro_f1": 0.5731
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9377,
+              "wilson95": [
+                0.9211,
+                0.951
+              ],
+              "macro_f1": 0.9387
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9458,
+              "wilson95": [
+                0.9352,
+                0.9547
+              ],
+              "macro_f1": 0.9625
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9411,
+            "wilson95": [
+              0.9312,
+              0.9496
+            ],
+            "macro_f1": 0.9536
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              743,
+              5,
+              0,
+              0,
+              2,
+              0,
+              31
+            ],
+            [
+              14,
+              611,
+              15,
+              3,
+              6,
+              0,
+              11
+            ],
+            [
+              15,
+              15,
+              513,
+              3,
+              4,
+              0,
+              6
+            ],
+            [
+              0,
+              1,
+              0,
+              315,
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              4,
+              0,
+              0,
+              712,
+              2,
+              28
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              21,
+              142,
+              2
+            ]
+          ],
+          "object_recall": 0.9752,
+          "object_recall_wilson95": [
+            0.9693,
+            0.9801
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9603,
+            "bulk cargo carrier": 0.9833,
+            "general cargo ship": 0.9892,
+            "container ship": 0.9937,
+            "fishing boat": 0.9625,
+            "passenger ship": 0.9881
+          },
+          "object_recall_by_size": {
+            "small": 0.9338,
+            "medium": 0.9792,
+            "large": 0.976
+          },
+          "acc_given_detected": 0.9638
+        },
+        "map_conf0.001_maxdet100": {
+          "mAP50": 0.9437,
+          "mAP50_95": 0.7113,
+          "AP50_per_class": {
+            "ore carrier": 0.9496,
+            "bulk cargo carrier": 0.9423,
+            "general cargo ship": 0.9254,
+            "container ship": 0.9898,
+            "fishing boat": 0.9429,
+            "passenger ship": 0.9124
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7033,
+            "bulk cargo carrier": 0.7438,
+            "general cargo ship": 0.6956,
+            "container ship": 0.7705,
+            "fishing boat": 0.6648,
+            "passenger ship": 0.69
+          }
+        },
+        "map_conf0.05": {
+          "mAP50": 0.9359,
+          "mAP50_95": 0.7047,
+          "AP50_per_class": {
+            "ore carrier": 0.9496,
+            "bulk cargo carrier": 0.9361,
+            "general cargo ship": 0.9216,
+            "container ship": 0.9898,
+            "fishing boat": 0.9369,
+            "passenger ship": 0.8816
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.6987,
+            "bulk cargo carrier": 0.7365,
+            "general cargo ship": 0.6886,
+            "container ship": 0.7705,
+            "fishing boat": 0.6577,
+            "passenger ship": 0.6763
+          }
+        },
+        "ultralytics_val_test": {
+          "mAP50": 0.9603,
+          "mAP50_95": 0.7251
+        }
+      },
+      "coco_10": {
+        "training": {
+          "start": "yolo11s.pt",
+          "train_fraction": 0.1,
+          "train_images": 403,
+          "train_minutes": 7.7,
+          "epochs_run": 50,
+          "best_epoch": 48,
+          "val_at_best": {
+            "mAP50": 0.9,
+            "mAP50-95": 0.6618,
+            "precision": 0.8605,
+            "recall": 0.8337
+          }
+        },
+        "weights": "yolov11s_seaships6_coco_10.pt",
+        "conf0.25": {
+          "n_pred_boxes": 3237,
+          "n": 3230,
+          "acc": 0.8861,
+          "wilson95": [
+            0.8746,
+            0.8966
+          ],
+          "macro_f1": 0.9004,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9091,
+              "wilson95": [
+                0.8869,
+                0.9273
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.897,
+              "wilson95": [
+                0.8714,
+                0.9179
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8669,
+              "wilson95": [
+                0.8361,
+                0.8926
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9245,
+              "wilson95": [
+                0.8902,
+                0.9488
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.8956,
+              "wilson95": [
+                0.8716,
+                0.9155
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.6845,
+              "wilson95": [
+                0.6108,
+                0.75
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9398,
+            "bulk cargo carrier": 0.908,
+            "general cargo ship": 0.8852,
+            "container ship": 0.9561,
+            "fishing boat": 0.9065,
+            "passenger ship": 0.807
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.7206,
+              "wilson95": [
+                0.6399,
+                0.7891
+              ],
+              "macro_f1": 0.4204
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.8803,
+              "wilson95": [
+                0.8589,
+                0.8989
+              ],
+              "macro_f1": 0.8694
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.8997,
+              "wilson95": [
+                0.886,
+                0.9118
+              ],
+              "macro_f1": 0.9212
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.8826,
+            "wilson95": [
+              0.8695,
+              0.8946
+            ],
+            "macro_f1": 0.9004
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              710,
+              11,
+              2,
+              0,
+              7,
+              0,
+              51
+            ],
+            [
+              10,
+              592,
+              21,
+              1,
+              11,
+              0,
+              25
+            ],
+            [
+              5,
+              25,
+              482,
+              2,
+              11,
+              0,
+              31
+            ],
+            [
+              0,
+              5,
+              17,
+              294,
+              0,
+              0,
+              2
+            ],
+            [
+              3,
+              11,
+              6,
+              0,
+              669,
+              2,
+              56
+            ],
+            [
+              2,
+              0,
+              5,
+              0,
+              31,
+              115,
+              15
+            ]
+          ],
+          "object_recall": 0.9443,
+          "object_recall_wilson95": [
+            0.9358,
+            0.9517
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9347,
+            "bulk cargo carrier": 0.9621,
+            "general cargo ship": 0.9442,
+            "container ship": 0.9937,
+            "fishing boat": 0.925,
+            "passenger ship": 0.9107
+          },
+          "object_recall_by_size": {
+            "small": 0.7794,
+            "medium": 0.9446,
+            "large": 0.9549
+          },
+          "acc_given_detected": 0.9384
+        },
+        "conf0.05": {
+          "n_pred_boxes": 3560,
+          "n": 3230,
+          "acc": 0.9019,
+          "wilson95": [
+            0.8911,
+            0.9116
+          ],
+          "macro_f1": 0.9079,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9373,
+              "wilson95": [
+                0.918,
+                0.9522
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.903,
+              "wilson95": [
+                0.8781,
+                0.9233
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8831,
+              "wilson95": [
+                0.8537,
+                0.9072
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9245,
+              "wilson95": [
+                0.8902,
+                0.9488
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9103,
+              "wilson95": [
+                0.8877,
+                0.9288
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.7143,
+              "wilson95": [
+                0.6418,
+                0.7772
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9513,
+            "bulk cargo carrier": 0.9092,
+            "general cargo ship": 0.8935,
+            "container ship": 0.9561,
+            "fishing boat": 0.9128,
+            "passenger ship": 0.8247
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.7794,
+              "wilson95": [
+                0.7026,
+                0.8409
+              ],
+              "macro_f1": 0.4442
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.8961,
+              "wilson95": [
+                0.8758,
+                0.9135
+              ],
+              "macro_f1": 0.882
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9126,
+              "wilson95": [
+                0.8997,
+                0.924
+              ],
+              "macro_f1": 0.9261
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9,
+            "wilson95": [
+              0.8877,
+              0.9111
+            ],
+            "macro_f1": 0.9094
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              732,
+              11,
+              2,
+              0,
+              8,
+              0,
+              28
+            ],
+            [
+              13,
+              596,
+              22,
+              1,
+              12,
+              0,
+              16
+            ],
+            [
+              7,
+              27,
+              491,
+              2,
+              11,
+              0,
+              18
+            ],
+            [
+              0,
+              5,
+              17,
+              294,
+              0,
+              0,
+              2
+            ],
+            [
+              3,
+              12,
+              6,
+              0,
+              680,
+              3,
+              43
+            ],
+            [
+              3,
+              0,
+              5,
+              0,
+              32,
+              120,
+              8
+            ]
+          ],
+          "object_recall": 0.9644,
+          "object_recall_wilson95": [
+            0.9574,
+            0.9703
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9641,
+            "bulk cargo carrier": 0.9758,
+            "general cargo ship": 0.9676,
+            "container ship": 0.9937,
+            "fishing boat": 0.9424,
+            "passenger ship": 0.9524
+          },
+          "object_recall_by_size": {
+            "small": 0.8603,
+            "medium": 0.9674,
+            "large": 0.9698
+          },
+          "acc_given_detected": 0.9352
+        },
+        "map_conf0.001_maxdet100": {
+          "mAP50": 0.9079,
+          "mAP50_95": 0.6455,
+          "AP50_per_class": {
+            "ore carrier": 0.9499,
+            "bulk cargo carrier": 0.9101,
+            "general cargo ship": 0.8921,
+            "container ship": 0.9747,
+            "fishing boat": 0.899,
+            "passenger ship": 0.8215
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.6722,
+            "bulk cargo carrier": 0.6901,
+            "general cargo ship": 0.6183,
+            "container ship": 0.7468,
+            "fishing boat": 0.5704,
+            "passenger ship": 0.5749
+          }
+        },
+        "map_conf0.05": {
+          "mAP50": 0.8956,
+          "mAP50_95": 0.6353,
+          "AP50_per_class": {
+            "ore carrier": 0.9417,
+            "bulk cargo carrier": 0.9001,
+            "general cargo ship": 0.8828,
+            "container ship": 0.9579,
+            "fishing boat": 0.891,
+            "passenger ship": 0.8002
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.6634,
+            "bulk cargo carrier": 0.6824,
+            "general cargo ship": 0.6078,
+            "container ship": 0.7364,
+            "fishing boat": 0.5633,
+            "passenger ship": 0.5583
+          }
+        },
+        "ultralytics_val_test": {
+          "mAP50": 0.926,
+          "mAP50_95": 0.6595
+        }
+      }
+    },
+    "selected_start": {
+      "start": "coco",
+      "rule": "higher val mAP50-95 on 100% train",
+      "val_mAP50_95": {
+        "coco": 0.8105,
+        "group": 0.8043
+      }
+    },
+    "main": "coco_100",
+    "latency_ms": {
+      "setup": "FP32, batch 1, conf 0.25, 300 timed images after 20 warm-up, CUDA-synchronised",
+      "model": "coco_100",
+      "decode": {
+        "mean": 3.04,
+        "median": 2.91,
+        "p90": 3.84
+      },
+      "detector_incl_pre_post": {
+        "mean": 12.38,
+        "median": 12.24,
+        "p90": 12.86
+      },
+      "end_to_end": {
+        "mean": 15.43,
+        "median": 15.19,
+        "p90": 16.34
+      },
+      "end_to_end_excl_decode": {
+        "mean": 12.38,
+        "median": 12.24,
+        "p90": 12.86
+      }
+    },
+    "_meta": {
+      "gpu": "Tesla T4",
+      "checkpoints": {
+        "coco": "yolo11s.pt (ultralytics)",
+        "group": "gemi-faz1-grup-split-egitim yolov11s_group seed-0 best.pt"
+      },
+      "runtime_min": 132.0,
+      "kaggle": "khanlion/gemi-seaships-baseline",
+      "split": {
+        "rule": "E2b split (same code); subsets = first 10% / 25% of the train images after random.Random(1) shuffle (nested)",
+        "e2b_check": {
+          "train": "identical to E2b",
+          "val": "identical to E2b",
+          "test": "identical to E2b"
+        },
+        "test": 2500,
+        "train": 4030,
+        "val": 447,
+        "subset_images": {
+          "100": 4030,
+          "25": 1008,
+          "10": 403
+        },
+        "subset_objects": {
+          "100": {
+            "bulk cargo carrier": 1134,
+            "ore carrier": 1279,
+            "fishing boat": 1296,
+            "general cargo ship": 851,
+            "passenger ship": 269,
+            "container ship": 523
+          },
+          "25": {
+            "bulk cargo carrier": 286,
+            "ore carrier": 319,
+            "general cargo ship": 223,
+            "fishing boat": 314,
+            "container ship": 133,
+            "passenger ship": 61
+          },
+          "10": {
+            "bulk cargo carrier": 124,
+            "ore carrier": 142,
+            "general cargo ship": 87,
+            "fishing boat": 110,
+            "container ship": 51,
+            "passenger ship": 17
+          }
+        },
+        "val_objects": {
+          "general cargo ship": 92,
+          "ore carrier": 135,
+          "bulk cargo carrier": 147,
+          "fishing boat": 144,
+          "container ship": 60,
+          "passenger ship": 36
+        },
+        "test_objects": {
+          "bulk cargo carrier": 660,
+          "ore carrier": 781,
+          "general cargo ship": 556,
+          "fishing boat": 747,
+          "container ship": 318,
+          "passenger ship": 168
+        },
+        "test_share_min_dhash_hamming_le10": 0.244
+      }
+    }
+  },
+  "E2c": {
+    "training_protocol": "EfficientNet-B4 from the Ships checkpoint, last Linear(512,10) replaced by Linear(512,6); GT crops +8% margin, 380 px; aug RandomResizedCrop(0.7-1) + hflip + ColorJitter(0.2); AdamW (backbone 1e-4, head 1e-3, wd 1e-4), 1-epoch warm-up + cosine, AMP, batch 24, label smoothing 0.1; epochs 20/30/40 for 100/25/10% of train, patience 6; best epoch by val macro-F1 (6 types)",
+    "runs": {
+      "e2c_100": {
+        "training": {
+          "train_fraction": 1.0,
+          "train_images": 4030,
+          "train_crops": 5352,
+          "train_crops_per_class": {
+            "bulk cargo carrier": 1134,
+            "ore carrier": 1279,
+            "fishing boat": 1296,
+            "general cargo ship": 851,
+            "passenger ship": 269,
+            "container ship": 523
+          },
+          "epochs_run": 20,
+          "best_epoch": 18,
+          "val_at_best": {
+            "acc": 0.9853,
+            "macro_f1": 0.9831
+          },
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 0.9602,
+              "val_acc": 0.9055,
+              "val_macro_f1": 0.9088
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.6567,
+              "val_acc": 0.9544,
+              "val_macro_f1": 0.9496
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.5748,
+              "val_acc": 0.9593,
+              "val_macro_f1": 0.9558
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.5322,
+              "val_acc": 0.9691,
+              "val_macro_f1": 0.9684
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.5132,
+              "val_acc": 0.9674,
+              "val_macro_f1": 0.966
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.4927,
+              "val_acc": 0.9772,
+              "val_macro_f1": 0.9761
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.4811,
+              "val_acc": 0.9772,
+              "val_macro_f1": 0.976
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.4769,
+              "val_acc": 0.9805,
+              "val_macro_f1": 0.9781
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.4709,
+              "val_acc": 0.9739,
+              "val_macro_f1": 0.9735
+            },
+            {
+              "epoch": 10,
+              "train_loss": 0.4657,
+              "val_acc": 0.9772,
+              "val_macro_f1": 0.9779
+            },
+            {
+              "epoch": 11,
+              "train_loss": 0.4638,
+              "val_acc": 0.9788,
+              "val_macro_f1": 0.9789
+            },
+            {
+              "epoch": 12,
+              "train_loss": 0.4562,
+              "val_acc": 0.9821,
+              "val_macro_f1": 0.9813
+            },
+            {
+              "epoch": 13,
+              "train_loss": 0.4565,
+              "val_acc": 0.9805,
+              "val_macro_f1": 0.9788
+            },
+            {
+              "epoch": 14,
+              "train_loss": 0.4561,
+              "val_acc": 0.9821,
+              "val_macro_f1": 0.98
+            },
+            {
+              "epoch": 15,
+              "train_loss": 0.4532,
+              "val_acc": 0.9805,
+              "val_macro_f1": 0.9768
+            },
+            {
+              "epoch": 16,
+              "train_loss": 0.4511,
+              "val_acc": 0.9821,
+              "val_macro_f1": 0.9808
+            },
+            {
+              "epoch": 17,
+              "train_loss": 0.4517,
+              "val_acc": 0.9837,
+              "val_macro_f1": 0.9816
+            },
+            {
+              "epoch": 18,
+              "train_loss": 0.4508,
+              "val_acc": 0.9853,
+              "val_macro_f1": 0.9831
+            },
+            {
+              "epoch": 19,
+              "train_loss": 0.4498,
+              "val_acc": 0.9837,
+              "val_macro_f1": 0.9811
+            },
+            {
+              "epoch": 20,
+              "train_loss": 0.4507,
+              "val_acc": 0.9821,
+              "val_macro_f1": 0.9804
+            }
+          ],
+          "train_minutes": 38.0,
+          "weights": "effb4_seaships6_100.pth"
+        },
+        "gt_crop": {
+          "n": 3230,
+          "acc": 0.9851,
+          "wilson95": [
+            0.9804,
+            0.9888
+          ],
+          "macro_f1": 0.9836,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.991,
+              "wilson95": [
+                0.9816,
+                0.9957
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9879,
+              "wilson95": [
+                0.9763,
+                0.9938
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9712,
+              "wilson95": [
+                0.9538,
+                0.9822
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9843,
+              "wilson95": [
+                0.9637,
+                0.9933
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9893,
+              "wilson95": [
+                0.979,
+                0.9946
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.9762,
+              "wilson95": [
+                0.9404,
+                0.9907
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9923,
+            "bulk cargo carrier": 0.979,
+            "general cargo ship": 0.9783,
+            "container ship": 0.9858,
+            "fishing boat": 0.99,
+            "passenger ship": 0.9762
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.9779,
+              "wilson95": [
+                0.9372,
+                0.9925
+              ],
+              "macro_f1": 0.9752
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9822,
+              "wilson95": [
+                0.972,
+                0.9887
+              ],
+              "macro_f1": 0.977
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.987,
+              "wilson95": [
+                0.9812,
+                0.9911
+              ],
+              "macro_f1": 0.9888
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9838,
+            "wilson95": [
+              0.9781,
+              0.988
+            ],
+            "macro_f1": 0.983
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              774,
+              6,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              652,
+              2,
+              1,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              13,
+              540,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              313,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              2,
+              739,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              164,
+              0
+            ]
+          ]
+        },
+        "conf0.25": {
+          "n_pred_boxes": 3320,
+          "n": 3230,
+          "acc": 0.9619,
+          "wilson95": [
+            0.9548,
+            0.968
+          ],
+          "macro_f1": 0.9733,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9603,
+              "wilson95": [
+                0.9442,
+                0.9719
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9773,
+              "wilson95": [
+                0.9628,
+                0.9862
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9442,
+              "wilson95": [
+                0.9219,
+                0.9604
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9843,
+              "wilson95": [
+                0.9637,
+                0.9933
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9585,
+              "wilson95": [
+                0.9417,
+                0.9706
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.9405,
+              "wilson95": [
+                0.8939,
+                0.9674
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9772,
+            "bulk cargo carrier": 0.9736,
+            "general cargo ship": 0.966,
+            "container ship": 0.9858,
+            "fishing boat": 0.9708,
+            "passenger ship": 0.9664
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8676,
+              "wilson95": [
+                0.8005,
+                0.9146
+              ],
+              "macro_f1": 0.69
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9614,
+              "wilson95": [
+                0.9477,
+                0.9717
+              ],
+              "macro_f1": 0.9662
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9683,
+              "wilson95": [
+                0.9599,
+                0.975
+              ],
+              "macro_f1": 0.9816
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9597,
+            "wilson95": [
+              0.9513,
+              0.9667
+            ],
+            "macro_f1": 0.9734
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              750,
+              1,
+              1,
+              0,
+              0,
+              0,
+              29
+            ],
+            [
+              2,
+              645,
+              2,
+              1,
+              3,
+              0,
+              7
+            ],
+            [
+              1,
+              18,
+              525,
+              2,
+              2,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              3,
+              313,
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              716,
+              1,
+              27
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              158,
+              3
+            ]
+          ],
+          "object_recall": 0.9765,
+          "object_recall_wilson95": [
+            0.9706,
+            0.9812
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9629,
+            "bulk cargo carrier": 0.9894,
+            "general cargo ship": 0.9856,
+            "container ship": 0.9937,
+            "fishing boat": 0.9639,
+            "passenger ship": 0.9821
+          },
+          "object_recall_by_size": {
+            "small": 0.8897,
+            "medium": 0.9782,
+            "large": 0.9813
+          },
+          "acc_given_detected": 0.9851,
+          "effnet_acc_on_pred_crop": 0.9851,
+          "effnet_acc_on_gt_crop_same_objects": 0.9864
+        },
+        "conf0.05": {
+          "n_pred_boxes": 3579,
+          "n": 3230,
+          "acc": 0.9715,
+          "wilson95": [
+            0.9652,
+            0.9767
+          ],
+          "macro_f1": 0.9771,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9757,
+              "wilson95": [
+                0.9623,
+                0.9844
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9848,
+              "wilson95": [
+                0.9723,
+                0.9917
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.9478,
+              "wilson95": [
+                0.9261,
+                0.9634
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9843,
+              "wilson95": [
+                0.9637,
+                0.9933
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9732,
+              "wilson95": [
+                0.959,
+                0.9826
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.9464,
+              "wilson95": [
+                0.9013,
+                0.9716
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9851,
+            "bulk cargo carrier": 0.9767,
+            "general cargo ship": 0.9679,
+            "container ship": 0.9858,
+            "fishing boat": 0.9778,
+            "passenger ship": 0.9695
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.9191,
+              "wilson95": [
+                0.861,
+                0.9542
+              ],
+              "macro_f1": 0.9327
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9703,
+              "wilson95": [
+                0.958,
+                0.9791
+              ],
+              "macro_f1": 0.9708
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9755,
+              "wilson95": [
+                0.968,
+                0.9813
+              ],
+              "macro_f1": 0.9841
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.97,
+            "wilson95": [
+              0.9626,
+              0.9759
+            ],
+            "macro_f1": 0.9775
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              762,
+              2,
+              1,
+              0,
+              1,
+              0,
+              15
+            ],
+            [
+              2,
+              650,
+              2,
+              1,
+              3,
+              0,
+              2
+            ],
+            [
+              1,
+              18,
+              527,
+              2,
+              2,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              3,
+              313,
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              727,
+              1,
+              16
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              159,
+              2
+            ]
+          ],
+          "object_recall": 0.9867,
+          "object_recall_wilson95": [
+            0.9821,
+            0.9901
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9808,
+            "bulk cargo carrier": 0.997,
+            "general cargo ship": 0.9892,
+            "container ship": 0.9937,
+            "fishing boat": 0.9786,
+            "passenger ship": 0.9881
+          },
+          "object_recall_by_size": {
+            "small": 0.9412,
+            "medium": 0.9881,
+            "large": 0.989
+          },
+          "acc_given_detected": 0.9846,
+          "effnet_acc_on_pred_crop": 0.9846,
+          "effnet_acc_on_gt_crop_same_objects": 0.9862
+        },
+        "map_top1_class_score_det_x_cls": {
+          "mAP50": 0.9606,
+          "mAP50_95": 0.7627,
+          "AP50_per_class": {
+            "ore carrier": 0.9664,
+            "bulk cargo carrier": 0.975,
+            "general cargo ship": 0.9381,
+            "container ship": 0.98,
+            "fishing boat": 0.9648,
+            "passenger ship": 0.9396
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7614,
+            "bulk cargo carrier": 0.8011,
+            "general cargo ship": 0.7527,
+            "container ship": 0.7991,
+            "fishing boat": 0.7324,
+            "passenger ship": 0.7293
+          }
+        },
+        "map_all_classes_score_det_x_cls_maxdet100": {
+          "mAP50": 0.9769,
+          "mAP50_95": 0.7718,
+          "AP50_per_class": {
+            "ore carrier": 0.9733,
+            "bulk cargo carrier": 0.9826,
+            "general cargo ship": 0.975,
+            "container ship": 0.9896,
+            "fishing boat": 0.9646,
+            "passenger ship": 0.9762
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7646,
+            "bulk cargo carrier": 0.8068,
+            "general cargo ship": 0.7775,
+            "container ship": 0.8062,
+            "fishing boat": 0.7331,
+            "passenger ship": 0.7424
+          }
+        }
+      },
+      "e2c_25": {
+        "training": {
+          "train_fraction": 0.25,
+          "train_images": 1008,
+          "train_crops": 1336,
+          "train_crops_per_class": {
+            "bulk cargo carrier": 286,
+            "ore carrier": 319,
+            "fishing boat": 314,
+            "general cargo ship": 223,
+            "passenger ship": 61,
+            "container ship": 133
+          },
+          "epochs_run": 21,
+          "best_epoch": 15,
+          "val_at_best": {
+            "acc": 0.9479,
+            "macro_f1": 0.948
+          },
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.1617,
+              "val_acc": 0.8404,
+              "val_macro_f1": 0.8325
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.7333,
+              "val_acc": 0.8632,
+              "val_macro_f1": 0.8674
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.6495,
+              "val_acc": 0.8795,
+              "val_macro_f1": 0.8845
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.6042,
+              "val_acc": 0.8958,
+              "val_macro_f1": 0.8937
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.5654,
+              "val_acc": 0.9023,
+              "val_macro_f1": 0.9044
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.5413,
+              "val_acc": 0.9088,
+              "val_macro_f1": 0.9092
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.5216,
+              "val_acc": 0.9186,
+              "val_macro_f1": 0.9155
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.5144,
+              "val_acc": 0.9153,
+              "val_macro_f1": 0.9147
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.5138,
+              "val_acc": 0.9137,
+              "val_macro_f1": 0.9122
+            },
+            {
+              "epoch": 10,
+              "train_loss": 0.5067,
+              "val_acc": 0.9267,
+              "val_macro_f1": 0.9285
+            },
+            {
+              "epoch": 11,
+              "train_loss": 0.5057,
+              "val_acc": 0.9267,
+              "val_macro_f1": 0.9304
+            },
+            {
+              "epoch": 12,
+              "train_loss": 0.4918,
+              "val_acc": 0.9365,
+              "val_macro_f1": 0.9376
+            },
+            {
+              "epoch": 13,
+              "train_loss": 0.487,
+              "val_acc": 0.943,
+              "val_macro_f1": 0.9437
+            },
+            {
+              "epoch": 14,
+              "train_loss": 0.4799,
+              "val_acc": 0.9349,
+              "val_macro_f1": 0.9324
+            },
+            {
+              "epoch": 15,
+              "train_loss": 0.4751,
+              "val_acc": 0.9479,
+              "val_macro_f1": 0.948
+            },
+            {
+              "epoch": 16,
+              "train_loss": 0.4751,
+              "val_acc": 0.9397,
+              "val_macro_f1": 0.9393
+            },
+            {
+              "epoch": 17,
+              "train_loss": 0.4742,
+              "val_acc": 0.9381,
+              "val_macro_f1": 0.9387
+            },
+            {
+              "epoch": 18,
+              "train_loss": 0.4722,
+              "val_acc": 0.943,
+              "val_macro_f1": 0.9445
+            },
+            {
+              "epoch": 19,
+              "train_loss": 0.4763,
+              "val_acc": 0.943,
+              "val_macro_f1": 0.9451
+            },
+            {
+              "epoch": 20,
+              "train_loss": 0.4702,
+              "val_acc": 0.9397,
+              "val_macro_f1": 0.9407
+            },
+            {
+              "epoch": 21,
+              "train_loss": 0.4738,
+              "val_acc": 0.9365,
+              "val_macro_f1": 0.9376
+            }
+          ],
+          "train_minutes": 10.9,
+          "weights": "effb4_seaships6_25.pth"
+        },
+        "gt_crop": {
+          "n": 3230,
+          "acc": 0.9378,
+          "wilson95": [
+            0.9289,
+            0.9456
+          ],
+          "macro_f1": 0.9346,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9693,
+              "wilson95": [
+                0.9547,
+                0.9793
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9197,
+              "wilson95": [
+                0.8965,
+                0.9381
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8957,
+              "wilson95": [
+                0.8675,
+                0.9184
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9717,
+              "wilson95": [
+                0.9471,
+                0.985
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9572,
+              "wilson95": [
+                0.9402,
+                0.9695
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.8512,
+              "wilson95": [
+                0.7896,
+                0.8971
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.957,
+            "bulk cargo carrier": 0.9211,
+            "general cargo ship": 0.9063,
+            "container ship": 0.9702,
+            "fishing boat": 0.9483,
+            "passenger ship": 0.9051
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8971,
+              "wilson95": [
+                0.8346,
+                0.9377
+              ],
+              "macro_f1": 0.3933
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9327,
+              "wilson95": [
+                0.9156,
+                0.9466
+              ],
+              "macro_f1": 0.9126
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9429,
+              "wilson95": [
+                0.9321,
+                0.952
+              ],
+              "macro_f1": 0.9493
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9391,
+            "wilson95": [
+              0.9291,
+              0.9478
+            ],
+            "macro_f1": 0.9376
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              757,
+              19,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              13,
+              607,
+              21,
+              2,
+              16,
+              1,
+              0
+            ],
+            [
+              19,
+              29,
+              498,
+              3,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              8,
+              309,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              2,
+              9,
+              5,
+              715,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              18,
+              143,
+              0
+            ]
+          ]
+        },
+        "conf0.25": {
+          "n_pred_boxes": 3320,
+          "n": 3230,
+          "acc": 0.9195,
+          "wilson95": [
+            0.9096,
+            0.9284
+          ],
+          "macro_f1": 0.9289,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9334,
+              "wilson95": [
+                0.9137,
+                0.9489
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9258,
+              "wilson95": [
+                0.9032,
+                0.9434
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8921,
+              "wilson95": [
+                0.8636,
+                0.9152
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9654,
+              "wilson95": [
+                0.9391,
+                0.9806
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9143,
+              "wilson95": [
+                0.8921,
+                0.9323
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.8571,
+              "wilson95": [
+                0.7962,
+                0.9021
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9382,
+            "bulk cargo carrier": 0.9286,
+            "general cargo ship": 0.9151,
+            "container ship": 0.9639,
+            "fishing boat": 0.9274,
+            "passenger ship": 0.9
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8162,
+              "wilson95": [
+                0.7427,
+                0.8723
+              ],
+              "macro_f1": 0.404
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.91,
+              "wilson95": [
+                0.8908,
+                0.9261
+              ],
+              "macro_f1": 0.9093
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9309,
+              "wilson95": [
+                0.9192,
+                0.941
+              ],
+              "macro_f1": 0.9476
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9158,
+            "wilson95": [
+              0.9043,
+              0.926
+            ],
+            "macro_f1": 0.9265
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              729,
+              14,
+              1,
+              1,
+              7,
+              0,
+              29
+            ],
+            [
+              12,
+              611,
+              17,
+              2,
+              11,
+              0,
+              7
+            ],
+            [
+              18,
+              25,
+              496,
+              4,
+              5,
+              0,
+              8
+            ],
+            [
+              1,
+              1,
+              6,
+              307,
+              1,
+              0,
+              2
+            ],
+            [
+              13,
+              5,
+              6,
+              5,
+              683,
+              8,
+              27
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              19,
+              144,
+              3
+            ]
+          ],
+          "object_recall": 0.9765,
+          "object_recall_wilson95": [
+            0.9706,
+            0.9812
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9629,
+            "bulk cargo carrier": 0.9894,
+            "general cargo ship": 0.9856,
+            "container ship": 0.9937,
+            "fishing boat": 0.9639,
+            "passenger ship": 0.9821
+          },
+          "object_recall_by_size": {
+            "small": 0.8897,
+            "medium": 0.9782,
+            "large": 0.9813
+          },
+          "acc_given_detected": 0.9417,
+          "effnet_acc_on_pred_crop": 0.9417,
+          "effnet_acc_on_gt_crop_same_objects": 0.9407
+        },
+        "conf0.05": {
+          "n_pred_boxes": 3579,
+          "n": 3230,
+          "acc": 0.9282,
+          "wilson95": [
+            0.9188,
+            0.9366
+          ],
+          "macro_f1": 0.9322,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9475,
+              "wilson95": [
+                0.9296,
+                0.9611
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.9318,
+              "wilson95": [
+                0.91,
+                0.9487
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8939,
+              "wilson95": [
+                0.8655,
+                0.9168
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9654,
+              "wilson95": [
+                0.9391,
+                0.9806
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.929,
+              "wilson95": [
+                0.9084,
+                0.9453
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.8631,
+              "wilson95": [
+                0.8029,
+                0.907
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9457,
+            "bulk cargo carrier": 0.9304,
+            "general cargo ship": 0.9161,
+            "container ship": 0.9639,
+            "fishing boat": 0.9334,
+            "passenger ship": 0.9034
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8603,
+              "wilson95": [
+                0.7921,
+                0.9087
+              ],
+              "macro_f1": 0.4253
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.9179,
+              "wilson95": [
+                0.8994,
+                0.9333
+              ],
+              "macro_f1": 0.9134
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.9376,
+              "wilson95": [
+                0.9264,
+                0.9472
+              ],
+              "macro_f1": 0.9498
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.9253,
+            "wilson95": [
+              0.9144,
+              0.9349
+            ],
+            "macro_f1": 0.9303
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              740,
+              15,
+              1,
+              1,
+              9,
+              0,
+              15
+            ],
+            [
+              12,
+              615,
+              17,
+              2,
+              12,
+              0,
+              2
+            ],
+            [
+              18,
+              26,
+              497,
+              4,
+              5,
+              0,
+              6
+            ],
+            [
+              1,
+              1,
+              6,
+              307,
+              1,
+              0,
+              2
+            ],
+            [
+              13,
+              5,
+              6,
+              5,
+              694,
+              8,
+              16
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              19,
+              145,
+              2
+            ]
+          ],
+          "object_recall": 0.9867,
+          "object_recall_wilson95": [
+            0.9821,
+            0.9901
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9808,
+            "bulk cargo carrier": 0.997,
+            "general cargo ship": 0.9892,
+            "container ship": 0.9937,
+            "fishing boat": 0.9786,
+            "passenger ship": 0.9881
+          },
+          "object_recall_by_size": {
+            "small": 0.9412,
+            "medium": 0.9881,
+            "large": 0.989
+          },
+          "acc_given_detected": 0.9407,
+          "effnet_acc_on_pred_crop": 0.9407,
+          "effnet_acc_on_gt_crop_same_objects": 0.9394
+        },
+        "map_top1_class_score_det_x_cls": {
+          "mAP50": 0.9097,
+          "mAP50_95": 0.7209,
+          "AP50_per_class": {
+            "ore carrier": 0.9334,
+            "bulk cargo carrier": 0.9189,
+            "general cargo ship": 0.8789,
+            "container ship": 0.9594,
+            "fishing boat": 0.9109,
+            "passenger ship": 0.8566
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7346,
+            "bulk cargo carrier": 0.7498,
+            "general cargo ship": 0.705,
+            "container ship": 0.7831,
+            "fishing boat": 0.6849,
+            "passenger ship": 0.6682
+          }
+        },
+        "map_all_classes_score_det_x_cls_maxdet100": {
+          "mAP50": 0.9548,
+          "mAP50_95": 0.7511,
+          "AP50_per_class": {
+            "ore carrier": 0.964,
+            "bulk cargo carrier": 0.9557,
+            "general cargo ship": 0.9368,
+            "container ship": 0.9867,
+            "fishing boat": 0.9499,
+            "passenger ship": 0.9356
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7516,
+            "bulk cargo carrier": 0.779,
+            "general cargo ship": 0.7456,
+            "container ship": 0.8018,
+            "fishing boat": 0.7115,
+            "passenger ship": 0.717
+          }
+        }
+      },
+      "e2c_10": {
+        "training": {
+          "train_fraction": 0.1,
+          "train_images": 403,
+          "train_crops": 531,
+          "train_crops_per_class": {
+            "bulk cargo carrier": 124,
+            "ore carrier": 142,
+            "general cargo ship": 87,
+            "container ship": 51,
+            "fishing boat": 110,
+            "passenger ship": 17
+          },
+          "epochs_run": 33,
+          "best_epoch": 27,
+          "val_at_best": {
+            "acc": 0.886,
+            "macro_f1": 0.8836
+          },
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 1.3748,
+              "val_acc": 0.7655,
+              "val_macro_f1": 0.7182
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.7995,
+              "val_acc": 0.8127,
+              "val_macro_f1": 0.8072
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.6989,
+              "val_acc": 0.8388,
+              "val_macro_f1": 0.8342
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.6067,
+              "val_acc": 0.8453,
+              "val_macro_f1": 0.8425
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.5637,
+              "val_acc": 0.829,
+              "val_macro_f1": 0.8193
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.5507,
+              "val_acc": 0.8469,
+              "val_macro_f1": 0.8402
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.553,
+              "val_acc": 0.8469,
+              "val_macro_f1": 0.8315
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.5365,
+              "val_acc": 0.8632,
+              "val_macro_f1": 0.8591
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.512,
+              "val_acc": 0.8485,
+              "val_macro_f1": 0.8374
+            },
+            {
+              "epoch": 10,
+              "train_loss": 0.5072,
+              "val_acc": 0.8599,
+              "val_macro_f1": 0.8557
+            },
+            {
+              "epoch": 11,
+              "train_loss": 0.506,
+              "val_acc": 0.8648,
+              "val_macro_f1": 0.8624
+            },
+            {
+              "epoch": 12,
+              "train_loss": 0.5121,
+              "val_acc": 0.8599,
+              "val_macro_f1": 0.8541
+            },
+            {
+              "epoch": 13,
+              "train_loss": 0.4892,
+              "val_acc": 0.8697,
+              "val_macro_f1": 0.8622
+            },
+            {
+              "epoch": 14,
+              "train_loss": 0.4834,
+              "val_acc": 0.8648,
+              "val_macro_f1": 0.8566
+            },
+            {
+              "epoch": 15,
+              "train_loss": 0.4901,
+              "val_acc": 0.8697,
+              "val_macro_f1": 0.8632
+            },
+            {
+              "epoch": 16,
+              "train_loss": 0.4837,
+              "val_acc": 0.873,
+              "val_macro_f1": 0.8701
+            },
+            {
+              "epoch": 17,
+              "train_loss": 0.4865,
+              "val_acc": 0.8599,
+              "val_macro_f1": 0.8536
+            },
+            {
+              "epoch": 18,
+              "train_loss": 0.4796,
+              "val_acc": 0.8648,
+              "val_macro_f1": 0.8591
+            },
+            {
+              "epoch": 19,
+              "train_loss": 0.4791,
+              "val_acc": 0.8648,
+              "val_macro_f1": 0.8618
+            },
+            {
+              "epoch": 20,
+              "train_loss": 0.479,
+              "val_acc": 0.8681,
+              "val_macro_f1": 0.8661
+            },
+            {
+              "epoch": 21,
+              "train_loss": 0.4769,
+              "val_acc": 0.8746,
+              "val_macro_f1": 0.8708
+            },
+            {
+              "epoch": 22,
+              "train_loss": 0.4917,
+              "val_acc": 0.8746,
+              "val_macro_f1": 0.8677
+            },
+            {
+              "epoch": 23,
+              "train_loss": 0.4717,
+              "val_acc": 0.8713,
+              "val_macro_f1": 0.8633
+            },
+            {
+              "epoch": 24,
+              "train_loss": 0.473,
+              "val_acc": 0.8664,
+              "val_macro_f1": 0.8562
+            },
+            {
+              "epoch": 25,
+              "train_loss": 0.4749,
+              "val_acc": 0.8746,
+              "val_macro_f1": 0.867
+            },
+            {
+              "epoch": 26,
+              "train_loss": 0.4714,
+              "val_acc": 0.8762,
+              "val_macro_f1": 0.8693
+            },
+            {
+              "epoch": 27,
+              "train_loss": 0.4723,
+              "val_acc": 0.886,
+              "val_macro_f1": 0.8836
+            },
+            {
+              "epoch": 28,
+              "train_loss": 0.4669,
+              "val_acc": 0.8795,
+              "val_macro_f1": 0.8726
+            },
+            {
+              "epoch": 29,
+              "train_loss": 0.4636,
+              "val_acc": 0.8795,
+              "val_macro_f1": 0.8735
+            },
+            {
+              "epoch": 30,
+              "train_loss": 0.4682,
+              "val_acc": 0.8779,
+              "val_macro_f1": 0.8696
+            },
+            {
+              "epoch": 31,
+              "train_loss": 0.4669,
+              "val_acc": 0.8762,
+              "val_macro_f1": 0.8715
+            },
+            {
+              "epoch": 32,
+              "train_loss": 0.4632,
+              "val_acc": 0.8779,
+              "val_macro_f1": 0.8717
+            },
+            {
+              "epoch": 33,
+              "train_loss": 0.465,
+              "val_acc": 0.8746,
+              "val_macro_f1": 0.8703
+            }
+          ],
+          "train_minutes": 8.3,
+          "weights": "effb4_seaships6_10.pth"
+        },
+        "gt_crop": {
+          "n": 3230,
+          "acc": 0.891,
+          "wilson95": [
+            0.8798,
+            0.9013
+          ],
+          "macro_f1": 0.8817,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9565,
+              "wilson95": [
+                0.9398,
+                0.9687
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.8439,
+              "wilson95": [
+                0.8143,
+                0.8696
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8363,
+              "wilson95": [
+                0.8033,
+                0.8648
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9277,
+              "wilson95": [
+                0.8938,
+                0.9513
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.9116,
+              "wilson95": [
+                0.8891,
+                0.9299
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.7917,
+              "wilson95": [
+                0.7241,
+                0.8462
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9274,
+            "bulk cargo carrier": 0.8629,
+            "general cargo ship": 0.8501,
+            "container ship": 0.9455,
+            "fishing boat": 0.9032,
+            "passenger ship": 0.8012
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8676,
+              "wilson95": [
+                0.8005,
+                0.9146
+              ],
+              "macro_f1": 0.3037
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.8892,
+              "wilson95": [
+                0.8684,
+                0.9071
+              ],
+              "macro_f1": 0.8618
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.8934,
+              "wilson95": [
+                0.8794,
+                0.906
+              ],
+              "macro_f1": 0.8947
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.8913,
+            "wilson95": [
+              0.8786,
+              0.9028
+            ],
+            "macro_f1": 0.882
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              747,
+              17,
+              4,
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              33,
+              557,
+              36,
+              2,
+              30,
+              2,
+              0
+            ],
+            [
+              24,
+              46,
+              465,
+              4,
+              13,
+              4,
+              0
+            ],
+            [
+              4,
+              2,
+              15,
+              295,
+              1,
+              1,
+              0
+            ],
+            [
+              21,
+              7,
+              10,
+              5,
+              681,
+              23,
+              0
+            ],
+            [
+              1,
+              2,
+              8,
+              0,
+              24,
+              133,
+              0
+            ]
+          ]
+        },
+        "conf0.25": {
+          "n_pred_boxes": 3320,
+          "n": 3230,
+          "acc": 0.87,
+          "wilson95": [
+            0.8579,
+            0.8811
+          ],
+          "macro_f1": 0.8727,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9206,
+              "wilson95": [
+                0.8995,
+                0.9376
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.8303,
+              "wilson95": [
+                0.7998,
+                0.857
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8345,
+              "wilson95": [
+                0.8014,
+                0.8631
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9371,
+              "wilson95": [
+                0.9049,
+                0.9589
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.8715,
+              "wilson95": [
+                0.8456,
+                0.8936
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.7738,
+              "wilson95": [
+                0.7048,
+                0.8305
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9084,
+            "bulk cargo carrier": 0.8583,
+            "general cargo ship": 0.8577,
+            "container ship": 0.9356,
+            "fishing boat": 0.8809,
+            "passenger ship": 0.7951
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.7868,
+              "wilson95": [
+                0.7105,
+                0.8472
+              ],
+              "macro_f1": 0.2295
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.8704,
+              "wilson95": [
+                0.8483,
+                0.8897
+              ],
+              "macro_f1": 0.8556
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.8752,
+              "wilson95": [
+                0.8603,
+                0.8887
+              ],
+              "macro_f1": 0.8875
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.8672,
+            "wilson95": [
+              0.8534,
+              0.8799
+            ],
+            "macro_f1": 0.8742
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              719,
+              14,
+              4,
+              0,
+              12,
+              3,
+              29
+            ],
+            [
+              39,
+              548,
+              33,
+              3,
+              27,
+              3,
+              7
+            ],
+            [
+              17,
+              43,
+              464,
+              9,
+              13,
+              2,
+              8
+            ],
+            [
+              4,
+              2,
+              11,
+              298,
+              0,
+              1,
+              2
+            ],
+            [
+              22,
+              9,
+              11,
+              7,
+              651,
+              20,
+              27
+            ],
+            [
+              1,
+              1,
+              3,
+              2,
+              28,
+              130,
+              3
+            ]
+          ],
+          "object_recall": 0.9765,
+          "object_recall_wilson95": [
+            0.9706,
+            0.9812
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9629,
+            "bulk cargo carrier": 0.9894,
+            "general cargo ship": 0.9856,
+            "container ship": 0.9937,
+            "fishing boat": 0.9639,
+            "passenger ship": 0.9821
+          },
+          "object_recall_by_size": {
+            "small": 0.8897,
+            "medium": 0.9782,
+            "large": 0.9813
+          },
+          "acc_given_detected": 0.8909,
+          "effnet_acc_on_pred_crop": 0.8909,
+          "effnet_acc_on_gt_crop_same_objects": 0.8954
+        },
+        "conf0.05": {
+          "n_pred_boxes": 3579,
+          "n": 3230,
+          "acc": 0.8771,
+          "wilson95": [
+            0.8653,
+            0.888
+          ],
+          "macro_f1": 0.8744,
+          "per_class_recall": {
+            "ore carrier": {
+              "n": 781,
+              "acc": 0.9347,
+              "wilson95": [
+                0.9152,
+                0.95
+              ]
+            },
+            "bulk cargo carrier": {
+              "n": 660,
+              "acc": 0.8318,
+              "wilson95": [
+                0.8014,
+                0.8584
+              ]
+            },
+            "general cargo ship": {
+              "n": 556,
+              "acc": 0.8363,
+              "wilson95": [
+                0.8033,
+                0.8648
+              ]
+            },
+            "container ship": {
+              "n": 318,
+              "acc": 0.9371,
+              "wilson95": [
+                0.9049,
+                0.9589
+              ]
+            },
+            "fishing boat": {
+              "n": 747,
+              "acc": 0.8835,
+              "wilson95": [
+                0.8585,
+                0.9046
+              ]
+            },
+            "passenger ship": {
+              "n": 168,
+              "acc": 0.7798,
+              "wilson95": [
+                0.7112,
+                0.8358
+              ]
+            }
+          },
+          "per_class_f1": {
+            "ore carrier": 0.9154,
+            "bulk cargo carrier": 0.8565,
+            "general cargo ship": 0.8571,
+            "container ship": 0.9342,
+            "fishing boat": 0.8871,
+            "passenger ship": 0.7964
+          },
+          "by_size": {
+            "small": {
+              "n": 136,
+              "acc": 0.8235,
+              "wilson95": [
+                0.7508,
+                0.8784
+              ],
+              "macro_f1": 0.2333
+            },
+            "medium": {
+              "n": 1011,
+              "acc": 0.8783,
+              "wilson95": [
+                0.8567,
+                0.8971
+              ],
+              "macro_f1": 0.8592
+            },
+            "large": {
+              "n": 2083,
+              "acc": 0.88,
+              "wilson95": [
+                0.8653,
+                0.8932
+              ],
+              "macro_f1": 0.8877
+            }
+          },
+          "clean_hamming_gt10": {
+            "n": 2530,
+            "acc": 0.8751,
+            "wilson95": [
+              0.8616,
+              0.8874
+            ],
+            "macro_f1": 0.8765
+          },
+          "confusion_rows_gt_cols_pred_last_missed": [
+            [
+              730,
+              17,
+              4,
+              0,
+              12,
+              3,
+              15
+            ],
+            [
+              40,
+              549,
+              35,
+              3,
+              28,
+              3,
+              2
+            ],
+            [
+              17,
+              44,
+              465,
+              9,
+              13,
+              2,
+              6
+            ],
+            [
+              4,
+              2,
+              11,
+              298,
+              0,
+              1,
+              2
+            ],
+            [
+              22,
+              9,
+              11,
+              8,
+              660,
+              21,
+              16
+            ],
+            [
+              1,
+              1,
+              3,
+              2,
+              28,
+              131,
+              2
+            ]
+          ],
+          "object_recall": 0.9867,
+          "object_recall_wilson95": [
+            0.9821,
+            0.9901
+          ],
+          "object_recall_by_class": {
+            "ore carrier": 0.9808,
+            "bulk cargo carrier": 0.997,
+            "general cargo ship": 0.9892,
+            "container ship": 0.9937,
+            "fishing boat": 0.9786,
+            "passenger ship": 0.9881
+          },
+          "object_recall_by_size": {
+            "small": 0.9412,
+            "medium": 0.9881,
+            "large": 0.989
+          },
+          "acc_given_detected": 0.8889,
+          "effnet_acc_on_pred_crop": 0.8889,
+          "effnet_acc_on_gt_crop_same_objects": 0.8927
+        },
+        "map_top1_class_score_det_x_cls": {
+          "mAP50": 0.8458,
+          "mAP50_95": 0.6682,
+          "AP50_per_class": {
+            "ore carrier": 0.9167,
+            "bulk cargo carrier": 0.8084,
+            "general cargo ship": 0.8054,
+            "container ship": 0.9292,
+            "fishing boat": 0.8607,
+            "passenger ship": 0.7544
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7105,
+            "bulk cargo carrier": 0.6649,
+            "general cargo ship": 0.6394,
+            "container ship": 0.7551,
+            "fishing boat": 0.6308,
+            "passenger ship": 0.6083
+          }
+        },
+        "map_all_classes_score_det_x_cls_maxdet100": {
+          "mAP50": 0.9166,
+          "mAP50_95": 0.7193,
+          "AP50_per_class": {
+            "ore carrier": 0.9525,
+            "bulk cargo carrier": 0.9145,
+            "general cargo ship": 0.8922,
+            "container ship": 0.9756,
+            "fishing boat": 0.9244,
+            "passenger ship": 0.8406
+          },
+          "AP50_95_per_class": {
+            "ore carrier": 0.7341,
+            "bulk cargo carrier": 0.7471,
+            "general cargo ship": 0.7042,
+            "container ship": 0.7895,
+            "fishing boat": 0.6793,
+            "passenger ship": 0.6618
+          }
+        }
+      }
+    },
+    "detector": {
+      "weights": "E2b ship-only YOLOv11s",
+      "candidate_boxes_conf0.05": 3579,
+      "object_recall_conf0.25": 0.9765,
+      "object_recall_conf0.05": 0.9867
+    },
+    "main": "e2c_100",
+    "latency_ms": {
+      "setup": "FP32, batch 1 (one image; its crops in one EfficientNet batch), conf 0.25, 300 timed images after 20 warm-up, CUDA-synchronised",
+      "decode": {
+        "mean": 3.74,
+        "median": 3.59,
+        "p90": 4.76
+      },
+      "detector_incl_pre_post": {
+        "mean": 14.04,
+        "median": 13.88,
+        "p90": 14.71
+      },
+      "crop_and_classifier": {
+        "mean": 23.78,
+        "median": 21.93,
+        "p90": 33.79
+      },
+      "end_to_end": {
+        "mean": 41.57,
+        "median": 39.79,
+        "p90": 51.49
+      },
+      "end_to_end_excl_decode": {
+        "mean": 37.82,
+        "median": 35.96,
+        "p90": 47.97
+      },
+      "crops_per_image_mean": 1.55
+    },
+    "_meta": {
+      "gpu": "Tesla T4",
+      "checkpoints": {
+        "effnet_start": "gemi-faz1-grup-split-egitim best_efficientnet_b4_group.pth (seed 42, 10 Ships classes)",
+        "detector": "gemi-seaships-finetune (E2b) ship-only YOLOv11s best.pt"
+      },
+      "runtime_min": 82.0,
+      "kaggle": "khanlion/gemi-seaships-e2c",
+      "split_check": {
+        "train": "identical to E2b",
+        "val": "identical to E2b",
+        "test": "identical to E2b"
+      }
+    },
+    "mcnemar_vs_baseline_B": {
+      "method": "exact two-sided McNemar (binomial on discordant pairs), per-object correctness at conf 0.25, missed object = wrong; pairs: E2c cascade vs baseline_B (COCO start) at the same train fraction",
+      "100_all": {
+        "n": 3230,
+        "acc_cascade": 0.9619,
+        "acc_baseline": 0.9734,
+        "cascade_only_correct": 30,
+        "baseline_only_correct": 67,
+        "p_exact": 0.000219
+      },
+      "100_clean_hamming_gt10": {
+        "n": 2530,
+        "acc_cascade": 0.9597,
+        "acc_baseline": 0.9715,
+        "cascade_only_correct": 24,
+        "baseline_only_correct": 54,
+        "p_exact": 0.000901
+      },
+      "25_all": {
+        "n": 3230,
+        "acc_cascade": 0.9195,
+        "acc_baseline": 0.9316,
+        "cascade_only_correct": 82,
+        "baseline_only_correct": 121,
+        "p_exact": 0.0075
+      },
+      "25_clean_hamming_gt10": {
+        "n": 2530,
+        "acc_cascade": 0.9158,
+        "acc_baseline": 0.932,
+        "cascade_only_correct": 65,
+        "baseline_only_correct": 106,
+        "p_exact": 0.00213
+      },
+      "10_all": {
+        "n": 3230,
+        "acc_cascade": 0.87,
+        "acc_baseline": 0.8861,
+        "cascade_only_correct": 178,
+        "baseline_only_correct": 230,
+        "p_exact": 0.0115
+      },
+      "10_clean_hamming_gt10": {
+        "n": 2530,
+        "acc_cascade": 0.8672,
+        "acc_baseline": 0.8826,
+        "cascade_only_correct": 151,
+        "baseline_only_correct": 190,
+        "p_exact": 0.0395
+      }
+    }
+  }
+}

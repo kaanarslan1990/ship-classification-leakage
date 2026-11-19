@@ -1,0 +1,28 @@
+{
+  "_meta": {"notebook": "khanlion/ship-multi-vessel-count (Version 1, CPU)", "date": "2026-11-11", "source": "notebooks/multi_vessel_count.ipynb; values read from the Kaggle output viewer"},
+  "n_images": 8476,
+  "box_count_hist(6=6+)": {"1": 8476},
+  "images_with_more_than_one_box": 0,
+  "images_with_more_than_one_class": 0,
+  "share_multi_class": 0,
+  "multi_class_images_where_first_line_is_not_largest_box": 0,
+  "n_groups": 2908,
+  "groups_mixed_by_first_line": 375,
+  "images_in_those_groups": 2325,
+  "mixed_groups_containing_a_multi_class_image": 0,
+  "mixed_groups_without_any_multi_class_image": 375,
+  "groups_mixed_by_largest_box": 375,
+  "examples_mixed_without_multi_class": [
+    ["AIDACOSMA-27 rf.9330462b -> Cruise", "AIDACOSMA-27 rf.d9c13ed3 -> Tug"],
+    ["AIDAMAR---VANO---DJURGARDEN-8---VIKING-CINDERELLA rf.43edbfdc -> Cruise", "rf.4695fc6f -> Cruise", "rf.4c2f7df3 -> Recreational"],
+    ["ARIES-LEADER-3 rf.dd82a695 -> Car Carrier", "rf.ec40a545 -> Tug"],
+    ["AUTO-ADVANCE-10 rf.8d31111a -> Car Carrier", "rf.fe2e86ea -> Tug"],
+    ["CMA-CGM-KIMBERLEY rf.24df0b99 -> Tug", "rf.66cf1b69 -> Tug", "rf.6c8da6f8 -> Container Ship"],
+    ["FGS-U15-S194-2 rf.a175ed7a -> Recreational", "rf.bcdc0892 -> Submarine", "rf.ffe6fd4e -> Recreational"],
+    ["FGS-U31-S181-12 rf.20d0bfad -> Submarine", "rf.f808d861 -> Tug"],
+    ["FGS-U34-S184-11 rf.255fd1e6 -> Tug", "rf.452bdce7 -> Submarine"],
+    ["FGS-U34-S184-7 rf.02048c20 -> Submarine", "rf.072ce8b9 -> Tug"],
+    ["FREEDOM rf.115a711a -> Car Carrier", "rf.4bededa4 -> Sailboat", "rf.cddd38f5 -> Sailboat", "rf.e171559d -> Sailboat"]
+  ],
+  "conclusion": "Every image carries exactly one box; the 375 mixed-label groups are label disagreements between grouped copies (or distinct photos joined by a shared file stem), not multi-vessel frames."
+}

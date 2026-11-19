@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Leakage in Ship Classification</title>
+<meta name="description" content="A comparison of YOLO detectors and EfficientNet-B4 for ship-type classification, with a near-duplicate audit of the Ships Image Dataset and an in-browser demo.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="assets/demo.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Research project · Bilecik Şeyh Edebali University</p>
+    <h1>Data Leakage in Ship Classification:<br>A Comparison of YOLO and EfficientNet-B4</h1>
+    <p class="authors">Oğuz Kaan Arslan · Rıdvan Yayla</p>
+    <p class="links">
+      <a class="btn" href="#demo">Try the demo</a>
+      <a class="btn ghost" href="https://github.com/kaanarslan1990/ship-classification-leakage">Code &amp; results</a>
+      <a class="btn ghost" href="https://www.kaggle.com/khanlion/code">Kaggle notebooks</a>
+    </p>
+    <p class="note">Manuscript under review. The demo runs entirely in your browser; images are not uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Why it matters</h2>
+  <p>Navies, coast guards and vessel traffic services know what is moving on their waters largely through the
+  Automatic Identification System (AIS). AIS transponders can be switched off and their messages spoofed, and the
+  vessels that most need identifying are often the ones that do not identify themselves. Recognising a ship's type
+  from a camera image is therefore a natural complement to AIS. Deep-learning models promise to automate that
+  task, but their published accuracy rests largely on small public image datasets that have rarely been checked
+  for leakage between training and test images.</p>
+</section>
+
+<section>
+  <h2>What we did</h2>
+  <ol class="flow">
+    <li><b>Dataset</b><span>Ships Image Dataset (Kaggle): 8,476 images, 10 classes, warships and merchant ships, YOLO box labels</span></li>
+    <li><b>Leakage audit</b><span>Perceptual hash (dHash) + file-name grouping → 2,908 groups of copies</span></li>
+    <li><b>Leak-free splits</b><span>Group-aware split, vessel-disjoint split and grouped 5-fold cross-validation</span></li>
+    <li><b>Models</b><span>YOLOv11s, YOLOv5su, YOLOv8s, YOLO26s and EfficientNet-B4 with one recipe, several seeds</span></li>
+    <li><b>Evaluation</b><span>Image-level accuracy for all models, mAP for detectors, inference cost on one GPU</span></li>
+    <li><b>Beyond the benchmark</b><span>Three external datasets without fine-tuning; detector→classifier cascade on SeaShips surveillance frames</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Main findings</h2>
+  <div class="cards">
+    <div class="card"><div class="big">35.9 %</div><p>of the test images of the usual random split have an identical copy in the training set.</p></div>
+    <div class="card"><div class="big">99.6 % → 96 %</div><p>Every model looks saturated on the random split; on the duplicate-free split accuracy drops by about three points.</p></div>
+    <div class="card"><div class="big">No ranking</div><p>The gap between two leak-free splits (about two points) is larger than any gap between the architectures.</p></div>
+    <div class="card"><div class="big">37–78 %</div><p>Accuracy of the classifier on three external datasets without fine-tuning: the benchmark does not measure transfer.</p></div>
+    <div class="card"><div class="big">97.3 % vs 96.2 %</div><p>On SeaShips frames a single detector trained on type labels beats the detector→classifier cascade, and is 2.7× faster.</p></div>
+  </div>
+  <figure>
+    <img src="assets/near_duplicates.jpg" alt="Pairs of near-identical images found in the training and test sets" loading="lazy">
+    <figcaption>Examples of test images (right of each pair) with a near-identical copy in the training set.</figcaption>
+  </figure>
+  <div class="two">
+    <figure><img src="assets/split_comparison.png" alt="Accuracy on the random, group-aware and vessel-disjoint splits" loading="lazy">
+      <figcaption>Image-level accuracy on the three splits.</figcaption></figure>
+    <figure><img src="assets/cm_group.png" alt="Confusion matrices on the group-aware split" loading="lazy">
+      <figcaption>Confusion on the group-aware split: errors concentrate on recreational craft and tugs.</figcaption></figure>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>Live demo</h2>
+  <p>Both models were trained on the <b>group-aware (duplicate-free) split</b>. On the first run the browser downloads
+  the two models (about 60 MB, then cached). The example photos are from Wikimedia Commons and were not part of the
+  training data; see <a href="examples/CREDITS.md">credits</a>.</p>
+  <div class="demo">
+    <div class="controls">
+      <div id="drop" class="drop">
+        <p>Drop a ship photo here or</p>
+        <label class="btn small">Choose file<input id="file" type="file" accept="image/*" hidden></label>
+      </div>
+      <div class="examples">
+        <img data-example="examples/aircraft_carrier.jpg" src="examples/thumbs/aircraft_carrier.jpg" alt="Aircraft carrier" title="Aircraft carrier">
+        <img data-example="examples/ddg.jpg" src="examples/thumbs/ddg.jpg" alt="Destroyer" title="Destroyer (DDG)">
+        <img data-example="examples/submarine.jpg" src="examples/thumbs/submarine.jpg" alt="Submarine" title="Submarine">
+        <img data-example="examples/container_ship.jpg" src="examples/thumbs/container_ship.jpg" alt="Container ship" title="Container ship">
+        <img data-example="examples/bulkers.jpg" src="examples/thumbs/bulkers.jpg" alt="Bulk carrier" title="Bulk carrier">
+        <img data-example="examples/car_carrier.jpg" src="examples/thumbs/car_carrier.jpg" alt="Car carrier" title="Car carrier">
+        <img data-example="examples/cruise.jpg" src="examples/thumbs/cruise.jpg" alt="Cruise ship" title="Cruise ship">
+        <img data-example="examples/tug.jpg" src="examples/thumbs/tug.jpg" alt="Tug" title="Tug">
+        <img data-example="examples/sailboat.jpg" src="examples/thumbs/sailboat.jpg" alt="Sailboat" title="Sailboat">
+        <img data-example="examples/recreational.jpg" src="examples/thumbs/recreational.jpg" alt="Recreational boats" title="Recreational boats">
+      </div>
+      <label>Mode
+        <select id="mode">
+          <option value="both">YOLOv11s + EfficientNet-B4</option>
+          <option value="yolo">YOLOv11s only (detection)</option>
+          <option value="effnet">EfficientNet-B4 only (whole image)</option>
+          <option value="cascade">Cascade: YOLOv11s box → EfficientNet-B4 crop</option>
+        </select>
+      </label>
+      <label>Detector confidence <span id="confval">0.25</span>
+        <input id="conf" type="range" min="0.05" max="0.9" step="0.05" value="0.25">
+      </label>
+      <button id="run" class="btn">Run</button>
+      <p id="status" class="status">Choose an example or upload a photo.</p>
+    </div>
+    <div class="result">
+      <canvas id="output" width="800" height="450"></canvas>
+      <div id="bars" class="bars"></div>
+      <pre id="details" class="details"></pre>
+    </div>
+  </div>
+  <p class="caveat">The models were trained on single-ship photographs; on wide surveillance frames the detector tends to
+  draw one frame-filling box. Classes outside the ten training classes are forced into the nearest known class.
+  The outputs are decision support for a human operator, not an identification.</p>
+</section>
+
+<section>
+  <h2>Responsible use</h2>
+  <p>The work uses only public images of ships and no personal data. Ship-type recognition has civil uses (traffic
+  management, search and rescue, environmental enforcement) and military uses (maritime surveillance). We present
+  the models as decision-support tools that require human confirmation and do not endorse their use for autonomous
+  engagement decisions.</p>
+</section>
+
+<section>
+  <h2>Citation</h2>
+  <pre class="cite">@article{arslan2026leakage,
+  title   = {Data Leakage in Ship Classification: A Comparison of YOLO and EfficientNet-B4},
+  author  = {Arslan, O{\u{g}}uz Kaan and Yayla, R{\i}dvan},
+  year    = {2026},
+  note    = {Manuscript under review}
+}</pre>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Department of Computer Engineering, Bilecik Şeyh Edebali University, Türkiye ·
+  Code under the MIT licence · Dataset: <a href="https://www.kaggle.com/datasets/vinayakshanawad/ships-dataset">Ships Image Dataset</a> (V. Shanawad, Kaggle)</p>
+</footer>
+</body>
+</html>
