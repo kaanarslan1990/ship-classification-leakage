@@ -117,6 +117,7 @@ figures/       figures of the paper
 | Vessel-disjoint split | `vessel_split.ipynb` | `gemi-vessel-disjoint-split` |
 | Grouped 5-fold CV + YOLO26s | `grouped_cv.ipynb` | `ship-grouped-cv` |
 | Mixed-label groups | `multi_vessel_count.ipynb` | `ship-multi-vessel-count` |
+| Manual label audit of the test set (226 images) | `src/label_audit/` | — (local; result in `results/phase1/label_audit_test.json`) |
 | Zero-shot transfer | — | `gemi-faz2-cross-dataset` |
 | Cascade | `hybrid_cascade.ipynb` | `gemi-hybrid-cascade` |
 | SeaShips: diagnosis, fine-tuning, baselines | `seaships_*.ipynb` | `gemi-seaships-*` |
