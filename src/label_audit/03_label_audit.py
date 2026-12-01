@@ -1,6 +1,6 @@
 import json,collections,os
 C=["Aircraft Carrier","Bulkers","Car Carrier","Container Ship","Cruise","DDG","Recreational","Sailboat","Submarine","Tug"]
-d=json.load(open(os.path.join(os.environ.get('AUDIT_DIR','.'),'test_groups.json'))); P=json.load(open('eval/preds.json'))
+d=json.load(open(os.path.join(os.environ.get('AUDIT_DIR','.'),'test_groups.json'))); P=json.load(open(os.path.join(os.environ.get('AUDIT_DIR','.'),'eval','preds.json')))
 # per-group member index -> (category, note)
 spec={0:{2:('mislabel','Djurgarden passenger ferry labelled Recreational')},
  5:{i:('ambiguous','crop shows container stack and car-carrier hull') for i in range(6)},
@@ -43,4 +43,4 @@ for m in('eff','yolo'):
       k=[f for f in allf if gt[f]==c and f not in ex]; res[m][f'recall_{C[c]}_{tag}']=(round(sum(P[m][f]==c for f in k)/len(k),4),len(k))
 print(cnt,len(rows),sum(1 for gi in range(40) if gi in spec)); print(json.dumps(res,indent=1))
 json.dump(dict(description='Manual audit of the 40 label-conflicting duplicate groups (226 images) in the group-aware test split (seed 42, 796 images). Groups rebuilt with the same union-find (file stem + identical 256-bit dHash). Each image inspected visually on 2026-12-01.',
- n_test=len(allf),n_mixed_groups=40,n_images=len(rows),counts=dict(cnt),models={'EfficientNet-B4 (group split)':res['eff'],'YOLOv11s (group split)':res['yolo']},images=rows),open('eval/label_audit_test.json','w'),indent=1,ensure_ascii=False)
+ n_test=len(allf),n_mixed_groups=40,n_images=len(rows),counts=dict(cnt),models={'EfficientNet-B4 (group split)':res['eff'],'YOLOv11s (group split)':res['yolo']},images=rows),open(os.environ.get('OUT','label_audit_test.json'),'w'),indent=1,ensure_ascii=False)
