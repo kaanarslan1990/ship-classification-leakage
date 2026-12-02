@@ -1,0 +1,2346 @@
+{
+ "description": "Manual audit of the 40 label-conflicting duplicate groups (226 images) in the group-aware test split (seed 42, 796 images). Groups rebuilt with the same union-find (file stem + identical 256-bit dHash). Each image inspected visually on 2026-12-01.",
+ "n_test": 796,
+ "n_mixed_groups": 40,
+ "n_images": 226,
+ "counts": {
+  "correct": 177,
+  "mislabel": 21,
+  "ambiguous": 11,
+  "unidentifiable": 17
+ },
+ "models": {
+  "EfficientNet-B4 (group split)": {
+   "all": [
+    0.9648,
+    796
+   ],
+   "excl_mislabel_unident": [
+    0.9921,
+    758
+   ],
+   "excl_all_flagged": [
+    0.9946,
+    747
+   ],
+   "errors_on_flagged": 24,
+   "errors_total": 28,
+   "agree_with_label_on_mislabel": 9,
+   "rec_tug_conf_all": 13,
+   "rec_tug_conf_clean": 1,
+   "recall_Recreational_all": [
+    0.5385,
+    13
+   ],
+   "recall_Recreational_clean": [
+    1.0,
+    3
+   ],
+   "recall_Tug_all": [
+    0.9082,
+    98
+   ],
+   "recall_Tug_clean": [
+    0.9639,
+    83
+   ]
+  },
+  "YOLOv11s (group split)": {
+   "all": [
+    0.9686,
+    796
+   ],
+   "excl_mislabel_unident": [
+    0.9881,
+    758
+   ],
+   "excl_all_flagged": [
+    0.992,
+    747
+   ],
+   "errors_on_flagged": 19,
+   "errors_total": 25,
+   "agree_with_label_on_mislabel": 12,
+   "rec_tug_conf_all": 11,
+   "rec_tug_conf_clean": 1,
+   "recall_Recreational_all": [
+    0.5385,
+    13
+   ],
+   "recall_Recreational_clean": [
+    1.0,
+    3
+   ],
+   "recall_Tug_all": [
+    0.9286,
+    98
+   ],
+   "recall_Tug_clean": [
+    0.9639,
+    83
+   ]
+  }
+ },
+ "images": [
+  {
+   "group": 0,
+   "member": 0,
+   "file": "AIDAMAR---VANO---DJURGARDEN-8---VIKING-CINDERELLA_jpg.rf.43edbfdc8177f4d1c40731704104c13e.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 0,
+   "member": 1,
+   "file": "AIDAMAR---VANO---DJURGARDEN-8---VIKING-CINDERELLA_jpg.rf.4695fc6fe8ca9b4cb332122de6a437b4.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 0,
+   "member": 2,
+   "file": "AIDAMAR---VANO---DJURGARDEN-8---VIKING-CINDERELLA_jpg.rf.4c2f7df39eb1dc288294f03c987da8a2.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "Djurgarden passenger ferry labelled Recreational",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 1,
+   "member": 0,
+   "file": "ARC-DEFENDER-2_jpg.rf.0e00a809d4a0f7586ef39fdc1b4de970.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 1,
+   "member": 1,
+   "file": "ARC-DEFENDER-2_jpg.rf.444d5c5c9aace9617120b52631721db0.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 1,
+   "member": 2,
+   "file": "ARC-DEFENDER-2_jpg.rf.668bbeddc951b93a36a005e1d1055a79.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 1,
+   "member": 3,
+   "file": "ARC-DEFENDER-2_jpg.rf.a9b4011e428182a7c44a7cad6a853f55.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 2,
+   "member": 0,
+   "file": "AUTO-ADVANCE-10_jpg.rf.8d31111a110b000d0ae5446cfe97a5c3.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 2,
+   "member": 1,
+   "file": "AUTO-ADVANCE-10_jpg.rf.fe2e86ea132eb7e68f7bf9ffdf7cc007.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 3,
+   "member": 0,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.09da3713005b28c7f73942cd12a1b8c5.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 3,
+   "member": 1,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.328a82c7108133353ae211b72081e12d.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 3,
+   "member": 2,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.3f896ef184798ac8b81f4221d338fb6e.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 3,
+   "member": 3,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.634476a3a7f8f4c5915732ed2e0a4f71.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 3,
+   "member": 4,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.6f7a292de4bf8f70d0c95961d69d745a.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 3,
+   "member": 5,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.8f12f7fc54fafad4fbed63bfcae2c733.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 3,
+   "member": 6,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.a5579d139439bf9430408417af63ba1a.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 3,
+   "member": 7,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.e322cdf8ebac9a88e5d75b57f0beeaad.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 3,
+   "member": 8,
+   "file": "CELEBRITY-BEYOND-12_jpg.rf.f54c29220417876d54f9e14498f26cdc.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 4,
+   "member": 0,
+   "file": "CMA-CGM-Rivoli-8_jpg.rf.7050f2bbc7e0e029d522c174d8102561.jpg",
+   "label": "Container Ship",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 4,
+   "member": 1,
+   "file": "CMA-CGM-Rivoli-8_jpg.rf.f3f693208ad2f57450fa6054201c58b1.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 5,
+   "member": 0,
+   "file": "DON-PASQUALE-4_jpg.rf.18dd4cf8805cda3a7edca9a65e5e1bee.jpg",
+   "label": "Container Ship",
+   "category": "ambiguous",
+   "note": "crop shows container stack and car-carrier hull",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 5,
+   "member": 1,
+   "file": "DON-PASQUALE-4_jpg.rf.48fd9a76c0b3d16443c42ddf136ea1bc.jpg",
+   "label": "Car Carrier",
+   "category": "ambiguous",
+   "note": "crop shows container stack and car-carrier hull",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 5,
+   "member": 2,
+   "file": "DON-PASQUALE-4_jpg.rf.5ea3b449756a1bdc2152b20e47884408.jpg",
+   "label": "Car Carrier",
+   "category": "ambiguous",
+   "note": "crop shows container stack and car-carrier hull",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 5,
+   "member": 3,
+   "file": "DON-PASQUALE-4_jpg.rf.6400543c904acddac0ad29ca8e341b1f.jpg",
+   "label": "Car Carrier",
+   "category": "ambiguous",
+   "note": "crop shows container stack and car-carrier hull",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 5,
+   "member": 4,
+   "file": "DON-PASQUALE-4_jpg.rf.d0db61cc1c8cf7e8d046ceae58570876.jpg",
+   "label": "Container Ship",
+   "category": "ambiguous",
+   "note": "crop shows container stack and car-carrier hull",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 5,
+   "member": 5,
+   "file": "DON-PASQUALE-4_jpg.rf.e18ca3d05c283cfe3b406e1356d072d6.jpg",
+   "label": "Container Ship",
+   "category": "ambiguous",
+   "note": "crop shows container stack and car-carrier hull",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 6,
+   "member": 0,
+   "file": "FS-Le-Triomphant-class-5_jpg.rf.00a70d2bc22815f8bc112631ec22ccad.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 6,
+   "member": 1,
+   "file": "FS-Le-Triomphant-class-5_jpg.rf.0572a81e3b6ddb3cca4f527fd97949dd.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 6,
+   "member": 2,
+   "file": "FS-Le-Triomphant-class-5_jpg.rf.668482b0aa71c15b541eda043e78c96e.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 6,
+   "member": 3,
+   "file": "FS-Le-Triomphant-class-5_jpg.rf.716ec3feedcc081f2a3f1178bd800a35.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 6,
+   "member": 4,
+   "file": "FS-Le-Triomphant-class-5_jpg.rf.933c27cc1e35da5ccfaa7826f235ec5f.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 6,
+   "member": 5,
+   "file": "FS-Le-Triomphant-class-5_jpg.rf.f37d1d71cca61b5125545746a195d4e6.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 7,
+   "member": 0,
+   "file": "GLOBAL-HIGHWAY-2_jpg.rf.23b54b14c5cbfae4d630619e24cba772.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 7,
+   "member": 1,
+   "file": "GLOBAL-HIGHWAY-2_jpg.rf.a96aee94e9ca15e92be907e6aeb0a031.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 8,
+   "member": 0,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.2deec6ad880e40d6279afd9df7d58b63.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 8,
+   "member": 1,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.6135ba7bc349a105c94a306906cb90e2.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 8,
+   "member": 2,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.8c746f55552dfcb3e0b1078ded4dcb34.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 8,
+   "member": 3,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.96e48b58635eb59d92dfee62ff3d4301.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 8,
+   "member": 4,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.a003670da16f119cfbf3cf2dff26bbc0.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 8,
+   "member": 5,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.afd92efea3f9db9a7e1a007d57f06f9c.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 8,
+   "member": 6,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.b3ed028a507ecc3aafb15a1d8aa9d531.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 8,
+   "member": 7,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.cf150f1803e3ef3945f9903495bcdc2e.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 8,
+   "member": 8,
+   "file": "GLOBAL-HIGHWAY_jpg.rf.f5ae999b63de30f2b959fc89e2a73643.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 9,
+   "member": 0,
+   "file": "GRAN-CANARIA-CAR_jpg.rf.41c02349ceb06f45fcd9f56e7dd69a26.jpg",
+   "label": "Bulkers",
+   "category": "ambiguous",
+   "note": "general cargo ship partly hidden by car-carrier hull",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 9,
+   "member": 1,
+   "file": "GRAN-CANARIA-CAR_jpg.rf.f2edce2d76d4662d5ece34a5f51d472c.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 10,
+   "member": 0,
+   "file": "GRAND-ORION-2_jpg.rf.2b25063af04e756ec6c2a40807145656.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 10,
+   "member": 1,
+   "file": "GRAND-ORION-2_jpg.rf.3923b26aa895052d49fb378cab715bdc.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 10,
+   "member": 2,
+   "file": "GRAND-ORION-2_jpg.rf.3ef831c23637d9e445175d96c823c88a.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 10,
+   "member": 3,
+   "file": "GRAND-ORION-2_jpg.rf.3fe6da24b2a020a18efcd80f2aeae0c7.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 10,
+   "member": 4,
+   "file": "GRAND-ORION-2_jpg.rf.54007e55c431b2e2bc94b35ad448a7e6.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 10,
+   "member": 5,
+   "file": "GRAND-ORION-2_jpg.rf.809d1338b46b358fd1417a6bcaabbfcc.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 10,
+   "member": 6,
+   "file": "GRAND-ORION-2_jpg.rf.c6e4f201409ce89ca4dcddc70f9807cc.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 10,
+   "member": 7,
+   "file": "GRAND-ORION-2_jpg.rf.c8755f59cf426184c2e5c27e9199c829.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 10,
+   "member": 8,
+   "file": "GRAND-ORION-2_jpg.rf.eca9331a19c28dbcfb500889326b3c1b.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 11,
+   "member": 0,
+   "file": "GRANDE-TORINO-10_jpg.rf.30f709b2add7401c7e8e6e9705cf2e55.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 11,
+   "member": 1,
+   "file": "GRANDE-TORINO-10_jpg.rf.6013fa6b9105ef017074d4e7a689b802.jpg",
+   "label": "Recreational",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 11,
+   "member": 2,
+   "file": "GRANDE-TORINO-10_jpg.rf.701a657d3c31398655af0eb8fa14c4a3.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 11,
+   "member": 3,
+   "file": "GRANDE-TORINO-10_jpg.rf.9b9818bd653182f5a91f9afa60c0ba9a.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 11,
+   "member": 4,
+   "file": "GRANDE-TORINO-10_jpg.rf.e3f51537df066ce1ab54320db37e4949.jpg",
+   "label": "Recreational",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 11,
+   "member": 5,
+   "file": "GRANDE-TORINO-10_jpg.rf.eb321473db0bb5f1695cbd27e9d09d88.jpg",
+   "label": "Recreational",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 12,
+   "member": 0,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.72197c3c1c0e33a6315b0445e5766b20.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "tiny blurred boat",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 12,
+   "member": 1,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.87bc39b23f84fd4a5cc8c6f2a647c498.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 12,
+   "member": 2,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.88208cd45eab1feef8b118a681595e7f.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 12,
+   "member": 3,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.89a22d6ed33159d65b0ec1a29505528f.jpg",
+   "label": "Tug",
+   "category": "mislabel",
+   "note": "police launch labelled Tug",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 12,
+   "member": 4,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.a250e32db0e7e09e56651e851fdbf2d0.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 12,
+   "member": 5,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.aa6f21835313b8d693e79bf8dcc460f6.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "tiny blurred boat",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 12,
+   "member": 6,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.be6e99a43e06ba88048878ec4e826168.jpg",
+   "label": "Tug",
+   "category": "mislabel",
+   "note": "police launch labelled Tug",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 12,
+   "member": 7,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.d1f4721bfe1821eeef380b6f35918cda.jpg",
+   "label": "Tug",
+   "category": "mislabel",
+   "note": "police launch labelled Tug",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 12,
+   "member": 8,
+   "file": "HMS-Prince-of-Wales-R09-8_jpg.rf.e54588aee8ff22e0fdcee686b240b664.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "tiny blurred boat",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 13,
+   "member": 0,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.014ba867a565bde8b78cdb3c0befb354.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "heavily pixelated crop",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 13,
+   "member": 1,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.64edfdbc72911d6f4c85b61facc88550.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 13,
+   "member": 2,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.796e7a517dfd979fca67d2bd0f0544c4.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "heavily pixelated crop",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 13,
+   "member": 3,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.7a9a4daed0900a9a97e4a18c805b76b8.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 13,
+   "member": 4,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.8122530d981062560de676693ebf0004.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 13,
+   "member": 5,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.82b4df976c29e79079230be7f99729b4.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "heavily pixelated crop",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 13,
+   "member": 6,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.853e71cdef59b3534b5c26f41672e5c8.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "heavily pixelated crop",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 13,
+   "member": 7,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.8d11a7495b36241303861b7064f34008.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "heavily pixelated crop",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 13,
+   "member": 8,
+   "file": "HMS-QUEEN-ELIZABETH-R08-5_jpg.rf.ca9a7fb91f8e169b1b620c0de93e1ebf.jpg",
+   "label": "Tug",
+   "category": "unidentifiable",
+   "note": "heavily pixelated crop",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 14,
+   "member": 0,
+   "file": "HMS-Torbay-S90_jpg.rf.453b24cc8f579b6e21bb948affe3942a.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 14,
+   "member": 1,
+   "file": "HMS-Torbay-S90_jpg.rf.6e416875ec94f6f71b36c1ddd5aa7ebf.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 14,
+   "member": 2,
+   "file": "HMS-Torbay-S90_jpg.rf.cffa72551e622040124f009b32746471.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 15,
+   "member": 0,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.09cc542a939d72d07dcae14a34e98fb0.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 15,
+   "member": 1,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.6ad0a23b82fbe5d55e0a18d0465f9769.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 15,
+   "member": 2,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.6ce3f497774133f86928d13072581a5e.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 15,
+   "member": 3,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.731909fe4053ab716b1260c25c43d982.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 15,
+   "member": 4,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.7de245b89cbedf8bf36e638df5571784.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 15,
+   "member": 5,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.8793f1920be37b9159c674a8a4962fd9.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 15,
+   "member": 6,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.a536452675c876398dbd40cb9fe9f2fc.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 15,
+   "member": 7,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.b0de28f4c42017268f0aded783c94a15.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 15,
+   "member": 8,
+   "file": "HOEGH-BANGKOK-3_jpg.rf.c6afceafb3b6dda4da6b05c30de57c33.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 16,
+   "member": 0,
+   "file": "HOEGH-BANGKOK-4_jpg.rf.088901079d01a77ad7d78a6e0057b9ed.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 16,
+   "member": 1,
+   "file": "HOEGH-BANGKOK-4_jpg.rf.0e27c380ed8caeeb0d953936c0bd982b.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 16,
+   "member": 2,
+   "file": "HOEGH-BANGKOK-4_jpg.rf.44a29dfdde0107a273544670b68fb048.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 16,
+   "member": 3,
+   "file": "HOEGH-BANGKOK-4_jpg.rf.4d5bf45a591efcc95bc7e0e8b03776ec.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 16,
+   "member": 4,
+   "file": "HOEGH-BANGKOK-4_jpg.rf.a647f4d9b72ec8f33b72cbff7e7b3b71.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 16,
+   "member": 5,
+   "file": "HOEGH-BANGKOK-4_jpg.rf.e7263fc6acfa94eb4aa80092bef05cb3.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 17,
+   "member": 0,
+   "file": "HOEGH-MAPUTO_jpg.rf.06bdce74ed74a89dbfdb1a27b253142d.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 17,
+   "member": 1,
+   "file": "HOEGH-MAPUTO_jpg.rf.2b03a3b413e59d85dbf5950bc2fbf2fa.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 17,
+   "member": 2,
+   "file": "HOEGH-MAPUTO_jpg.rf.6bd92ea7d5908c9cc1e6d9c40de8097c.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 17,
+   "member": 3,
+   "file": "HOEGH-MAPUTO_jpg.rf.e74ac0f5714e45f32a14017b37c51df6.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 18,
+   "member": 0,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.06edbf954a2b5a8c41c5c86c07ac23ee.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 18,
+   "member": 1,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.07828996afbbd633ee73c2854f87fe4e.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 18,
+   "member": 2,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.18ca74589ec4b6cbc1ae031130c8c086.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 18,
+   "member": 3,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.3d9b6ba754dbd2ebaea17f6924df96d7.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 18,
+   "member": 4,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.5d025fb383c669cca371c9c587c4e648.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 18,
+   "member": 5,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.624e7b7f0064b001927219e72fcb18d5.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 18,
+   "member": 6,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.6e5ad4f22d51685b1a2e1b48b23f3a1b.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 18,
+   "member": 7,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.d06370a70f6fc3d70e29c205ad9ef8aa.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 18,
+   "member": 8,
+   "file": "HOEGH-TRAVELLER-3_jpg.rf.f9df64391ccfaf9a88fb4a454cf28b1a.jpg",
+   "label": "Recreational",
+   "category": "mislabel",
+   "note": "pilot boat labelled Recreational",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 19,
+   "member": 0,
+   "file": "ITS-Giuliano-Prini-S523_jpg.rf.fdf5f8076ac9bf4f2b815cb04f64ab4b.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 19,
+   "member": 1,
+   "file": "ITS-Giuliano-Prini-S523_jpg.rf.febe9de6754c637ba7cbd010271def75.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 20,
+   "member": 0,
+   "file": "JS-Akizuki-DD115_jpg.rf.19108c02d7a88558cb6de06a119c77bc.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 20,
+   "member": 1,
+   "file": "JS-Akizuki-DD115_jpg.rf.2c740e09b050e4ed612bafd85fb8af95.jpg",
+   "label": "Bulkers",
+   "category": "mislabel",
+   "note": "small tanker labelled Bulkers",
+   "eff_pred": "Tug",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 20,
+   "member": 2,
+   "file": "JS-Akizuki-DD115_jpg.rf.61cd6e2b33cc5a0523fea1daf0726a8c.jpg",
+   "label": "Bulkers",
+   "category": "mislabel",
+   "note": "small tanker labelled Bulkers",
+   "eff_pred": "Tug",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 20,
+   "member": 3,
+   "file": "JS-Akizuki-DD115_jpg.rf.6e3ef51c965caebdfc2c2c82427448fd.jpg",
+   "label": "Bulkers",
+   "category": "mislabel",
+   "note": "small tanker labelled Bulkers",
+   "eff_pred": "Tug",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 20,
+   "member": 4,
+   "file": "JS-Akizuki-DD115_jpg.rf.b39160273b4489ae73be289a76ead8e4.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 20,
+   "member": 5,
+   "file": "JS-Akizuki-DD115_jpg.rf.c85489cc9f5220bf9b401025a3becd09.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 21,
+   "member": 0,
+   "file": "JS-Zuiryu-SS505_jpg.rf.7291ddbadca6b5ab1896c88e2b8b20a6.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 21,
+   "member": 1,
+   "file": "JS-Zuiryu-SS505_jpg.rf.73f148bf6a950baacf1903d7c3d16131.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 21,
+   "member": 2,
+   "file": "JS-Zuiryu-SS505_jpg.rf.946b7a0c09cc25b5df96534c5fe5e120.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 21,
+   "member": 3,
+   "file": "JS-Zuiryu-SS505_jpg.rf.9f71d64e1b05a4682adebdd44df558f3.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 21,
+   "member": 4,
+   "file": "JS-Zuiryu-SS505_jpg.rf.bf963c7126651f8d052d6f421b89e642.jpg",
+   "label": "Submarine",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Submarine",
+   "yolo_pred": "Submarine"
+  },
+  {
+   "group": 21,
+   "member": 5,
+   "file": "JS-Zuiryu-SS505_jpg.rf.e977df5d1a7123b4e8de4b0e9a87353d.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 22,
+   "member": 0,
+   "file": "MIRACULOUS-ACE-2_jpg.rf.45b8050bbdf447e32b873446e810a051.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 22,
+   "member": 1,
+   "file": "MIRACULOUS-ACE-2_jpg.rf.b6729c870760b30ab363db93d3179e56.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 22,
+   "member": 2,
+   "file": "MIRACULOUS-ACE-2_jpg.rf.c2de10d5a56ab13c5621914b6da4a601.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 22,
+   "member": 3,
+   "file": "MIRACULOUS-ACE-2_jpg.rf.dcf110a5b24adb8a5777a10b3572f07a.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 22,
+   "member": 4,
+   "file": "MIRACULOUS-ACE-2_jpg.rf.fdb08c50083eccbe4d8c8a7fc13db16e.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 22,
+   "member": 5,
+   "file": "MIRACULOUS-ACE-2_jpg.rf.fe341f6eea81d8b060f2efda98e887b2.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 23,
+   "member": 0,
+   "file": "MSC-APOLLINE-6_jpg.rf.0643e1e79f460d5a38e1de63afb79a1a.jpg",
+   "label": "Container Ship",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 23,
+   "member": 1,
+   "file": "MSC-APOLLINE-6_jpg.rf.18a59584c62a9f613a53581296a3dee1.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 23,
+   "member": 2,
+   "file": "MSC-APOLLINE-6_jpg.rf.4242ffff86e59f0ab06ebebe935c1557.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 23,
+   "member": 3,
+   "file": "MSC-APOLLINE-6_jpg.rf.55bca280ef0f4a8e46e93069a321391c.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 23,
+   "member": 4,
+   "file": "MSC-APOLLINE-6_jpg.rf.7a876695a2452e00a6fe3c46200dbf6a.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 23,
+   "member": 5,
+   "file": "MSC-APOLLINE-6_jpg.rf.7cbf34095e649d47894f705d41256908.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 23,
+   "member": 6,
+   "file": "MSC-APOLLINE-6_jpg.rf.8a52295f2f61e5b08e75a74713453d99.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 23,
+   "member": 7,
+   "file": "MSC-APOLLINE-6_jpg.rf.9b4b3ab1a49bcf09065d705f77a93c66.jpg",
+   "label": "Container Ship",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 23,
+   "member": 8,
+   "file": "MSC-APOLLINE-6_jpg.rf.aac8a94419ba3141d3d7ec16c0b6b74a.jpg",
+   "label": "Container Ship",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 24,
+   "member": 0,
+   "file": "MSC-DILETTA-6_jpg.rf.495d4af92651a6adc79c7dafab7c818b.jpg",
+   "label": "Container Ship",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 24,
+   "member": 1,
+   "file": "MSC-DILETTA-6_jpg.rf.71f11751927e98bc9fee5b1a6eec7579.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 24,
+   "member": 2,
+   "file": "MSC-DILETTA-6_jpg.rf.8056457715c4358e352b122d0aaea278.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 24,
+   "member": 3,
+   "file": "MSC-DILETTA-6_jpg.rf.a28171a4f6576305c8c94030cd8cc863.jpg",
+   "label": "Container Ship",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 24,
+   "member": 4,
+   "file": "MSC-DILETTA-6_jpg.rf.f717d9ce44b472a69a27a8b377ca0b96.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 24,
+   "member": 5,
+   "file": "MSC-DILETTA-6_jpg.rf.fb704e3aa69f5f5f8247c244e5e4a084.jpg",
+   "label": "Container Ship",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Container Ship",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 25,
+   "member": 0,
+   "file": "OLYMPIAN-HIGHWAY-4_jpg.rf.1e58afe761b14e2655e8d6b3590c7865.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 25,
+   "member": 1,
+   "file": "OLYMPIAN-HIGHWAY-4_jpg.rf.43b1e73f168fc2b5476f85cbba331591.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 25,
+   "member": 2,
+   "file": "OLYMPIAN-HIGHWAY-4_jpg.rf.4aa94f50ff1ef9a8ed78f71b7a3322f6.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 25,
+   "member": 3,
+   "file": "OLYMPIAN-HIGHWAY-4_jpg.rf.5c736777779cd7be6ffef193118a6fd3.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 25,
+   "member": 4,
+   "file": "OLYMPIAN-HIGHWAY-4_jpg.rf.da79a249787ae94254bd17ce1400eecf.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 25,
+   "member": 5,
+   "file": "OLYMPIAN-HIGHWAY-4_jpg.rf.ff45d643dc8a27768a562f23c159743e.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 26,
+   "member": 0,
+   "file": "PLAN-XIAN-153_jpg.rf.002a70f35ffd17fb09c1bb62c08f8577.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 26,
+   "member": 1,
+   "file": "PLAN-XIAN-153_jpg.rf.2c17e6c4a6dbe5638d2f1ecd28f5232c.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 26,
+   "member": 2,
+   "file": "PLAN-XIAN-153_jpg.rf.3ad0043789fc9abc270498eddac00dc7.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 26,
+   "member": 3,
+   "file": "PLAN-XIAN-153_jpg.rf.c97a670271be17e3827aaab56711fa23.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 26,
+   "member": 4,
+   "file": "PLAN-XIAN-153_jpg.rf.d5438117b27931d91b4c02e448c051df.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 26,
+   "member": 5,
+   "file": "PLAN-XIAN-153_jpg.rf.e9609b929c1805f89510fbd8b70d9a9b.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 27,
+   "member": 0,
+   "file": "PLATINUM-RAY_jpg.rf.6c1dba9d4fdf7be93791051c58c07fda.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 27,
+   "member": 1,
+   "file": "PLATINUM-RAY_jpg.rf.8e61d2518bb6f77c9dea30257640f1d2.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 27,
+   "member": 2,
+   "file": "PLATINUM-RAY_jpg.rf.9550a248153b5919f36e0aaebdd9c7c8.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 27,
+   "member": 3,
+   "file": "PLATINUM-RAY_jpg.rf.97387cade84f5ce53a18d775b9ebf4d9.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 27,
+   "member": 4,
+   "file": "PLATINUM-RAY_jpg.rf.a3b6c54917b0f011d512d2f1659d455e.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 27,
+   "member": 5,
+   "file": "PLATINUM-RAY_jpg.rf.ec86731509f29ef1546aeadefd5156f5.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 28,
+   "member": 0,
+   "file": "RFS-Vice-Admiral-Kulakov-626-9_jpg.rf.26d4ea65802fa46815d522bb7590d56b.jpg",
+   "label": "Sailboat",
+   "category": "unidentifiable",
+   "note": "few-pixel object labelled Sailboat",
+   "eff_pred": "Sailboat",
+   "yolo_pred": "Sailboat"
+  },
+  {
+   "group": 28,
+   "member": 1,
+   "file": "RFS-Vice-Admiral-Kulakov-626-9_jpg.rf.2a748b08d3c82a0da69f24bc6476cf97.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 28,
+   "member": 2,
+   "file": "RFS-Vice-Admiral-Kulakov-626-9_jpg.rf.3b05261a36e4cd51aac08e7ea4a03e30.jpg",
+   "label": "Sailboat",
+   "category": "unidentifiable",
+   "note": "few-pixel object labelled Sailboat",
+   "eff_pred": "Sailboat",
+   "yolo_pred": "Sailboat"
+  },
+  {
+   "group": 28,
+   "member": 3,
+   "file": "RFS-Vice-Admiral-Kulakov-626-9_jpg.rf.7a8984897c0d0a050e3839d11ef7f1e8.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 28,
+   "member": 4,
+   "file": "RFS-Vice-Admiral-Kulakov-626-9_jpg.rf.c4923b3435ee5a9068c7315e815cf9c1.jpg",
+   "label": "Sailboat",
+   "category": "unidentifiable",
+   "note": "few-pixel object labelled Sailboat",
+   "eff_pred": "Sailboat",
+   "yolo_pred": "Sailboat"
+  },
+  {
+   "group": 28,
+   "member": 5,
+   "file": "RFS-Vice-Admiral-Kulakov-626-9_jpg.rf.df255a312ee421b651ac520d6d8fdc64.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 29,
+   "member": 0,
+   "file": "ROTTERDAM-39_jpg.rf.637c79e51b3e50993123a598cf40b0e7.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 29,
+   "member": 1,
+   "file": "ROTTERDAM-39_jpg.rf.657010b39be41059165a80ffed9fc134.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 29,
+   "member": 2,
+   "file": "ROTTERDAM-39_jpg.rf.9647829cd42643717239514c03d20a6f.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 29,
+   "member": 3,
+   "file": "ROTTERDAM-39_jpg.rf.b84a9c9efa56aed0cc850a4724e0c015.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 29,
+   "member": 4,
+   "file": "ROTTERDAM-39_jpg.rf.cf4137ae3d51db548aa668ac76ccd5aa.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 29,
+   "member": 5,
+   "file": "ROTTERDAM-39_jpg.rf.e4d0701725006b5e98ce2c5decf4fc5e.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 30,
+   "member": 0,
+   "file": "TIJUCA_jpg.rf.266b45a3c37e53cb353c348f732f4c1a.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 30,
+   "member": 1,
+   "file": "TIJUCA_jpg.rf.2d39fb3c528e6fac9a403ba5a9cd9fc8.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 30,
+   "member": 2,
+   "file": "TIJUCA_jpg.rf.3796637f7f3e491e9af9e9e3fcd3343b.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 30,
+   "member": 3,
+   "file": "TIJUCA_jpg.rf.d92caac7214fafd74661f78232a77a18.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 31,
+   "member": 0,
+   "file": "TREASURE_jpg.rf.566fa1996185e2d9443dd3ea0a0927c2.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 31,
+   "member": 1,
+   "file": "TREASURE_jpg.rf.66d38e2df7e114def9b6215e8c34c2a8.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 31,
+   "member": 2,
+   "file": "TREASURE_jpg.rf.7cfb4828ec494b8674c174c5a6de0243.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 31,
+   "member": 3,
+   "file": "TREASURE_jpg.rf.9174c9bd3eaee7ee85c0bf58a68e6945.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 31,
+   "member": 4,
+   "file": "TREASURE_jpg.rf.a23a7ff205c3cbe156caa88e26e9b9fd.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 31,
+   "member": 5,
+   "file": "TREASURE_jpg.rf.b8765d5274de4f7b970c75405b8b9393.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 32,
+   "member": 0,
+   "file": "USS-Constellation-CV64-2_jpg.rf.3b7c923a17b557e686204bea192dec9d.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 32,
+   "member": 1,
+   "file": "USS-Constellation-CV64-2_jpg.rf.6b5cd22328ff8d1958ef1754213f0e48.jpg",
+   "label": "Tug",
+   "category": "mislabel",
+   "note": "aircraft-carrier crop labelled Tug",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 32,
+   "member": 2,
+   "file": "USS-Constellation-CV64-2_jpg.rf.a99dcc7e35475eb0fc3661b2a4220fca.jpg",
+   "label": "Tug",
+   "category": "mislabel",
+   "note": "aircraft-carrier crop labelled Tug",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 32,
+   "member": 3,
+   "file": "USS-Constellation-CV64-2_jpg.rf.e81e161ffbf0a4c3e8470ab61ddee384.jpg",
+   "label": "Tug",
+   "category": "mislabel",
+   "note": "aircraft-carrier crop labelled Tug",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 32,
+   "member": 4,
+   "file": "USS-Constellation-CV64-2_jpg.rf.eda87d37bce1b481374ad0f94a95afb4.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 32,
+   "member": 5,
+   "file": "USS-Constellation-CV64-2_jpg.rf.f9c5e1b34c9087e46d25fbfd5b3d3deb.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 33,
+   "member": 0,
+   "file": "USS-Daniel-Inouye-DDG118-2_jpg.rf.0a53483938b12e19d6c74e08a9d1fcde.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 33,
+   "member": 1,
+   "file": "USS-Daniel-Inouye-DDG118-2_jpg.rf.f9a4dd8f9aee8f452f3cad2a45e78c6d.jpg",
+   "label": "DDG",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 34,
+   "member": 0,
+   "file": "USS-George-Washington-CVN73-18_jpg.rf.5cb05dcd5eb08892ae8f02b372a17e7c.jpg",
+   "label": "Recreational",
+   "category": "unidentifiable",
+   "note": "blurred object labelled Recreational",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 34,
+   "member": 1,
+   "file": "USS-George-Washington-CVN73-18_jpg.rf.a50bac7318e8c1e9727b4cbe984cc718.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Recreational"
+  },
+  {
+   "group": 34,
+   "member": 2,
+   "file": "USS-George-Washington-CVN73-18_jpg.rf.d455521fa3816b34212406161af03cba.jpg",
+   "label": "Bulkers",
+   "category": "unidentifiable",
+   "note": "distant hull labelled Bulkers",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 34,
+   "member": 3,
+   "file": "USS-George-Washington-CVN73-18_jpg.rf.d4b1fa47c573f9cb9adab971c5137c18.jpg",
+   "label": "Aircraft Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Aircraft Carrier",
+   "yolo_pred": "Aircraft Carrier"
+  },
+  {
+   "group": 35,
+   "member": 0,
+   "file": "USS-Thomas-Hudner-DDG116-3_jpg.rf.1822672ffcb3712ac520171d8ff22f40.jpg",
+   "label": "DDG",
+   "category": "ambiguous",
+   "note": "destroyer in front of car carrier",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 35,
+   "member": 1,
+   "file": "USS-Thomas-Hudner-DDG116-3_jpg.rf.1ab43a1c126b2a1d9732261761104734.jpg",
+   "label": "Car Carrier",
+   "category": "ambiguous",
+   "note": "destroyer in front of car carrier",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 35,
+   "member": 2,
+   "file": "USS-Thomas-Hudner-DDG116-3_jpg.rf.745143acee25245a7162adcf5b45aeee.jpg",
+   "label": "Car Carrier",
+   "category": "ambiguous",
+   "note": "destroyer in front of car carrier",
+   "eff_pred": "DDG",
+   "yolo_pred": "Container Ship"
+  },
+  {
+   "group": 35,
+   "member": 3,
+   "file": "USS-Thomas-Hudner-DDG116-3_jpg.rf.844d4984a9eec3a4ad89fc017b69b159.jpg",
+   "label": "DDG",
+   "category": "ambiguous",
+   "note": "destroyer in front of car carrier",
+   "eff_pred": "DDG",
+   "yolo_pred": "DDG"
+  },
+  {
+   "group": 36,
+   "member": 0,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.00ba81084e1f76fc88372fae8ce95e5e.jpg",
+   "label": "Container Ship",
+   "category": "mislabel",
+   "note": "geared bulk/general cargo ship labelled Container Ship",
+   "eff_pred": "Tug",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 36,
+   "member": 1,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.0403dfa686a9c71e2ed1964a56e01367.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 36,
+   "member": 2,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.2223ff8eda304bcaf32868aca206e9fe.jpg",
+   "label": "Container Ship",
+   "category": "mislabel",
+   "note": "geared bulk/general cargo ship labelled Container Ship",
+   "eff_pred": "Tug",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 36,
+   "member": 3,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.269572e59b02b48d0fe1064d8c15630b.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 36,
+   "member": 4,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.3cb3f19c45f221a214825371e091cc28.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 36,
+   "member": 5,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.45b12f262a8225f5578b1e87668cc265.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 36,
+   "member": 6,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.967bad1ef12f71f2eab25d29a6f40677.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 36,
+   "member": 7,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.9ed49a64a16db3cb6e6c887e4c4167b8.jpg",
+   "label": "Container Ship",
+   "category": "unidentifiable",
+   "note": "blurred crop labelled Container Ship",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 36,
+   "member": 8,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.a2b4acafd013b24531706a662ccc48de.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 36,
+   "member": 9,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.a40e3f44746add64720c4ebbcfaff3bb.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 36,
+   "member": 10,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.b8af18c9bc439ace8a70d77782305c3e.jpg",
+   "label": "Container Ship",
+   "category": "unidentifiable",
+   "note": "blurred crop labelled Container Ship",
+   "eff_pred": "Sailboat",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 36,
+   "member": 11,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.d784527251faf3470dd26224cfe16646.jpg",
+   "label": "Container Ship",
+   "category": "unidentifiable",
+   "note": "blurred crop labelled Container Ship",
+   "eff_pred": "Recreational",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 36,
+   "member": 12,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.e0f702fc81e12b173ca677d950f279d7.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 36,
+   "member": 13,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.ec7e5607b526e534c686cb18ccd82c38.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 36,
+   "member": 14,
+   "file": "VIKING-ADVENTURE-3_jpg.rf.fb662daa6dbebe88f7528c22c8fdf887.jpg",
+   "label": "Container Ship",
+   "category": "mislabel",
+   "note": "geared bulk/general cargo ship labelled Container Ship",
+   "eff_pred": "Tug",
+   "yolo_pred": "Bulkers"
+  },
+  {
+   "group": 37,
+   "member": 0,
+   "file": "VIKING-VENUS-30_jpg.rf.4656ac9bf296b75bcddbb175aab2568b.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 37,
+   "member": 1,
+   "file": "VIKING-VENUS-30_jpg.rf.7eec9a979fd44f45ce6af9d2d98b5539.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 38,
+   "member": 0,
+   "file": "Viking-Sea_jpg.rf.063c0c28e0e00c4ebbcfc05148dc99c0.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 38,
+   "member": 1,
+   "file": "Viking-Sea_jpg.rf.0fc85634592bcdcfc70fb99d3d30722a.jpg",
+   "label": "Tug",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Tug",
+   "yolo_pred": "Tug"
+  },
+  {
+   "group": 38,
+   "member": 2,
+   "file": "Viking-Sea_jpg.rf.c55379bd552cf490ff72e5c894a6a2ef.jpg",
+   "label": "Car Carrier",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Car Carrier",
+   "yolo_pred": "Car Carrier"
+  },
+  {
+   "group": 39,
+   "member": 0,
+   "file": "Viking-Venus-6_jpg.rf.06c695421972518deb48a83c1ed92604.jpg",
+   "label": "Sailboat",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Sailboat",
+   "yolo_pred": "Sailboat"
+  },
+  {
+   "group": 39,
+   "member": 1,
+   "file": "Viking-Venus-6_jpg.rf.42fde2df5bd350eaa306f4192dc2c664.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 39,
+   "member": 2,
+   "file": "Viking-Venus-6_jpg.rf.5053e77ce39be44a03ec835b376f2987.jpg",
+   "label": "Sailboat",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Sailboat",
+   "yolo_pred": "Sailboat"
+  },
+  {
+   "group": 39,
+   "member": 3,
+   "file": "Viking-Venus-6_jpg.rf.6c9bf79d8a21b1fb29bb39a4bca25bbe.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  },
+  {
+   "group": 39,
+   "member": 4,
+   "file": "Viking-Venus-6_jpg.rf.8af29715a608e41a551f613198b21119.jpg",
+   "label": "Sailboat",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Sailboat",
+   "yolo_pred": "Sailboat"
+  },
+  {
+   "group": 39,
+   "member": 5,
+   "file": "Viking-Venus-6_jpg.rf.e10854a4ec9c0203882cfff44e8e67c9.jpg",
+   "label": "Cruise",
+   "category": "correct",
+   "note": "crop of a different vessel from the same source photo; label matches the vessel shown",
+   "eff_pred": "Cruise",
+   "yolo_pred": "Cruise"
+  }
+ ]
+}
