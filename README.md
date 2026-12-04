@@ -118,6 +118,9 @@ figures/       figures of the paper
 | Grouped 5-fold CV + YOLO26s | `grouped_cv.ipynb` | `ship-grouped-cv` |
 | Mixed-label groups | `multi_vessel_count.ipynb` | `ship-multi-vessel-count` |
 | Manual label audit of the test set (226 images) | `src/label_audit/` | — (local; result in `results/phase1/label_audit_test.json`) |
+| Full label audit of all 8,476 images | `src/label_audit_full/` | — (local; `results/phase1/label_clean_manifest.json`, `label_clean_drop_list.json`) |
+| Retraining on cleaned labels (3 seeds) | `clean_label_retrain.ipynb` | `gemi-clean-label-retrain` |
+| Noisy-label baseline, seeds 1–2 | `noisy_label_baseline.ipynb` | `gemi-noisy-label-baseline` |
 | Zero-shot transfer | — | `gemi-faz2-cross-dataset` |
 | Cascade | `hybrid_cascade.ipynb` | `gemi-hybrid-cascade` |
 | SeaShips: diagnosis, fine-tuning, baselines | `seaships_*.ipynb` | `gemi-seaships-*` |
@@ -164,5 +167,7 @@ engagement decisions.
 }
 ```
 
-Dataset: V. Shanawad, *Ships Image Dataset*, Kaggle, 2022. Code: MIT licence. Example photos: see
+Dataset: V. Shanawad, *Ships Image Dataset*, Kaggle, 2022 (CC BY 4.0), a re-upload of version 13 of the
+["Ships" project on Roboflow Universe](https://universe.roboflow.com/usna-dcxiv/ships-4od7b) (USNA, CC BY 4.0;
+images from shipspotting.com). The split lists and label-audit files here are our modifications of that release. Code: MIT licence. Example photos: see
 [`docs/examples/CREDITS.md`](docs/examples/CREDITS.md).

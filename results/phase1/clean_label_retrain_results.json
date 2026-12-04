@@ -1,0 +1,139 @@
+{
+ "_meta": {
+  "date": "2026-12-02",
+  "kernels": [
+   "khanlion/gemi-clean-label-retrain",
+   "khanlion/gemi-noisy-label-baseline"
+  ],
+  "note": "Per-run accuracies copied from the Kaggle outputs clean_label_results.json and noisy_label_results.json (full files with per-image predictions stay in work/kaggle_outputs on the Mac). noisy seed 0/42 = the original gemi-faz1-grup-split-egitim checkpoints re-scored in the clean kernel. test_all = 796 group-split test images with original labels; test_clean = the 756 left after removing the 40 mislabelled/unidentifiable test images.",
+  "train_sizes": {
+   "noisy": {
+    "train": 6831,
+    "val": 849
+   },
+   "clean": {
+    "train": 6537,
+    "val": 804
+   }
+  }
+ },
+ "runs": {
+  "YOLOv11s": {
+   "noisy": {
+    "test_all": {
+     "0": 0.9686,
+     "1": 0.9761,
+     "2": 0.9661
+    },
+    "test_clean": {
+     "0": 0.9907,
+     "1": 0.9894,
+     "2": 0.9854
+    },
+    "test_clean_macro_f1": {
+     "1": 0.9769,
+     "2": 0.9688
+    }
+   },
+   "clean": {
+    "test_all": {
+     "0": 0.9497,
+     "1": 0.9698,
+     "2": 0.9573
+    },
+    "test_clean": {
+     "0": 0.9788,
+     "1": 0.9934,
+     "2": 0.9841
+    },
+    "test_clean_macro_f1": {
+     "0": 0.9676,
+     "1": 0.9809,
+     "2": 0.9817
+    },
+    "best_epoch": {
+     "0": 12,
+     "1": 37,
+     "2": 23
+    }
+   }
+  },
+  "EfficientNet-B4": {
+   "noisy": {
+    "test_all": {
+     "42": 0.9648,
+     "1": 0.9636,
+     "2": 0.9661
+    },
+    "test_clean": {
+     "42": 0.9947,
+     "1": 0.9934,
+     "2": 0.9974
+    },
+    "test_clean_macro_f1": {
+     "1": 0.9804,
+     "2": 0.983
+    }
+   },
+   "clean": {
+    "test_all": {
+     "42": 0.9611,
+     "1": 0.9648,
+     "2": 0.9661
+    },
+    "test_clean": {
+     "42": 0.9947,
+     "1": 0.9974,
+     "2": 0.996
+    },
+    "test_clean_macro_f1": {
+     "42": 0.9812,
+     "1": 0.983,
+     "2": 0.9819
+    }
+   }
+  }
+ },
+ "summary": {
+  "YOLOv11s noisy-trained test_all": {
+   "mean": 0.9703,
+   "std": 0.0052,
+   "n_seeds": 3
+  },
+  "YOLOv11s noisy-trained test_clean": {
+   "mean": 0.9885,
+   "std": 0.0028,
+   "n_seeds": 3
+  },
+  "YOLOv11s clean-trained test_all": {
+   "mean": 0.9589,
+   "std": 0.0101,
+   "n_seeds": 3
+  },
+  "YOLOv11s clean-trained test_clean": {
+   "mean": 0.9854,
+   "std": 0.0074,
+   "n_seeds": 3
+  },
+  "EfficientNet-B4 noisy-trained test_all": {
+   "mean": 0.9648,
+   "std": 0.0013,
+   "n_seeds": 3
+  },
+  "EfficientNet-B4 noisy-trained test_clean": {
+   "mean": 0.9952,
+   "std": 0.002,
+   "n_seeds": 3
+  },
+  "EfficientNet-B4 clean-trained test_all": {
+   "mean": 0.964,
+   "std": 0.0026,
+   "n_seeds": 3
+  },
+  "EfficientNet-B4 clean-trained test_clean": {
+   "mean": 0.996,
+   "std": 0.0014,
+   "n_seeds": 3
+  }
+ }
+}
