@@ -1,7 +1,7 @@
 {
-  "_meta": {"notebook": "khanlion/v2-group-split-seeds-1-2", "version": 3, "kernel_session": 356405072, "date": "2026-10-08/09", "status": "COMPLETE",
+  "_meta": {"notebook": "khanlion/ship-group-split-seeds-1-2", "version": 3, "kernel_session": 356405072, "date": "2026-10-08/09", "status": "COMPLETE",
             "split": "group-aware split rebuilt in-notebook and asserted identical (2908 groups, 6831/849/796)",
-            "seeds": "YOLO seeds 1, 2 and EfficientNet seeds 1, 2; seed 0 (YOLO) / 42 (EfficientNet) = gemi-faz1-grup-split-egitim (results/phase1/group_split_*_results.json)",
+            "seeds": "YOLO seeds 1, 2 and EfficientNet seeds 1, 2; seed 0 (YOLO) / 42 (EfficientNet) = ship-group-split-training (results/phase1/group_split_*_results.json)",
             "note": "Copied from the Kaggle output file group_split_seed_results.json on 2026-10-09. EfficientNet confusion matrices: rows = true, cols = predicted, alphabetical class order."},
   "YOLOv11s_seed1": {"mAP@0.5": 0.951, "mAP@0.5:0.95": 0.948, "precision": 0.9714, "recall": 0.8949, "image_level_acc": 0.9497, "image_level_macro_f1": 0.8846, "no_det_rate": 0.0063,
     "recall_per_class": {"Aircraft Carrier": 0.9545, "Bulkers": 0.8771, "Car Carrier": 0.9749, "Container Ship": 0.8873, "Cruise": 1, "DDG": 0.9691, "Recreational": 0.4157, "Sailboat": 1, "Submarine": 0.9823, "Tug": 0.8878},

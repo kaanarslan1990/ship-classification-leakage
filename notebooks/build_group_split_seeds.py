@@ -1,8 +1,8 @@
-"""Build notebooks/group_split_seeds.ipynb (Kaggle: v2-group-split-seeds-1-2, version 3).
+"""Build notebooks/group_split_seeds.ipynb (Kaggle: ship-group-split-seeds-1-2, version 3).
 
 Re-trains the group-split models with seeds 1 and 2 (seed 0/42 = the runs in
-gemi-faz1-grup-split-egitim) so that seed variance can be reported. The group
-split is rebuilt with exactly the code of gemi-faz1-grup-split-egitim and checked
+ship-group-split-training) so that seed variance can be reported. The group
+split is rebuilt with exactly the code of ship-group-split-training and checked
 against its sizes. Results are written after every run, so a session that hits
 the Kaggle time limit keeps what finished. Run order: YOLOv11s and
 EfficientNet-B4 first, then YOLOv8s and YOLOv5su while the time budget allows.
@@ -25,7 +25,7 @@ def code(s):
 
 md("# Phase 1 seed repeat on the group-aware split\n"
    "Seeds 1 and 2 for YOLOv11s and EfficientNet-B4 (then YOLOv8s, YOLOv5su if time allows). "
-   "Seed 0 (YOLO) / 42 (EfficientNet) = the runs in `gemi-faz1-grup-split-egitim`. Identical recipes.")
+   "Seed 0 (YOLO) / 42 (EfficientNet) = the runs in `ship-group-split-training`. Identical recipes.")
 
 code("%pip install -q ultralytics timm")
 
@@ -41,7 +41,7 @@ DATA_ROOT = Path(sorted(_g.glob("/kaggle/input/**/ships-dataset", recursive=True
 WORK_DIR = Path("/kaggle/working")
 CLASS_NAMES = ["Aircraft Carrier","Bulkers","Car Carrier","Container Ship","Cruise","DDG","Recreational","Sailboat","Submarine","Tug"]; NUM_CLASSES = 10
 
-# ---- group-aware split: identical to gemi-faz1-grup-split-egitim ----
+# ---- group-aware split: identical to ship-group-split-training ----
 def _find_label(img_p):
     lbl = img_p.with_suffix(".txt")
     if lbl.exists(): return lbl
@@ -89,7 +89,7 @@ for c, gs in buckets.items():
         splits[tgt].extend(pairs[i] for i in g); acc += len(g)
 for k in splits: random.shuffle(splits[k])
 sizes = {k: len(v) for k, v in splits.items()}; print("groups:", len(glist), sizes)
-assert len(glist) == 2908 and sizes == {"train": 6831, "val": 849, "test": 796}, "group split differs from gemi-faz1-grup-split-egitim"
+assert len(glist) == 2908 and sizes == {"train": 6831, "val": 849, "test": 796}, "group split differs from ship-group-split-training"
 YOLO_DIR = WORK_DIR / "yolo_data"
 for split_name, prs in splits.items():
     (YOLO_DIR/split_name/"images").mkdir(parents=True, exist_ok=True); (YOLO_DIR/split_name/"labels").mkdir(parents=True, exist_ok=True)
@@ -189,7 +189,7 @@ def run_effnet(seed):
         "confusion_matrix": confusion_matrix(G, P).tolist(), "train_minutes": round((time.time()-t0)/60, 1)}
     save(); print(key, {k: v for k, v in RESULTS[key].items() if k not in ("recall_per_class", "confusion_matrix")}, f"elapsed {hours():.2f} h")''')
 
-code(r'''# expected minutes per run from gemi-faz1-grup-split-egitim, x1.3 safety margin
+code(r'''# expected minutes per run from ship-group-split-training, x1.3 safety margin
 PLAN = [("yolo", "YOLOv11s", "yolo11s.pt", 1, 75), ("eff", None, None, 1, 98),
         ("yolo", "YOLOv11s", "yolo11s.pt", 2, 75), ("eff", None, None, 2, 98),
         ("yolo", "YOLOv8s", "yolov8s.pt", 1, 52), ("yolo", "YOLOv8s", "yolov8s.pt", 2, 52),
@@ -201,7 +201,7 @@ for kind, label, weights, seed, minutes in PLAN:
     else: run_effnet(seed)
 print(f"finished at {hours():.2f} h; runs:", sorted(RESULTS))''')
 
-code(r'''# summary: mean and spread over seeds, including the seed-0/42 runs of gemi-faz1-grup-split-egitim
+code(r'''# summary: mean and spread over seeds, including the seed-0/42 runs of ship-group-split-training
 SEED0 = {"YOLOv11s": {"mAP@0.5": 0.965, "image_level_acc": 0.9686}, "YOLOv8s": {"mAP@0.5": 0.9682, "image_level_acc": 0.9611},
          "YOLOv5su": {"mAP@0.5": 0.9414, "image_level_acc": 0.9611}, "EfficientNet-B4": {"accuracy": 0.9648, "f1_macro": 0.9177}}
 summary = {}

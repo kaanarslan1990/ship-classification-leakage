@@ -1,5 +1,5 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-ablasyon-v2", "version": 3, "gpu": "T4 x2", "date": "2026-09-02", "runtime_s": 24956,
+  "_meta": {"notebook": "khanlion/ship-ablation-study", "version": 3, "gpu": "T4 x2", "date": "2026-09-02", "runtime_s": 24956,
             "note": "Kaggle Output sekmesindeki ablation_results.json'dan elle aktarildi; YOLO icin val() mAP50 ve mAP50-95 ayni degeri dondurdu, makalede yalnizca mAP@0.5 kullanildi."},
   "yolo": {
     "baseline_25ep":   {"test_map50": 0.9877, "precision": 0.9927, "recall": 0.9901, "epochs": 25, "minutes": 42.3},

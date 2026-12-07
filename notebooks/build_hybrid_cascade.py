@@ -1,8 +1,8 @@
-"""Build notebooks/hybrid_cascade.ipynb (Kaggle: gemi-hybrid-cascade).
+"""Build notebooks/hybrid_cascade.ipynb (Kaggle: ship-hybrid-cascade).
 
 Two training-free hybrid experiments with the seed-0 group-split checkpoints of
-gemi-faz1-grup-split-egitim (yolo_runs/yolov11s_group/weights/best.pt,
-best_efficientnet_b4_group.pth). Seeds 1/2 (v2-group-split-seeds-1-2) and the
+ship-group-split-training (yolo_runs/yolov11s_group/weights/best.pt,
+best_efficientnet_b4_group.pth). Seeds 1/2 (ship-group-split-seeds-1-2) and the
 vessel-disjoint runs deleted their weights, so only seed 0 can be evaluated.
 
 E0  complementarity / fusion on the group-aware split (val 849, test 796):
@@ -10,9 +10,9 @@ E0  complementarity / fusion on the group-aware split (val 849, test 796):
     (tau on val), per-class recall and macro-F1.
 E2a SeaShips cascade: class-agnostic YOLOv11s boxes (plain and SAHI 320/512,
     overlap 0.2) matched to GT at IoU >= 0.5, predicted crop (+8% margin) ->
-    EfficientNet-B4. Same 2,500-label sample and class mapping as gemi-faz2-cross-dataset.
+    EfficientNet-B4. Same 2,500-label sample and class mapping as ship-cross-dataset-zero-shot.
 
-Inputs: Ships Image Dataset, Seaships7k, notebook output gemi-faz1-grup-split-egitim.
+Inputs: Ships Image Dataset, Seaships7k, notebook output ship-group-split-training.
 
     python notebooks/build_hybrid_cascade.py
 """
@@ -31,7 +31,7 @@ def code(s):
 
 
 md("# Training-free hybrid / cascade experiments (E0 fusion, E2a SeaShips cascade)\n"
-   "Seed-0 group-split checkpoints from `gemi-faz1-grup-split-egitim`; no training. "
+   "Seed-0 group-split checkpoints from `ship-group-split-training`; no training. "
    "Results are written to `hybrid_cascade_results.json` after every block.")
 
 code("%pip install -q ultralytics timm sahi")
@@ -50,7 +50,7 @@ W = Path("/kaggle/working")
 def find(pat): return sorted(glob.glob("/kaggle/input/**/" + pat, recursive=True))
 CLASS_NAMES = ["Aircraft Carrier","Bulkers","Car Carrier","Container Ship","Cruise","DDG","Recreational","Sailboat","Submarine","Tug"]; NC = 10
 RES_PATH = W / "hybrid_cascade_results.json"
-RESULTS = {"_meta": {"checkpoints": "gemi-faz1-grup-split-egitim seed 0 (YOLO) / 42 (EfficientNet); seeds 1-2 and vessel-split weights were not kept",
+RESULTS = {"_meta": {"checkpoints": "ship-group-split-training seed 0 (YOLO) / 42 (EfficientNet); seeds 1-2 and vessel-split weights were not kept",
                      "image_level_acc": "YOLO: class of the highest-confidence box at conf 0.25, no box = wrong; EfficientNet: argmax softmax, 380 px resize"}}
 def save(): json.dump(RESULTS, open(RES_PATH, "w"), indent=2)
 def wilson(k, n, z=1.96):
@@ -89,7 +89,7 @@ def yolo_boxes(paths, conf, bs=32, imgsz=640):
     return res
 print(f"setup {time.time()-T_START:.0f} s")''')
 
-md("## Group-aware split (identical to gemi-faz1-grup-split-egitim)")
+md("## Group-aware split (identical to ship-group-split-training)")
 
 code(r'''DATA_ROOT = Path(sorted(glob.glob("/kaggle/input/**/ships-dataset", recursive=True))[0]); print("DATA_ROOT:", DATA_ROOT)
 def _find_label(img_p):
@@ -137,7 +137,7 @@ for c, gs in buckets.items():
         splits[tgt].extend(pairs[i] for i in g); acc += len(g)
 for k in splits: random.shuffle(splits[k])
 sizes = {k: len(v) for k, v in splits.items()}; print("groups:", len(glist), sizes)
-assert len(glist) == 2908 and sizes == {"train": 6831, "val": 849, "test": 796}, "group split differs from gemi-faz1-grup-split-egitim"
+assert len(glist) == 2908 and sizes == {"train": 6831, "val": 849, "test": 796}, "group split differs from ship-group-split-training"
 # cross-check against the saved per-image lists, when present
 sl = find("split_lists_group_seed42.json")
 try:
@@ -214,7 +214,7 @@ print(json.dumps({k: (v if k in ("fusion", "gating") else {kk: vv for kk, vv in 
 md("## E2a — SeaShips cascade: YOLOv11s boxes (class ignored) → EfficientNet-B4 on the predicted crop")
 
 code(r'''def norm(s): return str(s).lower().replace('-',' ').replace('_',' ').strip()
-random.seed(0)   # same sample as gemi-faz2-cross-dataset (no other random calls precede it there)
+random.seed(0)   # same sample as ship-cross-dataset-zero-shot (no other random calls precede it there)
 dy = [y for y in find('data.yaml') if 'seaships' in y.lower()][0]; names = yaml.safe_load(open(dy))['names']
 if isinstance(names, dict): names = [names[k] for k in sorted(names)]
 smap = {'bulk cargo carrier':'Bulk','ore carrier':'Bulk','general cargo ship':'Bulk','container ship':'Container','passenger ship':'Passenger','fishing boat':'Fishing'}

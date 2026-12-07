@@ -1,5 +1,5 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-faz1-grup-split-egitim", "kernel_session": 351928841, "date": "2026-09-22",
+  "_meta": {"notebook": "khanlion/ship-group-split-training", "kernel_session": 351928841, "date": "2026-09-22",
             "split": "group-aware split (results/phase1/group_split_info.json), 796 test images",
             "recipe": "identical to the original YOLOv11s run: 100 epochs planned, patience 15, SGD lr0 0.01 lrf 0.01, wd 5e-4, batch 16, 640 px, seed 0 deterministic",
             "image_level_acc": "label of the highest-confidence box at conf 0.25",

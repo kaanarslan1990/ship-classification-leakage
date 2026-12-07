@@ -1,8 +1,8 @@
 {
  "_meta": {
   "split": "original random split (seed 42), 856 test images",
-  "efficientnet_b4": "khanlion/gemi-efficientnet-egitim (session 345825985): effnet_results.json + effnet_history.json; confusion counts read from figurler/effnet_karisiklik_matrisi.png (rows = true, cols = predicted). History rounded to 4 decimals.",
-  "yolov11s": "khanlion/gemi-yolov11-egitimdaf3807481 (session 345825768): yolo_results.json; test confusion counts read from runs/detect/val/confusion_matrix.png (rows = predicted, cols = true, last row/col = background)",
+  "efficientnet_b4": "khanlion/ship-efficientnet-b4-training (session 345825985): effnet_results.json + effnet_history.json; confusion counts read from figurler/effnet_karisiklik_matrisi.png (rows = true, cols = predicted). History rounded to 4 decimals.",
+  "yolov11s": "khanlion/ship-yolov11s-training (session 345825768): yolo_results.json; test confusion counts read from runs/detect/val/confusion_matrix.png (rows = predicted, cols = true, last row/col = background)",
   "note": "Copied on 2026-10-08. The confusion matrix previously in figures/efficientnet_b4_confusion_matrix.png (Bulkers->Container Ship 0.05, Recreational->Sailboat 0.04) does not match these counts and was replaced."
  },
  "classes": [
@@ -544,7 +544,7 @@
   ]
  ],
  "yolov11s_test_per_class_ultralytics": {
-  "_source": "khanlion/gemi-yolov11-egitimdaf3807481 rendered notebook log, test val (verbose); columns P, R, mAP50, mAP50-95; copied 2026-10-22",
+  "_source": "khanlion/ship-yolov11s-training rendered notebook log, test val (verbose); columns P, R, mAP50, mAP50-95; copied 2026-10-22",
   "Aircraft Carrier": [
    1.0,
    1.0,

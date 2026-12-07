@@ -1,7 +1,7 @@
 # Demo models
 
 ONNX exports of the YOLOv11s and EfficientNet-B4 models trained on the group-aware (duplicate-free) split
-(first seed, Kaggle notebook `gemi-faz1-grup-split-egitim`). Weights are stored as float16 and cast to float32
+(first seed, Kaggle notebook `ship-group-split-training`). Weights are stored as float16 and cast to float32
 at load time; inputs and outputs are float32. Produced and checked against PyTorch on the 796 group-split
 test images by `notebooks/onnx_export.ipynb` (Kaggle: `ship-onnx-export`; numbers in `results/phase1/onnx_check.json`):
 EfficientNet-B4 gives the same class as PyTorch on all 796 images (96.48 % accuracy for both); YOLOv11s reaches

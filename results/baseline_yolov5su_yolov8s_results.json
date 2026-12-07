@@ -1,5 +1,5 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-yolov5-yolov8-baseline", "kernel_session": 350395699, "date": "2026-09-16",
+  "_meta": {"notebook": "khanlion/ship-yolov5-yolov8-baselines", "kernel_session": 350395699, "date": "2026-09-16",
             "split": "original random split (seed 42), 856 test images, same recipe as the YOLOv11s run",
             "note": "Copied from the Kaggle output file baseline_results.json on 2026-10-08."},
   "YOLOv5su": {"weights_init": "yolov5su.pt", "mAP@0.5": 0.9938, "mAP@0.5:0.95": 0.9925, "precision": 0.9957, "recall": 0.9924, "f1": 0.994,

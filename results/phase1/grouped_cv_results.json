@@ -3,7 +3,7 @@
     "notebook": "ship-grouped-cv (Kaggle, khanlion), Versions 1 (folds 0-2) and 2 (folds 3-4, YOLO26s)",
     "date": "2026-11-10",
     "status": "complete: full per-run records incl. EfficientNet-B4 confusion matrices (rows = true class, class order as in recall_per_class), read from Kaggle output of ship-grouped-cv Version 1 (folds 0-2) and Version 2 (folds 3-4, YOLO26s)",
-    "protocol": "test = fold k; val = every second group of fold (k+1) mod 5; train = rest; seed 42; recipes identical to gemi-faz1-grup-split-egitim"
+    "protocol": "test = fold k; val = every second group of fold (k+1) mod 5; train = rest; seed 42; recipes identical to ship-group-split-training"
   },
   "_mixed_label_groups": {
     "n_groups": 2908,

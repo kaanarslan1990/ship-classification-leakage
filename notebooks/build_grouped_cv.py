@@ -3,7 +3,7 @@
 Closes the main open reviewer point: the claim that the split moves accuracy more than the
 architecture rests on one group-aware and one vessel-disjoint split. This notebook
 
-  1. rebuilds the duplicate groups exactly as gemi-faz1-grup-split-egitim does and reports how many
+  1. rebuilds the duplicate groups exactly as ship-group-split-training does and reports how many
      groups contain images with different class labels (label noise among copies of one photograph);
   2. builds a class-stratified grouped 5-fold partition (no duplicate group in two folds) and trains
      EfficientNet-B4 (seed 42) and YOLOv11s (seed 0) on every fold with the unchanged recipes
@@ -45,7 +45,7 @@ def must_replace(src, old, new):
 md("# Grouped 5-fold cross-validation on the Ships Image Dataset\n"
    "EfficientNet-B4 and YOLOv11s on five duplicate-free folds, a count of mixed-label duplicate groups, "
    "and (optionally) YOLO26s on the original group-aware split. Recipes identical to "
-   "`gemi-faz1-grup-split-egitim` / `v2-group-split-seeds-1-2`.")
+   "`ship-group-split-training` / `ship-group-split-seeds-1-2`.")
 
 code("%pip install -q ultralytics timm")
 
@@ -64,7 +64,7 @@ for g in glist:
 print(f"groups: {len(glist)}; groups with more than one class label: {len(mixed)} "
       f"({sum(m['size'] for m in mixed)} images)")
 for m in mixed[:20]: print("  ", m)
-assert len(glist) == 2908, "group construction differs from gemi-faz1-grup-split-egitim"
+assert len(glist) == 2908, "group construction differs from ship-group-split-training"
 
 # ---- class-stratified grouped folds: each class's groups are dealt to the currently smallest fold ----
 random.seed(42)
@@ -123,7 +123,7 @@ def fold_splits(k):
     return s
 
 def original_group_split():
-    """The 80/10/10 group-aware split of gemi-faz1-grup-split-egitim (for YOLO26s)."""
+    """The 80/10/10 group-aware split of ship-group-split-training (for YOLO26s)."""
     random.seed(42); b = collections.defaultdict(list)
     for g in glist: b[gclass(g)].append(g)
     s = {"train": [], "val": [], "test": []}

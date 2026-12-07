@@ -2,10 +2,10 @@
  "_meta": {
   "date": "2026-12-02",
   "kernels": [
-   "khanlion/gemi-clean-label-retrain",
-   "khanlion/gemi-noisy-label-baseline"
+   "khanlion/ship-clean-label-retrain",
+   "khanlion/ship-noisy-label-baseline"
   ],
-  "note": "Per-run accuracies copied from the Kaggle outputs clean_label_results.json and noisy_label_results.json (full files with per-image predictions stay in work/kaggle_outputs on the Mac). noisy seed 0/42 = the original gemi-faz1-grup-split-egitim checkpoints re-scored in the clean kernel. test_all = 796 group-split test images with original labels; test_clean = the 756 left after removing the 40 mislabelled/unidentifiable test images.",
+  "note": "Per-run accuracies copied from the Kaggle outputs clean_label_results.json and noisy_label_results.json (full files with per-image predictions stay in work/kaggle_outputs on the Mac). noisy seed 0/42 = the original ship-group-split-training checkpoints re-scored in the clean kernel. test_all = 796 group-split test images with original labels; test_clean = the 756 left after removing the 40 mislabelled/unidentifiable test images.",
   "train_sizes": {
    "noisy": {
     "train": 6831,

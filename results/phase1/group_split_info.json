@@ -1,5 +1,5 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-faz1-grup-split-egitim", "kernel_session": 351928841, "date": "2026-09-22",
+  "_meta": {"notebook": "khanlion/ship-group-split-training", "kernel_session": 351928841, "date": "2026-09-22",
             "note": "Summary of split_lists_group_seed42.json (the full per-image lists, 583 KB, stay in the Kaggle output)."},
   "protocol": "group-aware stratified 80/10/10, seed 42; group = union(file stem before .rf.<hash>, identical dHash); all members of a group go to the same partition; group class = majority class",
   "n_groups": 2908,

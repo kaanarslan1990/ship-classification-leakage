@@ -1,5 +1,5 @@
-"""Build notebooks/seaships_baseline.ipynb (Kaggle: gemi-seaships-baseline) and
-notebooks/seaships_e2c.ipynb (Kaggle: gemi-seaships-e2c).
+"""Build notebooks/seaships_baseline.ipynb (Kaggle: ship-seaships-baseline) and
+notebooks/seaships_e2c.ipynb (Kaggle: ship-seaships-cascade-vs-detector).
 
 Both use the E2b SeaShips split (test = the 2,500-label E2a sample, duplicate
 groups disjoint; train 4,030 / val 447), re-derived with the same code and checked
@@ -65,7 +65,7 @@ def wilson(k, n, z=1.96):
 SS6 = ['ore carrier', 'bulk cargo carrier', 'general cargo ship', 'container ship', 'fishing boat', 'passenger ship']'''
 
 SPLIT = r'''def norm(s): return str(s).lower().replace('-',' ').replace('_',' ').strip()
-random.seed(0)   # same sample as gemi-faz2-cross-dataset, E2a and E2b
+random.seed(0)   # same sample as ship-cross-dataset-zero-shot, E2a and E2b
 dy = [y for y in find('data.yaml') if 'seaships' in y.lower()][0]; names = yaml.safe_load(open(dy))['names']
 if isinstance(names, dict): names = [names[k] for k in sorted(names)]
 YI2C = {i: SS6.index(norm(n)) for i, n in enumerate(names)}
@@ -233,12 +233,12 @@ print(json.dumps({k: v for k, v in RESULTS.items() if k != "split"}, indent=1)[:
 # ---------------------------------------------------------------- baseline B
 BASE = [
     md("# Baseline B — YOLOv11s fine-tuned directly on the six SeaShips types\n"
-       "Same split as E2b. Starts: COCO `yolo11s.pt` and the seed-0 group-split checkpoint (`gemi-faz1-grup-split-egitim`). "
+       "Same split as E2b. Starts: COCO `yolo11s.pt` and the seed-0 group-split checkpoint (`ship-group-split-training`). "
        "Results: `seaships_baseline_results.json`, per-object predictions: `per_object_baseline.json`."),
     code("%pip install -q ultralytics"),
     code(SETUP.replace("__RES__", "seaships_baseline_results.json").replace("__PER__", "per_object_baseline.json") + r'''
 YOLO_GROUP = [p for p in find("best.pt") if "yolov11s_group" in p][0]
-RESULTS["_meta"]["checkpoints"] = {"coco": "yolo11s.pt (ultralytics)", "group": "gemi-faz1-grup-split-egitim yolov11s_group seed-0 best.pt"}
+RESULTS["_meta"]["checkpoints"] = {"coco": "yolo11s.pt (ultralytics)", "group": "ship-group-split-training yolov11s_group seed-0 best.pt"}
 print("YOLO group", YOLO_GROUP)'''),
     md("## Split (identical to E2b) and label-efficiency subsets"),
     code(SPLIT),
@@ -323,7 +323,7 @@ B["latency_ms"] = {"setup": "FP32, batch 1, conf 0.25, 300 timed images after 20
 # ---------------------------------------------------------------- E2c
 E2C = [
     md("# E2c — E2b ship-only YOLOv11s → EfficientNet-B4 fine-tuned on SeaShips crops (six types)\n"
-       "EfficientNet starts from the Ships group-split checkpoint (seed 42, `gemi-faz1-grup-split-egitim`); detector = E2b `gemi-seaships-finetune`. "
+       "EfficientNet starts from the Ships group-split checkpoint (seed 42, `ship-group-split-training`); detector = E2b `ship-seaships-finetune`. "
        "Results: `seaships_e2c_results.json`, per-object predictions: `per_object_e2c.json`."),
     code("%pip install -q ultralytics timm"),
     code(SETUP.replace("__RES__", "seaships_e2c_results.json").replace("__PER__", "per_object_e2c.json") + r'''
@@ -338,8 +338,8 @@ class EfficientNetB4Ship(nn.Module):
     def forward(self, x): return self.head(self.pool(self.backbone.forward_features(x)))
 EFF_PTH = find("best_efficientnet_b4_group.pth")[0]
 DET_PT = (find("yolov11s_seaships_ship1_best.pt") or [p for p in find("best.pt") if "/e2b/" in p])[0]
-RESULTS["_meta"]["checkpoints"] = {"effnet_start": "gemi-faz1-grup-split-egitim best_efficientnet_b4_group.pth (seed 42, 10 Ships classes)",
-                                   "detector": "gemi-seaships-finetune (E2b) ship-only YOLOv11s best.pt"}
+RESULTS["_meta"]["checkpoints"] = {"effnet_start": "ship-group-split-training best_efficientnet_b4_group.pth (seed 42, 10 Ships classes)",
+                                   "detector": "ship-seaships-finetune (E2b) ship-only YOLOv11s best.pt"}
 print("EFF", EFF_PTH, "\nDET", DET_PT)'''),
     md("## Split (identical to E2b) and label-efficiency subsets"),
     code(SPLIT),

@@ -1,5 +1,5 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-faz2-cross-dataset", "kernel_session": 352152288, "date": "2026-09-23",
+  "_meta": {"notebook": "khanlion/ship-cross-dataset-zero-shot", "kernel_session": 352152288, "date": "2026-09-23",
             "models": "group-split checkpoints (best_efficientnet_b4_group.pth, yolov11s_group best.pt), zero-shot, no fine-tuning",
             "metrics": "acc / macro_f1 over images whose external class has a counterpart (shared_classes); oot_rate = share of those images predicted as a Ships-Image class with no counterpart; none_rate = YOLO produced no (matching) box",
             "mappings": {

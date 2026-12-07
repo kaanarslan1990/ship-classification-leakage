@@ -1,7 +1,7 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-faz1-grup-split-egitim", "kernel_session": 351928841, "date": "2026-09-22",
+  "_meta": {"notebook": "khanlion/ship-group-split-training", "kernel_session": 351928841, "date": "2026-09-22",
             "split": "group-aware split (results/phase1/group_split_info.json), 796 test images",
-            "recipe": "identical to gemi-efficientnet-egitim: 50 ep, AdamW 1e-4, wd 1e-4, cosine, label smoothing 0.1, bs 32, 380 px, 75% backbone frozen, seed 42",
+            "recipe": "identical to ship-efficientnet-b4-training: 50 ep, AdamW 1e-4, wd 1e-4, cosine, label smoothing 0.1, bs 32, 380 px, 75% backbone frozen, seed 42",
             "confusion_matrix": "rows = true, cols = predicted, alphabetical class order",
             "note": "Copied from the Kaggle output file group_split_effnet_results.json on 2026-10-08; history values rounded to 4 decimals."},
   "accuracy": 0.9648, "precision_macro": 0.9185, "recall_macro": 0.92, "f1_macro": 0.9177, "best_val_acc": 0.9906, "train_minutes": 98.1, "seed": 42,

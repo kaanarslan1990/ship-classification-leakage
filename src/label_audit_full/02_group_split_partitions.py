@@ -1,4 +1,4 @@
-"""Rebuild the group-aware split (seed 42) exactly as in gemi-faz1-grup-split-egitim and
+"""Rebuild the group-aware split (seed 42) exactly as in ship-group-split-training and
 write file -> partition. Run with DATA_ROOT = the folder of the Kaggle dataset
 vinayakshanawad/ships-dataset (the one that contains "Ships dataset").
     DATA_ROOT=... python 02_group_split_partitions.py out.json"""

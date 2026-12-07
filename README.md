@@ -107,23 +107,23 @@ figures/       figures of the paper
 
 | Experiment | Notebook here | Kaggle notebook (with logs and outputs) |
 |---|---|---|
-| YOLOv11s, random split | `train_yolov11s.ipynb` | `gemi-yolov11-egitimdaf3807481` |
-| EfficientNet-B4, random split | `train_efficientnet_b4.ipynb` | `gemi-efficientnet-egitim` |
-| Ablation (13 runs) | `ablation_study.ipynb` | `gemi-ablasyon-v2` |
-| YOLOv5su / YOLOv8s baselines | — | `gemi-yolov5-yolov8-baseline` |
-| Near-duplicate audit | — | `gemi-faz1-dogrulama` |
-| Group-aware split, seed 1 | — | `gemi-faz1-grup-split-egitim` |
-| Group-aware split, seeds 2–3 | `group_split_seeds.ipynb` | `v2-group-split-seeds-1-2` |
-| Vessel-disjoint split | `vessel_split.ipynb` | `gemi-vessel-disjoint-split` |
+| YOLOv11s, random split | `train_yolov11s.ipynb` | `ship-yolov11s-training` |
+| EfficientNet-B4, random split | `train_efficientnet_b4.ipynb` | `ship-efficientnet-b4-training` |
+| Ablation (13 runs) | `ablation_study.ipynb` | `ship-ablation-study` |
+| YOLOv5su / YOLOv8s baselines | — | `ship-yolov5-yolov8-baselines` |
+| Near-duplicate audit | — | `ship-phase1-leakage-audit` |
+| Group-aware split, seed 1 | — | `ship-group-split-training` |
+| Group-aware split, seeds 2–3 | `group_split_seeds.ipynb` | `ship-group-split-seeds-1-2` |
+| Vessel-disjoint split | `vessel_split.ipynb` | `ship-vessel-disjoint-split` |
 | Grouped 5-fold CV + YOLO26s | `grouped_cv.ipynb` | `ship-grouped-cv` |
 | Mixed-label groups | `multi_vessel_count.ipynb` | `ship-multi-vessel-count` |
 | Manual label audit of the test set (226 images) | `src/label_audit/` | — (local; result in `results/phase1/label_audit_test.json`) |
 | Full label audit of all 8,476 images | `src/label_audit_full/` | — (local; `results/phase1/label_clean_manifest.json`, `label_clean_drop_list.json`) |
-| Retraining on cleaned labels (3 seeds) | `clean_label_retrain.ipynb` | `gemi-clean-label-retrain` |
-| Noisy-label baseline, seeds 1–2 | `noisy_label_baseline.ipynb` | `gemi-noisy-label-baseline` |
-| Zero-shot transfer | — | `gemi-faz2-cross-dataset` |
-| Cascade | `hybrid_cascade.ipynb` | `gemi-hybrid-cascade` |
-| SeaShips: diagnosis, fine-tuning, baselines | `seaships_*.ipynb` | `gemi-seaships-*` |
+| Retraining on cleaned labels (3 seeds) | `clean_label_retrain.ipynb` | `ship-clean-label-retrain` |
+| Noisy-label baseline, seeds 1–2 | `noisy_label_baseline.ipynb` | `ship-noisy-label-baseline` |
+| Zero-shot transfer | — | `ship-cross-dataset-zero-shot` |
+| Cascade | `hybrid_cascade.ipynb` | `ship-hybrid-cascade` |
+| SeaShips: diagnosis, fine-tuning, baselines | `seaships_*.ipynb` | `ship-seaships-*` |
 | ONNX export for the demo | `onnx_export.ipynb` | `ship-onnx-export` |
 
 ## Reproduce

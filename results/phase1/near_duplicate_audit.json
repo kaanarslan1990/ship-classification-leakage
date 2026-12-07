@@ -1,5 +1,5 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-faz1-dogrulama", "kernel_session": 351922310, "date": "2026-09-22",
+  "_meta": {"notebook": "khanlion/ship-phase1-leakage-audit", "kernel_session": 351922310, "date": "2026-09-22",
             "method": "256-bit dHash (16x16 grey, horizontal gradient sign), min Hamming distance of each test image to the training set, original random split (seed 42)",
             "note": "Copied from the Kaggle output file near_duplicate_audit.json on 2026-10-08."},
   "test_vs_train_hamming<=0": 307,

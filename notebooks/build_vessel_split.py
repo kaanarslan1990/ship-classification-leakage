@@ -1,6 +1,6 @@
-"""Build notebooks/vessel_split.ipynb (Kaggle: gemi-vessel-disjoint-split).
+"""Build notebooks/vessel_split.ipynb (Kaggle: ship-vessel-disjoint-split).
 
-Vessel-disjoint split: the duplicate groups of gemi-faz1-grup-split-egitim are
+Vessel-disjoint split: the duplicate groups of ship-group-split-training are
 additionally merged by vessel name (file stem without its trailing photo number,
 e.g. "uss-carney-ddg64-3" -> "uss-carney-ddg64"), so that no ship appears in more
 than one partition. All four models are re-trained with the unchanged recipes. Results are written after every run, so a session that hits
@@ -40,7 +40,7 @@ DATA_ROOT = Path(sorted(_g.glob("/kaggle/input/**/ships-dataset", recursive=True
 WORK_DIR = Path("/kaggle/working")
 CLASS_NAMES = ["Aircraft Carrier","Bulkers","Car Carrier","Container Ship","Cruise","DDG","Recreational","Sailboat","Submarine","Tug"]; NUM_CLASSES = 10
 
-# ---- group-aware split: identical to gemi-faz1-grup-split-egitim ----
+# ---- group-aware split: identical to ship-group-split-training ----
 def _find_label(img_p):
     lbl = img_p.with_suffix(".txt")
     if lbl.exists(): return lbl
@@ -202,7 +202,7 @@ def run_effnet(seed):
         "confusion_matrix": confusion_matrix(G, P).tolist(), "train_minutes": round((time.time()-t0)/60, 1)}
     save(); print(key, {k: v for k, v in RESULTS[key].items() if k not in ("recall_per_class", "confusion_matrix")}, f"elapsed {hours():.2f} h")''')
 
-code(r'''# expected minutes per run from gemi-faz1-grup-split-egitim, x1.3 safety margin
+code(r'''# expected minutes per run from ship-group-split-training, x1.3 safety margin
 PLAN = [("yolo", "YOLOv11s", "yolo11s.pt", 0, 75), ("eff", None, None, 42, 98),
         ("yolo", "YOLOv8s", "yolov8s.pt", 0, 52), ("yolo", "YOLOv5su", "yolov5su.pt", 0, 58),
         ("yolo", "YOLOv11s", "yolo11s.pt", 1, 75), ("eff", None, None, 1, 98)]

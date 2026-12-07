@@ -1,15 +1,15 @@
 {
   "_meta": {
-    "notebook": "khanlion/gemi-hybrid-cascade (Version 2; Version 1 failed on a Kaggle input-mount error)",
+    "notebook": "khanlion/ship-hybrid-cascade (Version 2; Version 1 failed on a Kaggle input-mount error)",
     "script_version": 362099555,
     "date": "2026-10-25",
     "source": "notebooks/build_hybrid_cascade.py -> notebooks/hybrid_cascade.ipynb; copied from the Kaggle output hybrid_cascade_results.json (per-image E0 predictions stay in e0_predictions.npz there)",
-    "checkpoints": "gemi-faz1-grup-split-egitim seed 0 (YOLO) / 42 (EfficientNet); seeds 1-2 and vessel-split weights were not kept",
+    "checkpoints": "ship-group-split-training seed 0 (YOLO) / 42 (EfficientNet); seeds 1-2 and vessel-split weights were not kept",
     "image_level_acc": "YOLO: class of the highest-confidence box at conf 0.25, no box = wrong; EfficientNet: argmax softmax, 380 px resize",
     "runtime_min": 56.2,
-    "split_check": "group split rebuilt with the gemi-faz1-grup-split-egitim code: 2908 groups, 6831/849/796; val 849/849 and test 796/796 file names identical to split_lists_group_seed42.json",
+    "split_check": "group split rebuilt with the ship-group-split-training code: 2908 groups, 6831/849/796; val 849/849 and test 796/796 file names identical to split_lists_group_seed42.json",
     "reproduction": "test YOLOv11s 0.9686 and EfficientNet-B4 0.9648 = paper Table 4 / results/phase1 exactly",
-    "seaships_sample_note": "same code and seed as gemi-faz2-cross-dataset, but this run found 3230 objects / 2483 shared (paper run 3270 / 2490) and GT-crop EfficientNet 0.3677 (paper 0.3663); the 2,500-file sample is therefore not byte-identical to the paper's; the Kaggle SeaShips copy is 640x640"
+    "seaships_sample_note": "same code and seed as ship-cross-dataset-zero-shot, but this run found 3230 objects / 2483 shared (paper run 3270 / 2490) and GT-crop EfficientNet 0.3677 (paper 0.3663); the 2,500-file sample is therefore not byte-identical to the paper's; the Kaggle SeaShips copy is 640x640"
   },
   "E0_group_split_seed0": {
     "val": {
@@ -635,7 +635,7 @@
     },
     "protocol": "YOLOv11s group-split best.pt, 640 px; class ignored (class-agnostic NMS IoU 0.5); GT matched one-to-one greedily at IoU >= 0.5; matched predicted box cropped with 8% margin -> EfficientNet-B4; end-to-end: missed object = wrong; COCO bins on GT box area in px",
     "box_diagnostic": {
-      "notebook": "khanlion/gemi-seaships-box-diag (notebooks/seaships_box_diag.ipynb), plain YOLOv11s 640 px, conf 0.05, same seed-0 sample",
+      "notebook": "khanlion/ship-seaships-box-diagnostic (notebooks/seaships_box_diag.ipynb), plain YOLOv11s 640 px, conf 0.05, same seed-0 sample",
       "n_label_files_total": 6979,
       "label_files_by_split": {
         "train": 5584,
@@ -694,7 +694,7 @@
     }
   },
   "E2a_box_diagnosis": {
-    "notebook": "khanlion/gemi-seaships-box-diag -> notebooks/seaships_box_diag.ipynb",
+    "notebook": "khanlion/ship-seaships-box-diagnostic -> notebooks/seaships_box_diag.ipynb",
     "protocol": "zero-shot YOLOv11s group-split seed-0 best.pt, 640 px, conf 0.05, class-aware boxes; per shared-class GT object: best IoU and best IoA (intersection / GT area) over all boxes; area fractions of the image; top box = highest-confidence box of the image",
     "finding": "boxes are in the right place but far too large: 99% of GT objects lie >=50% inside a predicted box (90% >=90% inside), yet median best IoU is 0.068 because the top box covers a median 81% of the frame vs a median GT area of 5%; the detector learned frame-filling boxes from the single-ship ship-dataset and does not localise individual vessels",
     "n_label_files_total": 6979,
@@ -748,10 +748,10 @@
     }
   },
   "E2b": {
-    "notebook": "khanlion/gemi-seaships-finetune -> notebooks/seaships_finetune.ipynb",
+    "notebook": "khanlion/ship-seaships-finetune -> notebooks/seaships_finetune.ipynb",
     "note": "zero_shot_rerun reproduces E2a plain_conf0.25/0.05 exactly; near-duplicate subset = test images with min dHash Hamming > 10 (of 256) to train+val",
     "_meta": {
-      "checkpoints": "gemi-faz1-grup-split-egitim seed 0 (YOLO start point) / 42 (EfficientNet, zero-shot)",
+      "checkpoints": "ship-group-split-training seed 0 (YOLO start point) / 42 (EfficientNet, zero-shot)",
       "gpu": "Tesla T4",
       "runtime_min": 76.4
     },
@@ -3265,10 +3265,10 @@
       "gpu": "Tesla T4",
       "checkpoints": {
         "coco": "yolo11s.pt (ultralytics)",
-        "group": "gemi-faz1-grup-split-egitim yolov11s_group seed-0 best.pt"
+        "group": "ship-group-split-training yolov11s_group seed-0 best.pt"
       },
       "runtime_min": 132.0,
-      "kaggle": "khanlion/gemi-seaships-baseline",
+      "kaggle": "khanlion/ship-seaships-baseline",
       "split": {
         "rule": "E2b split (same code); subsets = first 10% / 25% of the train images after random.Random(1) shuffle (nested)",
         "e2b_check": {
@@ -5593,11 +5593,11 @@
     "_meta": {
       "gpu": "Tesla T4",
       "checkpoints": {
-        "effnet_start": "gemi-faz1-grup-split-egitim best_efficientnet_b4_group.pth (seed 42, 10 Ships classes)",
-        "detector": "gemi-seaships-finetune (E2b) ship-only YOLOv11s best.pt"
+        "effnet_start": "ship-group-split-training best_efficientnet_b4_group.pth (seed 42, 10 Ships classes)",
+        "detector": "ship-seaships-finetune (E2b) ship-only YOLOv11s best.pt"
       },
       "runtime_min": 82.0,
-      "kaggle": "khanlion/gemi-seaships-e2c",
+      "kaggle": "khanlion/ship-seaships-cascade-vs-detector",
       "split_check": {
         "train": "identical to E2b",
         "val": "identical to E2b",

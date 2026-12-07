@@ -4,7 +4,7 @@ import torchvision.transforms as T
 from ultralytics import YOLO
 import os
 A=os.environ.get('AUDIT_DIR','.')  # contains ds/test_images and ds/labels
-K=os.environ.get('GROUP_RUN_DIR','kaggle_outputs/gemi-faz1-grup-split-egitim')  # group-split weights (Release artifacts-2026-11-09)
+K=os.environ.get('GROUP_RUN_DIR','kaggle_outputs/ship-group-split-training')  # group-split weights (Release artifacts-2026-11-09)
 C=["Aircraft Carrier","Bulkers","Car Carrier","Container Ship","Cruise","DDG","Recreational","Sailboat","Submarine","Tug"]
 imgs=sorted(pathlib.Path(A+'/ds/test_images').glob('*.jpg'))
 stem=lambda p:p.name.rsplit('.',1)[0]

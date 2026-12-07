@@ -1,5 +1,5 @@
 {
-  "_meta": {"notebook": "khanlion/gemi-vessel-disjoint-split", "version": 1, "kernel_session": 356669293, "date": "2026-10-09", "status": "COMPLETE",
+  "_meta": {"notebook": "khanlion/ship-vessel-disjoint-split", "version": 1, "kernel_session": 356669293, "date": "2026-10-09", "status": "COMPLETE",
             "split": "vessel-disjoint stratified 80/10/10, seed 42; group = union(file stem, identical dHash, vessel name = stem without trailing photo number); 1043 groups; no vessel name spans partitions; no test image has an exact-hash twin in train",
             "note": "Copied from the Kaggle output files vessel_split_results.json and split_lists_vessel_seed42.json on 2026-10-09. EfficientNet confusion matrices: rows = true, cols = predicted, alphabetical class order."},
   "split": {"n_groups": 1043, "sizes": {"train": 6830, "val": 911, "test": 735},

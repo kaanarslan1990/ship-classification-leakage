@@ -4,14 +4,14 @@ Retrains YOLOv11s and EfficientNet-B4 on the group-aware split (seed 42) after t
 full manual label audit (results/phase1/label_clean_manifest.json): the 379 images
 judged mislabelled or unidentifiable are removed from train, val and test; the
 split membership of every other image is unchanged. Recipes are identical to
-gemi-faz1-grup-split-egitim / v2-group-split-seeds-1-2.
+ship-group-split-training / ship-group-split-seeds-1-2.
 
 clean  : YOLOv11s seeds 0,1,2 and EfficientNet-B4 seeds 42,1,2 on cleaned labels,
          plus per-image test predictions of the original seed-0 checkpoints
-         (kernel source khanlion/gemi-faz1-grup-split-egitim).
+         (kernel source khanlion/ship-group-split-training).
 noisy  : YOLOv11s and EfficientNet-B4 seeds 1,2 on the original labels, only to get
          per-image predictions on the cleaned test set (the seed 1/2 weights of
-         v2-group-split-seeds-1-2 were not kept).
+         ship-group-split-seeds-1-2 were not kept).
 Every model is scored on the full test set (796, original labels) and on the
 cleaned test set (756). Results are saved after every run.
 
@@ -203,10 +203,10 @@ src = sorted(glob.glob("/kaggle/input/**/yolo_runs/yolov11s_group/weights/best.p
 eff_src = sorted(glob.glob("/kaggle/input/**/best_efficientnet_b4_group.pth", recursive=True))
 print(src, eff_src)
 if src and "YOLOv11s_noisy_seed0" not in RESULTS:
-    RESULTS["YOLOv11s_noisy_seed0"] = {"model": "YOLOv11s", "labels": "noisy", "seed": 0, "source": "gemi-faz1-grup-split-egitim", **score(p := yolo_preds(YOLO(src[0]))), "preds": p}; save()
+    RESULTS["YOLOv11s_noisy_seed0"] = {"model": "YOLOv11s", "labels": "noisy", "seed": 0, "source": "ship-group-split-training", **score(p := yolo_preds(YOLO(src[0]))), "preds": p}; save()
 if eff_src and "EfficientNet-B4_noisy_seed42" not in RESULTS:
     m = EfficientNetB4Ship().cuda(); m.load_state_dict(torch.load(eff_src[0], map_location="cuda"))
-    RESULTS["EfficientNet-B4_noisy_seed42"] = {"model": "EfficientNet-B4", "labels": "noisy", "seed": 42, "source": "gemi-faz1-grup-split-egitim", **score(p := eff_preds(m)), "preds": p}; save()
+    RESULTS["EfficientNet-B4_noisy_seed42"] = {"model": "EfficientNet-B4", "labels": "noisy", "seed": 42, "source": "ship-group-split-training", **score(p := eff_preds(m)), "preds": p}; save()
 for k in ("YOLOv11s_noisy_seed0", "EfficientNet-B4_noisy_seed42"):
     if k in RESULTS: print(k, RESULTS[k]["test_all"]["acc"], RESULTS[k]["test_clean"]["acc"])''')
         plan = '[("yolo", 0, 60), ("eff", 42, 105), ("yolo", 1, 60), ("eff", 1, 105), ("yolo", 2, 60), ("eff", 2, 105)]'

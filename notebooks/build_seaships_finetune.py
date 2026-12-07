@@ -1,8 +1,8 @@
-"""Build notebooks/seaships_finetune.ipynb (Kaggle: gemi-seaships-finetune).
+"""Build notebooks/seaships_finetune.ipynb (Kaggle: ship-seaships-finetune).
 
-E2b: the seed-0 group-split YOLOv11s (gemi-faz1-grup-split-egitim) fine-tuned on
+E2b: the seed-0 group-split YOLOv11s (ship-group-split-training) fine-tuned on
 SeaShips as a single class "ship"; EfficientNet-B4 stays zero-shot. Evaluated on
-the same 2,500-label SeaShips sample as E2a / gemi-faz2-cross-dataset.
+the same 2,500-label SeaShips sample as E2a / ship-cross-dataset-zero-shot.
 
 Split: the 2,500 test label files are fixed first (random.seed(0) shuffle, as in
 E2a); every image in a duplicate group (exact 16x16 dHash or Roboflow stem, the
@@ -17,7 +17,7 @@ accuracy and macro-F1 over the shared classes (missed object = wrong), COCO size
 bins, EfficientNet on predicted vs GT crop, FP32 batch-1 latency on the T4. The
 zero-shot detector is re-scored in the same run for comparison.
 
-Inputs: Seaships7k, notebook output gemi-faz1-grup-split-egitim.
+Inputs: Seaships7k, notebook output ship-group-split-training.
 
     python notebooks/build_seaships_finetune.py
 """
@@ -36,7 +36,7 @@ def code(s):
 
 
 md("# E2b — YOLOv11s fine-tuned on SeaShips (single class) → zero-shot EfficientNet-B4\n"
-   "Seed-0 group-split checkpoints from `gemi-faz1-grup-split-egitim`. "
+   "Seed-0 group-split checkpoints from `ship-group-split-training`. "
    "Results are written to `seaships_finetune_results.json` after every block.")
 
 code("%pip install -q ultralytics timm")
@@ -55,7 +55,7 @@ W = Path("/kaggle/working")
 def find(pat): return sorted(glob.glob("/kaggle/input/**/" + pat, recursive=True))
 CLASS_NAMES = ["Aircraft Carrier","Bulkers","Car Carrier","Container Ship","Cruise","DDG","Recreational","Sailboat","Submarine","Tug"]
 RES_PATH = W / "seaships_finetune_results.json"
-RESULTS = {"_meta": {"checkpoints": "gemi-faz1-grup-split-egitim seed 0 (YOLO start point) / 42 (EfficientNet, zero-shot)",
+RESULTS = {"_meta": {"checkpoints": "ship-group-split-training seed 0 (YOLO start point) / 42 (EfficientNet, zero-shot)",
                      "gpu": torch.cuda.get_device_name(0) if DEV == "cuda" else "cpu"}}
 def save(): json.dump(RESULTS, open(RES_PATH, "w"), indent=2)
 def wilson(k, n, z=1.96):
@@ -88,7 +88,7 @@ print(f"setup {time.time()-T_START:.0f} s")''')
 md("## SeaShips sample (identical to E2a) and the duplicate-group-aware train/val split")
 
 code(r'''def norm(s): return str(s).lower().replace('-',' ').replace('_',' ').strip()
-random.seed(0)   # same sample as gemi-faz2-cross-dataset and E2a
+random.seed(0)   # same sample as ship-cross-dataset-zero-shot and E2a
 dy = [y for y in find('data.yaml') if 'seaships' in y.lower()][0]; names = yaml.safe_load(open(dy))['names']
 if isinstance(names, dict): names = [names[k] for k in sorted(names)]
 smap = {'bulk cargo carrier':'Bulk','ore carrier':'Bulk','general cargo ship':'Bulk','container ship':'Container','passenger ship':'Passenger','fishing boat':'Fishing'}
